@@ -90,8 +90,8 @@
       "events": ["onclick"],
       "consumers": ["dash", "admin", "miozu"],
       "stage": "stable",
-      "revision": 15,
-      "lastReviewed": "2026-10-24",
+      "revision": 16,
+      "lastReviewed": "2026-11-29",
       "breaking": [
         {
           "revision": 10,

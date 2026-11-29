@@ -403,6 +403,15 @@
     min-height: 1.625rem;
   }
 
+  /* On a touch screen `xs` takes the `sm` height (2rem): 26px is under the
+     32px tap target (MA-4). Consumers had patched this page by page; one rule
+     here covers every `xs` action. A fine pointer keeps the compact 26px. */
+  @media (pointer: coarse) {
+    .xs {
+      min-height: 2rem;
+    }
+  }
+
   .sm {
     padding: 0 0.75rem;
     font-size: var(--text-sm);       /* text-sm */
