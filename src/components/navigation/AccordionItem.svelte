@@ -1,3 +1,4 @@
+<!-- file-size: justified -- one disclosure component; the template and its tone/size CSS variants are one concern -->
 <!--
   @component AccordionItem
 
@@ -41,6 +42,9 @@
 
   @example Flush (opt-in) — the trigger and body keep the parent's left reading line, no fill
   <AccordionItem title="Filters · 3 set" size="sm" tone="quiet" flush>…</AccordionItem>
+
+  @example Large (opt-in) — a step row in a numbered path, 48px trigger, body-size title
+  <AccordionItem {accordion} title="Find products worth buying" size="lg" flush>…</AccordionItem>
 
   @example Meta (interactive content right of the title, outside the trigger button) + small
   <AccordionItem title="Competition" size="sm">
@@ -136,6 +140,7 @@
   class:accordion-item-solo={!inGroup}
   class:accordion-item-disabled={disabled}
   class:accordion-item-sm={size === 'sm'}
+  class:accordion-item-lg={size === 'lg'}
   class:accordion-item-quiet={tone === 'quiet' || tone === 'meta'}
   class:accordion-item-meta={tone === 'meta'}
   class:accordion-item-flush={flush}
@@ -236,6 +241,13 @@
     line-height: inherit;
   }
 
+  /* Large (opt-in): a step row — 48px trigger, body-size title. */
+  .accordion-item-lg .accordion-trigger {
+    height: 3rem;
+    gap: var(--space-5, 0.625rem);
+    font-size: var(--text-sm);
+  }
+
   /* Quiet tone (opt-in): a secondary disclosure that never outweighs a card title. */
   .accordion-item-quiet .accordion-trigger {
     height: auto;
@@ -259,6 +271,14 @@
 
   .accordion-item-meta .accordion-indicator {
     color: inherit;
+  }
+
+  /* Touch: the dense tones still meet the 32px tap floor. */
+  @media (pointer: coarse) {
+    .accordion-item-quiet .accordion-trigger,
+    .accordion-item-meta .accordion-trigger {
+      min-height: 2rem;
+    }
   }
 
   .accordion-item-quiet .accordion-indicator :global(svg) {

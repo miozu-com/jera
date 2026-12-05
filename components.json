@@ -1842,7 +1842,7 @@
         "accordion": {"type": "AccordionState", "default": "null", "description": "The group's state from Accordion's children(accordion) snippet; omit for a solo item (own bind:expanded)"},
         "flush": {"type": "boolean", "default": "false", "description": "No inline padding and no fill on trigger and body: keeps the container's left edge (opt-in)"},
         "tone": { "type": "'default'|'quiet'|'meta'", "default": "'default'", "description": "quiet: dense 500-weight base05 title, 12px chevron (opt-in secondary disclosure); meta: a 12px/400 note line in --accordion-meta-color (else base04) (opt-in)" },
-        "size": { "type": "'md'|'sm'", "default": "'md'", "description": "sm: 32px transparent row, chevron first, no clipping" },
+        "size": { "type": "'md'|'sm'|'lg'", "default": "'md'", "description": "sm: 32px transparent row, chevron first, no clipping; lg: 48px trigger with a body-size title (a step row in a numbered path)" },
         "id": {
           "type": "string",
           "default": "auto",
@@ -1873,8 +1873,8 @@
       "snippets": ["children", "leading", "trailing", "indicator", "meta"],
       "consumers": ["dash", "miozu"],
       "stage": "stable",
-      "revision": 7,
-      "lastReviewed": "2026-10-21",
+      "revision": 9,
+      "lastReviewed": "2026-12-05",
       "breaking": [
         {
           "revision": 7,
