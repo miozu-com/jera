@@ -5,18 +5,21 @@
  * (`{#snippet children(accordion)}`); each AccordionItem takes it as the
  * `accordion` prop. `expanded` is an array of item ids; `toggle`, `open` and
  * `close` are its only writers. Single mode (default) keeps at most one open.
+ * `rail` mirrors the Accordion's rail prop so each item can draw its segment.
  */
 export class AccordionState {
   expanded = $state.raw([]);
   multiple = $state(false);
+  rail = $state(false);
   #onchange = null;
 
   /**
-   * @param {{expanded?: string[], multiple?: boolean, onchange?: (expanded: string[]) => void}} [init]
+   * @param {{expanded?: string[], multiple?: boolean, rail?: boolean, onchange?: (expanded: string[]) => void}} [init]
    */
-  constructor({ expanded = [], multiple = false, onchange = null } = {}) {
+  constructor({ expanded = [], multiple = false, rail = false, onchange = null } = {}) {
     this.expanded = expanded;
     this.multiple = multiple;
+    this.rail = rail;
     this.#onchange = onchange;
   }
 
@@ -40,9 +43,10 @@ export class AccordionState {
   }
 
   /** Mirror the owner's props into the state (only the fields that differ are written). */
-  sync({ expanded, multiple }) {
+  sync({ expanded, multiple, rail = false }) {
     if (this.expanded !== expanded) this.expanded = expanded;
     if (this.multiple !== multiple) this.multiple = multiple;
+    if (this.rail !== rail) this.rail = rail;
   }
 
   #set(next) {

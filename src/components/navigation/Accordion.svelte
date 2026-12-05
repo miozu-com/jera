@@ -26,6 +26,25 @@
       <AccordionItem {accordion} id="b" title="Second" badge="3">Content</AccordionItem>
     {/snippet}
   </Accordion>
+
+  @example Flush + rail (opt-in): a numbered path inside a card that already has a fill
+  <Accordion flush rail style="--accordion-rail-x: 0.75rem">
+    {#snippet children(accordion)}
+      <AccordionItem {accordion} title="Connect a store" size="lg" flush>
+        {#snippet leading()}<span class="step">1</span>{/snippet}
+        Content
+      </AccordionItem>
+      <AccordionItem {accordion} title="Add products" size="lg" flush>
+        {#snippet leading()}<span class="step">2</span>{/snippet}
+        Content
+      </AccordionItem>
+    {/snippet}
+  </Accordion>
+
+  Rail tokens (set on the Accordion or any ancestor): `--accordion-rail-color`
+  (default base02; `transparent` hides it), `--accordion-rail-x` (the line's x
+  from the item's left edge, default 0.75rem), `--accordion-rail-inset` (the gap
+  kept above and below each trigger's vertical centre, default 0.875rem).
 -->
 <script module>
   export { AccordionState } from './accordion.svelte.js';
@@ -38,6 +57,10 @@
   let {
     expanded = $bindable([]),
     multiple = false,
+    /** Flush (opt-in): no fill, no radius, no clipping; for an accordion inside a card that already has a fill. */
+    flush = false,
+    /** Rail (opt-in): a static line joins each item's leading slot to the next item's (see the rail tokens above). */
+    rail = false,
     /** Snippet `(accordion: AccordionState)` — pass `accordion` to each AccordionItem. */
     children,
     class: className = '',
@@ -51,6 +74,7 @@
       new AccordionState({
         expanded,
         multiple,
+        rail,
         onchange: (next) => {
           expanded = next;
         }
@@ -58,7 +82,7 @@
   );
 
   $effect.pre(() => {
-    accordion.sync({ expanded, multiple });
+    accordion.sync({ expanded, multiple, rail });
   });
 
   let root = $state(null);
@@ -81,7 +105,12 @@
   });
 </script>
 
-<div bind:this={root} class="jera-accordion {className}" {...rest}>
+<div
+  bind:this={root}
+  class="jera-accordion {className}"
+  class:jera-accordion-flush={flush}
+  {...rest}
+>
   {@render children?.(accordion)}
 </div>
 
@@ -92,5 +121,12 @@
     border-radius: var(--radius-default);
     overflow: hidden;
     background: color-mix(in srgb, var(--color-base01) 60%, transparent);
+  }
+
+  /* Flush (opt-in): the card around it owns the fill; nothing clipped, so focus rings and the rail show whole. */
+  .jera-accordion-flush {
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
   }
 </style>

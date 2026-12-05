@@ -84,6 +84,7 @@
   const inGroup = $derived(!!accordion);
 
   const isOpen = $derived(inGroup ? accordion.isExpanded(itemId) : expandedProp);
+  const onRail = $derived(inGroup && accordion.rail);
 
   function handleClick() {
     if (disabled) return;
@@ -144,6 +145,8 @@
   class:accordion-item-quiet={tone === 'quiet' || tone === 'meta'}
   class:accordion-item-meta={tone === 'meta'}
   class:accordion-item-flush={flush}
+  class:accordion-item-rail={onRail}
+  class:accordion-item-open={onRail && isOpen}
   {...rest}
 >
   {#if meta}
@@ -355,9 +358,11 @@
     background: color-mix(in srgb, var(--color-base00) 90%, transparent);
   }
 
+  /* Drawn inside the trigger: a ring outside it is clipped by any overflow:hidden parent (the default Accordion clips). */
   .accordion-trigger:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring-shadow);
+    outline: var(--focus-ring);
+    outline-offset: calc(-1 * var(--focus-ring-width));
+    box-shadow: none;
   }
 
   /* Title */
@@ -417,5 +422,65 @@
     font-size: var(--text-sm);
     color: var(--color-base05);
     line-height: 1.6;
+  }
+
+  /*
+    Rail (Accordion rail, opt-in): one static line from this trigger's centre
+    (less the inset) to the next trigger's centre (less the inset), so it never
+    crosses a leading badge. Three pieces, none needing a known trigger height:
+    the lower half of this trigger, the open body, and the upper half of the
+    next trigger. --_rail-spill bridges the item's (and open body's) 1px
+    bottom divider; flush and sm items have none.
+  */
+  .accordion-item-rail {
+    --_rail-spill: var(--border-width-thin, 1px);
+  }
+
+  .accordion-item-rail.accordion-item-flush,
+  .accordion-item-rail.accordion-item-sm {
+    --_rail-spill: 0px;
+  }
+
+  /* The previous sibling is another instance, so it is matched with :global (this component's own class). */
+  /* Child combinators only: an accordion nested in an open body draws no rail of its own unless asked. */
+  .accordion-item-rail > .accordion-trigger,
+  .accordion-item-rail > .accordion-header > .accordion-trigger,
+  .accordion-item-rail:not(:last-child) > .accordion-content {
+    position: relative;
+  }
+
+  .accordion-item-rail:not(:last-child) > .accordion-trigger::after,
+  .accordion-item-rail:not(:last-child) > .accordion-header > .accordion-trigger::after,
+  :global(.accordion-item-rail) + .accordion-item-rail > .accordion-trigger::before,
+  :global(.accordion-item-rail) + .accordion-item-rail > .accordion-header > .accordion-trigger::before,
+  .accordion-item-rail:not(:last-child) > .accordion-content::before {
+    content: '';
+    position: absolute;
+    left: var(--accordion-rail-x, 0.75rem);
+    width: var(--border-width-thin, 1px);
+    background: var(--accordion-rail-color, var(--color-base02));
+    pointer-events: none;
+  }
+
+  .accordion-item-rail:not(:last-child) > .accordion-trigger::after,
+  .accordion-item-rail:not(:last-child) > .accordion-header > .accordion-trigger::after {
+    top: calc(50% + var(--accordion-rail-inset, 0.875rem));
+    bottom: calc(-1 * var(--_rail-spill));
+  }
+
+  .accordion-item-rail:not(:last-child).accordion-item-open > .accordion-trigger::after,
+  .accordion-item-rail:not(:last-child).accordion-item-open > .accordion-header > .accordion-trigger::after {
+    bottom: 0;
+  }
+
+  :global(.accordion-item-rail) + .accordion-item-rail > .accordion-trigger::before,
+  :global(.accordion-item-rail) + .accordion-item-rail > .accordion-header > .accordion-trigger::before {
+    top: 0;
+    bottom: calc(50% + var(--accordion-rail-inset, 0.875rem));
+  }
+
+  .accordion-item-rail:not(:last-child) > .accordion-content::before {
+    top: 0;
+    bottom: calc(-2 * var(--_rail-spill));
   }
 </style>

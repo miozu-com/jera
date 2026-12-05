@@ -1818,13 +1818,23 @@
           "type": "boolean",
           "default": "false",
           "description": "Allow multiple items open"
+        },
+        "flush": {
+          "type": "boolean",
+          "default": "false",
+          "description": "No fill, no radius, overflow visible: for an accordion inside a card that already has a fill (opt-in)"
+        },
+        "rail": {
+          "type": "boolean",
+          "default": "false",
+          "description": "A static line joins each item's leading slot to the next item's, past an open body; stops --accordion-rail-inset (0.875rem) short of each trigger's centre. Tokens: --accordion-rail-color (base02; transparent hides it), --accordion-rail-x (0.75rem from the item's left edge) (opt-in)"
         }
       },
       "snippets": ["children(accordion: AccordionState)"],
       "consumers": ["dash", "miozu"],
       "stage": "stable",
-      "revision": 4,
-      "lastReviewed": "2026-10-21",
+      "revision": 5,
+      "lastReviewed": "2026-12-06",
       "breaking": [
         {
           "revision": 3,
@@ -1873,8 +1883,8 @@
       "snippets": ["children", "leading", "trailing", "indicator", "meta"],
       "consumers": ["dash", "miozu"],
       "stage": "stable",
-      "revision": 9,
-      "lastReviewed": "2026-12-05",
+      "revision": 10,
+      "lastReviewed": "2026-12-06",
       "breaking": [
         {
           "revision": 7,
