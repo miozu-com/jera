@@ -1327,9 +1327,9 @@
           "description": "Title color variant"
         },
         "fill": {
-          "type": "boolean",
+          "type": "boolean|'content'",
           "default": "false",
-          "description": "Anchor to stable height (80dvh)"
+          "description": "Anchor to stable height (80dvh) with pinned header and footer and a scrolling body; 'content' keeps that frame at the content's height, up to 80dvh"
         },
         "fullscreen": {
           "type": "boolean|'mobile'",
@@ -1351,8 +1351,8 @@
       "events": ["onclose"],
       "consumers": ["dash", "admin", "miozu"],
       "stage": "stable",
-      "revision": 11,
-      "lastReviewed": "2026-10-07",
+      "revision": 12,
+      "lastReviewed": "2026-12-06",
       "breaking": [],
       "docLevel": "standard"
     },

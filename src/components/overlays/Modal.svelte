@@ -7,6 +7,9 @@
   @prop fill — Anchors the dialog to a stable height so content changes
     (empty states, search results) don't cause layout jumps. Uses flex
     column internally: header/footer stay pinned, body stretches and scrolls.
+    `fill="content"` keeps that frame (pinned header and footer, scrolling
+    body) at the height of its content, up to the fill height, so a short
+    body leaves no empty band above the footer.
 
   @prop fullscreen — `false` (default) always framed; `true` always fills the
     viewport; `'mobile'` fills it below `md` and stays framed above, so a dialog
@@ -129,7 +132,7 @@
 
 <dialog
   bind:this={dialogEl}
-  class="modal modal-{size} {fill ? 'modal-fill' : ''} {fullscreenClass} {className}"
+  class="modal modal-{size} {fill ? 'modal-fill' : ''} {fill === 'content' ? 'modal-fill-content' : ''} {fullscreenClass} {className}"
   aria-labelledby={title ? titleId : undefined}
   aria-modal="true"
   onclose={handleClose}
@@ -303,6 +306,26 @@
      above until `open` is set, and from `display` it transitions. */
   dialog.modal-fill:not([open]) {
     display: none;
+  }
+
+  /* fill="content": the fill frame (pinned header and footer, scrolling body)
+     at the height of its content, up to the fill height. */
+  dialog.modal-fill.modal-fill-content {
+    height: fit-content; /* not auto: a modal dialog has inset 0, auto stretches it */
+    max-height: min(80vh, calc(100vh - 2rem));
+    max-height: min(80dvh, calc(100dvh - 2rem));
+  }
+
+  dialog.modal-fill.modal-fill-content.modal-fullscreen {
+    height: auto;
+    max-height: none;
+  }
+
+  @media (max-width: 767px) {
+    dialog.modal-fill.modal-fill-content.modal-fullscreen-mobile {
+      height: auto;
+      max-height: none;
+    }
   }
 
   /* Fullscreen wins over fill: the 80dvh frame is for a framed dialog. Same

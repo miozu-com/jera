@@ -458,7 +458,7 @@ Dialog overlay with variants and fill mode.
 | closeOnBackdrop | boolean | true | Close on backdrop click |
 | closeOnEscape | boolean | true | Close on Esc key |
 | showClose | boolean | true | Show X button |
-| fill | boolean | false | Pin to 80dvh, body scrolls internally |
+| fill | boolean \| 'content' | false | Pin to 80dvh, body scrolls internally; 'content' keeps the pinned header and footer at the content's height, up to 80dvh |
 | class | string | '' | Additional CSS classes |
 
 Snippets: `children` (body), `footer`, `icon`
