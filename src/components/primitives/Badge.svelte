@@ -34,6 +34,10 @@
   <Badge tone="outline" shape="pill" size="sm" ink="strong">suede</Badge>
   <Badge tone="outline" shape="pill" size="sm" ink="muted">~18 L ?</Badge>
 
+  @example Plain status (opt-in) — a dot and a word, no box (list rows); ring = not running
+  <Badge tone="plain" size="sm" variant="success" indicator>Active</Badge>
+  <Badge tone="plain" size="sm" indicator="ring">Inactive</Badge>
+
   @example Removable chip — the body opens, the × removes (two buttons, never nested)
   <Badge tone="outline" shape="pill" size="sm" onclick={open} onremove={clear} removeLabel="Remove $20–$60">$20–$60</Badge>
 -->
@@ -63,7 +67,7 @@
 
 {#snippet body()}
   {#if indicator}
-    <span class="badge-indicator"></span>
+    <span class="badge-indicator{indicator === 'ring' ? ' badge-indicator-ring' : ''}"></span>
   {/if}
   {#if children}
     {@render children()}
@@ -92,7 +96,7 @@
     {...rest}
   >
     {#if indicator}
-      <span class="badge-indicator"></span>
+      <span class="badge-indicator{indicator === 'ring' ? ' badge-indicator-ring' : ''}"></span>
     {/if}
     {#if children}
       {@render children()}
@@ -106,7 +110,7 @@
     {...rest}
   >
     {#if indicator}
-      <span class="badge-indicator"></span>
+      <span class="badge-indicator{indicator === 'ring' ? ' badge-indicator-ring' : ''}"></span>
     {/if}
     {#if children}
       {@render children()}
@@ -368,6 +372,21 @@
     color: var(--badge-muted-color, var(--color-base04));
   }
 
+  /* Plain: a status as a dot and a word, no box (list rows). */
+  .jera-badge-tone-plain {
+    padding: 0;
+    gap: 0.375rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-base06);
+  }
+
+  .jera-badge-tone-plain .badge-indicator {
+    width: 8px;
+    height: 8px;
+    color: var(--badge-tone);
+  }
+
   /* Pill: opt-in round ends for a row of facts or filters. The house radius
      stays the default for statuses and labels. */
   .jera-badge-shape-pill {
@@ -408,6 +427,13 @@
   .jera-badge-lg .badge-indicator {
     width: 8px;
     height: 8px;
+  }
+
+  /* Ring: not running. The shape is the second cue beside the colour. */
+  .badge-indicator-ring {
+    box-sizing: border-box;
+    background: transparent;
+    border: calc(var(--border-width-thin) * 2) solid currentColor;
   }
 
   /* Interactive (button) */

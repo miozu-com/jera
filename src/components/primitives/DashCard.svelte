@@ -10,6 +10,9 @@
     <p>Card content here</p>
   </DashCard>
 
+  @example Section title (opt-in)
+  <DashCard title="Your AI team" titleRole="title">…</DashCard>
+
   @example Accent variant
   <DashCard title="Revenue" variant="accent" index={1}>
     <Stat value="$12,500" label="Monthly" />
@@ -25,6 +28,8 @@
     actions,
     index = 0,
     variant = 'default',
+    /** 'label' (default: a quiet xs caption) | 'title' (opt-in: sm, 600, base06, for a card that is a page section). */
+    titleRole = 'label',
     class: className = '',
     children,
     ...rest
@@ -37,7 +42,7 @@
   {...rest}
 >
   <div class="dash-card-header">
-    <div class="dash-card-title">
+    <div class="dash-card-title{titleRole === 'title' ? ' dash-card-title--strong' : ''}">
       {#if icon}
         <span class="dash-card-icon">{@render icon()}</span>
       {/if}
@@ -102,6 +107,13 @@
     font-weight: var(--font-weight-medium);
     color: var(--color-base04);
     margin: 0;
+  }
+
+  .dash-card-title--strong h3 {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-base06);
+    line-height: 1.3;
   }
 
   .dash-card-icon {

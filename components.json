@@ -115,9 +115,9 @@
           "description": "Color variant"
         },
         "tone": {
-          "type": "'tinted'|'solid'|'label'|'outline'",
+          "type": "'tinted'|'solid'|'label'|'outline'|'plain'",
           "default": "'tinted'",
-          "description": "Fill treatment. tinted (default) is the 10% tint for a surface; solid fills with the full accent and puts the app background in the text, plus a 1px shadow — for badges over media. Neutral variants render a blurred scrim pill in solid. label is the settings-row label: 4px radius (--radius-default), 8% fill over base00, 30% border, text mixed 70% tone + 30% base07 so warning/error stay legible in the light theme."
+          "description": "Fill treatment. tinted (default) is the 10% tint for a surface; solid fills with the full accent and puts the app background in the text, plus a 1px shadow — for badges over media. Neutral variants render a blurred scrim pill in solid. label is the settings-row label: 4px radius (--radius-default), 8% fill over base00, 30% border, text mixed 70% tone + 30% base07 so warning/error stay legible in the light theme. plain (opt-in) is a status as a dot and a word: no box, no padding, base06 text, 8px dot in the variant tone (list rows)."
         },
         "shape": {
           "type": "'default'|'pill'",
@@ -140,9 +140,9 @@
           "description": "Convenience text content (used when no children)"
         },
         "indicator": {
-          "type": "boolean",
+          "type": "boolean|'ring'",
           "default": "false",
-          "description": "Show colored dot matching variant color"
+          "description": "Show colored dot matching variant color; 'ring' draws it as a hollow ring (not running), the shape a second cue beside the colour"
         },
         "class": {
           "type": "string",
@@ -154,8 +154,8 @@
       "events": ["onclick"],
       "consumers": ["dash", "admin", "miozu"],
       "stage": "stable",
-      "revision": 15,
-      "lastReviewed": "2026-10-10",
+      "revision": 16,
+      "lastReviewed": "2026-12-06",
       "breaking": [
         "v2: Removed iconLeft/iconRight snippets, clickable prop. Changed from pill (9999px) to 4px radius with 1px border.",
         "v3: Changed border-radius from 4px (radius-default) to 2px (radius-sm)."
@@ -3365,12 +3365,17 @@
           "type": "string",
           "default": "''",
           "description": "Subtitle text below the card title"
+        },
+        "titleRole": {
+          "type": "'label'|'title'",
+          "default": "'label'",
+          "description": "Title weight: label is the quiet xs caption; title (opt-in) is sm / 600 / base06 for a card that is a page section"
         }
       },
       "snippets": ["icon", "linkLabel", "children", "actions"],
       "stage": "stable",
-      "revision": 6,
-      "lastReviewed": "2026-10-07",
+      "revision": 7,
+      "lastReviewed": "2026-12-06",
       "breaking": [],
       "docLevel": "standard"
     },
