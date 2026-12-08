@@ -269,7 +269,7 @@
     padding: 0.625rem 0.875rem;
     gap: 0.125rem;
     background: transparent;
-    border-color: color-mix(in srgb, var(--color-base02) 60%, transparent);
+    border-color: var(--color-base02);
   }
 
   .metric-card-sm .metric-label {

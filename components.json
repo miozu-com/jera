@@ -2381,8 +2381,8 @@
       "snippets": ["children", "actions"],
       "consumers": ["dash"],
       "stage": "stable",
-      "revision": 6,
-      "lastReviewed": "2026-10-07",
+      "revision": 7,
+      "lastReviewed": "2026-12-08",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -3203,8 +3203,8 @@
       "snippets": ["icon", "badge"],
       "events": ["onclick"],
       "stage": "beta",
-      "revision": 5,
-      "lastReviewed": "2026-10-07",
+      "revision": 6,
+      "lastReviewed": "2026-12-08",
       "breaking": [],
       "docLevel": "standard"
     },

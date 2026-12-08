@@ -63,14 +63,13 @@
 <style>
   .setting-card {
     background: transparent;
-    border: var(--border-width-default) solid color-mix(in srgb, var(--color-base02) 60%, transparent);
+    /* Solid base02, the jera border standard: the inputs and row dividers
+       inside the card use it too, so a faded card outline read lighter than
+       its own contents (owner 2026-12-08). No hover change: a settings card
+       is not clickable. */
+    border: var(--border-width-default) solid var(--color-base02);
     border-radius: var(--radius-xl);
     padding: var(--space-12);
-    transition: border-color var(--duration-fast) ease;
-  }
-
-  .setting-card:hover {
-    border-color: var(--color-base02);
   }
 
   .setting-card-danger {
