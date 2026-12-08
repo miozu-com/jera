@@ -325,8 +325,8 @@
   }
 
   .nav-item-recursive.matches-search {
-    background: var(--nav-search-highlight-bg, color-mix(in srgb, var(--color-warning, var(--color-base0A)) 10%, transparent));
-    border: var(--nav-search-highlight-border, 1px solid color-mix(in srgb, var(--color-warning, var(--color-base0A)) 30%, transparent));
+    background: var(--nav-search-highlight-bg, color-mix(in srgb, var(--color-base0A) 10%, transparent));
+    border: var(--nav-search-highlight-border, 1px solid color-mix(in srgb, var(--color-base0A) 30%, transparent));
   }
 
   .nav-item-recursive.collapsed {
@@ -438,7 +438,7 @@
     transform: translateY(-50%);
     width: var(--nav-search-indicator-size, 0.375rem);
     height: var(--nav-search-indicator-size, 0.375rem);
-    background: var(--nav-search-indicator-color, var(--color-warning, var(--color-base0A)));
+    background: var(--nav-search-indicator-color, var(--color-base0A));
     border-radius: 50%;
     flex-shrink: 0;
   }

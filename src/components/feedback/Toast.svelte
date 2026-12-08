@@ -152,6 +152,7 @@
 
 <script>
   import {slide} from 'svelte/transition';
+  import {STATUS_ICONS, statusRole} from './statusIcons.js';
 
   const toast = getToastState();
 
@@ -159,12 +160,8 @@
 
   const circumference = 2 * Math.PI * 8;
 
-  const icons = {
-    info: `<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>`,
-    success: `<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>`,
-    warning: `<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>`,
-    error: `<circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>`
-  };
+  // One glyph per status, shared with Alert (statusIcons.js, owner 2026-12-09).
+  const icons = STATUS_ICONS;
 
   const positionClass = $derived(
     {
@@ -282,8 +279,7 @@
     {@const progress = progressMap.get(item.id) ?? 0}
     <div
       class="toast-item toast-{item.type}"
-      role="alert"
-      aria-live="polite"
+      role={statusRole(item.type)}
       in:slide={prefersReducedMotion ? {duration: 0} : slideIn}
       out:slide={prefersReducedMotion ? {duration: 0} : slideOut}
       onpointerenter={(e) => e.pointerType === 'mouse' && toast.pause(item.id)}
@@ -446,8 +442,8 @@
     padding: 1rem;
     min-width: 280px;
     max-width: 420px;
-    border-radius: 2px;
-    border: 1px solid;
+    border-radius: var(--radius-default);
+    border: var(--border-width-default) solid;
     box-shadow: 0 4px 12px color-mix(in srgb, var(--color-base00) 40%, transparent);
     pointer-events: auto;
     overflow: hidden;

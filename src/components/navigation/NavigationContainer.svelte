@@ -239,10 +239,10 @@
     --nav-transition-easing: ease;
 
     /* Search */
-    --nav-search-highlight-bg: color-mix(in srgb, var(--color-warning, var(--color-base0A)) 10%, transparent);
-    --nav-search-highlight-border: var(--border-width-thin) solid color-mix(in srgb, var(--color-warning, var(--color-base0A)) 30%, transparent);
+    --nav-search-highlight-bg: color-mix(in srgb, var(--color-base0A) 10%, transparent);
+    --nav-search-highlight-border: var(--border-width-thin) solid color-mix(in srgb, var(--color-base0A) 30%, transparent);
     --nav-search-indicator-size: 0.375rem;
-    --nav-search-indicator-color: var(--color-warning, var(--color-base0A));
+    --nav-search-indicator-color: var(--color-base0A);
     --nav-search-indicator-offset: 0.25rem;
 
     /* Children/nesting */

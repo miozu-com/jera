@@ -107,8 +107,15 @@
       "path": "src/components/primitives/Badge.svelte",
       "description": "Status tag with semantic color variants, an optional indicator dot, and icon support. Tinted bordered style by default (10% bg, 30% border, 2px radius); tone=\"solid\" fills with the full accent for badges that sit on photos; tone=\"label\" is the settings label (4px radius, 8% fill, 30% border, text 70% tone + 30% base07) for levels, audiences and surfaces. tone=\"outline\" is a neutral fact (no fill, base02 border, body text); shape=\"pill\" gives round ends for a row of filters or facts.",
       "props": {
-        "onremove": { "type": "() => void", "description": "Renders a \u00d7 button after the body; the badge becomes a span holding the body (a button when onclick) and the remove button" },
-        "removeLabel": { "type": "string", "default": "'Remove'", "description": "aria-label of the \u00d7 button" },
+        "onremove": {
+          "type": "() => void",
+          "description": "Renders a × button after the body; the badge becomes a span holding the body (a button when onclick) and the remove button"
+        },
+        "removeLabel": {
+          "type": "string",
+          "default": "'Remove'",
+          "description": "aria-label of the × button"
+        },
         "variant": {
           "type": "'default'|'primary'|'secondary'|'success'|'warning'|'error'|'info'|'accent'",
           "default": "'default'",
@@ -150,12 +157,20 @@
           "description": "Additional CSS classes on the badge element"
         }
       },
-      "snippets": ["children"],
-      "events": ["onclick"],
-      "consumers": ["dash", "admin", "miozu"],
+      "snippets": [
+        "children"
+      ],
+      "events": [
+        "onclick"
+      ],
+      "consumers": [
+        "dash",
+        "admin",
+        "miozu"
+      ],
       "stage": "stable",
-      "revision": 16,
-      "lastReviewed": "2026-12-06",
+      "revision": 17,
+      "lastReviewed": "2026-12-09",
       "breaking": [
         "v2: Removed iconLeft/iconRight snippets, clickable prop. Changed from pill (9999px) to 4px radius with 1px border.",
         "v3: Changed border-radius from 4px (radius-default) to 2px (radius-sm)."
@@ -1034,12 +1049,16 @@
       "name": "Toast",
       "category": "feedback",
       "path": "src/components/feedback/Toast.svelte",
-      "description": "Enterprise toast system \u2014 singleton state, dual progress (ring/bar), pause-on-hover, Svelte transitions, popover top-layer",
+      "description": "Enterprise toast system — singleton state, dual progress (ring/bar), pause-on-hover, Svelte transitions, popover top-layer",
       "statePattern": "singleton: getToastState() (browser-cached; SSR: fresh instance per call)",
-      "consumers": ["dash", "admin", "miozu"],
+      "consumers": [
+        "dash",
+        "admin",
+        "miozu"
+      ],
       "stage": "stable",
-      "revision": 11,
-      "lastReviewed": "2026-11-26",
+      "revision": 12,
+      "lastReviewed": "2026-12-09",
       "breaking": [
         {
           "revision": 10,
@@ -1075,17 +1094,46 @@
         },
         "size": {
           "type": "'sm'|'md'|'lg'",
-          "default": "'md'",
+          "default": "'sm'",
           "description": "Alert size"
+        },
+        "plain": {
+          "type": "boolean",
+          "default": "false",
+          "description": "No box: icon and tone text only (dialogs, popovers, dense rows)"
+        },
+        "role": {
+          "type": "string",
+          "default": "error/warning 'alert', info/success 'status'",
+          "description": "Screen-reader role override"
+        },
+        "onclose": {
+          "type": "function",
+          "description": "Called by the dismiss button; the parent removes the alert. Without it the alert hides itself."
         }
       },
-      "snippets": ["children", "icon", "actions"],
-      "events": ["onclose"],
-      "consumers": ["dash", "admin"],
+      "snippets": [
+        "children",
+        "icon",
+        "actions"
+      ],
+      "events": [
+        "onclose"
+      ],
+      "consumers": [
+        "dash",
+        "admin"
+      ],
       "stage": "stable",
-      "revision": 5,
-      "lastReviewed": "2026-12-08",
-      "breaking": [],
+      "revision": 6,
+      "lastReviewed": "2026-12-09",
+      "breaking": [
+        {
+          "revision": 6,
+          "date": "2026-12-09",
+          "change": "Default size is now 'sm' (was 'md'). Icons are the shared lucide status glyphs (statusIcons.js); warning is orange base09 and info cyan base0C; title and message text are neutral; radius is --radius-default; role is status for info/success; rest props reach the root."
+        }
+      ],
       "docLevel": "standard"
     },
     {
@@ -3689,10 +3737,10 @@
       "name": "NavigationContainer",
       "category": "navigation",
       "path": "src/components/navigation/NavigationContainer.svelte",
-      "description": "Legacy enterprise nav \u2014 unused",
+      "description": "Legacy enterprise nav — unused",
       "stage": "deprecated",
-      "revision": 4,
-      "lastReviewed": "2026-10-21",
+      "revision": 5,
+      "lastReviewed": "2026-12-09",
       "breaking": [
         {
           "revision": 4,
@@ -3764,10 +3812,10 @@
       "name": "NavigationItem",
       "category": "navigation",
       "path": "src/components/navigation/blocks/NavigationItem.svelte",
-      "description": "Recursive item of the NavigationSection block (was SidebarNavigationItem) \u2014 internal",
+      "description": "Recursive item of the NavigationSection block (was SidebarNavigationItem) — internal",
       "stage": "deprecated",
-      "revision": 2,
-      "lastReviewed": "2026-10-21",
+      "revision": 3,
+      "lastReviewed": "2026-12-09",
       "docLevel": "none",
       "breaking": [
         {

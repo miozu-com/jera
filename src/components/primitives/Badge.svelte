@@ -239,29 +239,33 @@
   .jera-badge-success {
     --badge-tone: var(--color-base0B);
     background: color-mix(in srgb, var(--color-base0B) 10%, transparent);
-    color: var(--color-base0B);
+    color: color-mix(in oklab, var(--color-base0B) 80%, var(--color-base05));
     border-color: color-mix(in srgb, var(--color-base0B) 30%, transparent);
   }
 
+  /* Warning is orange base09 everywhere (owner 2026-12-09: Alert, Toast and
+     Badge agree; yellow stays for highlights). */
   .jera-badge-warning {
-    --badge-tone: var(--color-base0A);
-    background: color-mix(in srgb, var(--color-base0A) 10%, transparent);
-    color: var(--color-base0A);
-    border-color: color-mix(in srgb, var(--color-base0A) 30%, transparent);
+    --badge-tone: var(--color-base09);
+    background: color-mix(in srgb, var(--color-base09) 10%, transparent);
+    color: color-mix(in oklab, var(--color-base09) 80%, var(--color-base05));
+    border-color: color-mix(in srgb, var(--color-base09) 30%, transparent);
   }
 
   .jera-badge-error {
     --badge-tone: var(--color-base08);
     background: color-mix(in srgb, var(--color-base08) 10%, transparent);
-    color: var(--color-base08);
+    color: color-mix(in oklab, var(--color-base08) 80%, var(--color-base05));
     border-color: color-mix(in srgb, var(--color-base08) 30%, transparent);
   }
 
+  /* Info is cyan base0C, as in Alert and Toast (owner 2026-12-09); indigo
+     base0D stays the primary/link colour. */
   .jera-badge-info {
-    --badge-tone: var(--color-base0D);
-    background: color-mix(in srgb, var(--color-base0D) 10%, transparent);
-    color: var(--color-base0D);
-    border-color: color-mix(in srgb, var(--color-base0D) 30%, transparent);
+    --badge-tone: var(--color-base0C);
+    background: color-mix(in srgb, var(--color-base0C) 10%, transparent);
+    color: color-mix(in oklab, var(--color-base0C) 80%, var(--color-base05));
+    border-color: color-mix(in srgb, var(--color-base0C) 30%, transparent);
   }
 
   .jera-badge-accent {
@@ -295,9 +299,9 @@
 
   .jera-badge-tone-solid.jera-badge-primary,
   .jera-badge-tone-solid.jera-badge-info {
-    background: var(--color-base0D);
+    background: var(--color-base0C);
     color: var(--color-base00);
-    border-color: var(--color-base0D);
+    border-color: var(--color-base0C);
   }
 
   .jera-badge-tone-solid.jera-badge-success {
@@ -307,9 +311,9 @@
   }
 
   .jera-badge-tone-solid.jera-badge-warning {
-    background: var(--color-base0A);
+    background: var(--color-base09);
     color: var(--color-base00);
-    border-color: var(--color-base0A);
+    border-color: var(--color-base09);
   }
 
   .jera-badge-tone-solid.jera-badge-error {
@@ -324,13 +328,13 @@
     border-color: var(--color-base0E);
   }
 
-  /* Light theme, yellow and green only: those two accents sit mid-lightness
+  /* Light theme, green only (warning is orange since 2026-12-09: base00 text
+     on it measured 4.4:1, darker text 3.5:1). Originally yellow and green: those two accents sit mid-lightness
      (L 0.62 / 0.55), where app-background text measures 3.6:1 / 4.4:1 — the
      darkest gray measures 5.7:1 / 4.7:1. Verified in Chrome 2026-09-30 against
      the rendered pixels of every variant; red/orange/cyan/indigo/violet all
      clear 4.5:1 with the app background. Same pattern as LeftBarItem's
      light-mode override. */
-  :global([data-theme='miozu-light']) .jera-badge-tone-solid.jera-badge-warning,
   :global([data-theme='miozu-light']) .jera-badge-tone-solid.jera-badge-success {
     color: var(--color-base07);
   }

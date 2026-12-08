@@ -1,82 +1,91 @@
 <!--
   @component Alert
 
-  An inline alert/notice banner for displaying messages.
-  Different from Toast (which is transient) - Alert stays visible in the layout.
+  A persistent message in the layout: a condition the reader should know
+  about until it changes. Toast is for the transient result of an action; a
+  message about one input belongs on its FormField (`error` / `hint`).
 
-  @example Basic
+  Status look (owner 2026-12-09, shared with Toast via `statusIcons.js`):
+  info = cyan circle-i, success = green circle-check, warning = orange
+  triangle, error = red circle-!. The icon carries the colour; the title is
+  base06 and the message base05, so text keeps its contrast in both themes.
+
+  @example Basic (compact by default)
   <Alert variant="info">This is an informational message.</Alert>
 
   @example With title
-  <Alert variant="warning" title="Warning">
+  <Alert variant="warning" title="Check your settings">
     Please review your settings before continuing.
   </Alert>
 
-  @example Dismissible
-  <Alert variant="error" dismissible onclose={() => showAlert = false}>
-    An error occurred while processing your request.
-  </Alert>
+  @example Plain: no box, for dialogs, popovers and dense rows
+  <Alert variant="error" plain>Couldn't save. Try again.</Alert>
 
-  @example With icon snippet
-  <Alert variant="success">
-    {#snippet icon()}
-      <CheckIcon size={16} />
-    {/snippet}
-    Your changes have been saved successfully.
+  @example Dismissible (the parent removes it in `onclose`)
+  <Alert variant="error" dismissible onclose={() => (showAlert = false)}>
+    An error occurred while processing your request.
   </Alert>
 
   @example With actions
   <Alert variant="info" title="New version available">
     A new version is available for download.
     {#snippet actions()}
-      <Button size="sm" variant="primary">Update Now</Button>
+      <Button size="sm" variant="primary">Update now</Button>
       <Button size="sm" variant="ghost">Later</Button>
     {/snippet}
   </Alert>
 -->
 <script>
+  import {DISMISS_ICON, STATUS_ICONS, statusRole} from './statusIcons.js';
+
   let {
     variant = 'info',
     title = '',
     dismissible = false,
-    size = 'md',
+    size = 'sm',
+    plain = false,
+    role,
     class: className = '',
     onclose,
     icon,
     actions,
-    children
+    children,
+    ...rest
   } = $props();
 
-  let visible = $state(true);
+  // Only used when no `onclose` is given (the old self-hiding behaviour);
+  // with `onclose` the parent owns visibility.
+  let hidden = $state(false);
 
   function handleClose() {
-    visible = false;
-    onclose?.();
+    if (onclose) onclose();
+    else hidden = true;
   }
 </script>
 
-{#if visible}
+{#if !hidden}
   <div
     class="alert alert-{variant} alert-{size} {className}"
-    role="alert"
+    class:alert-plain={plain}
+    role={role ?? statusRole(variant)}
+    {...rest}
   >
-    {#if icon}
-      <div class="alert-icon">
+    <div class="alert-icon" aria-hidden="true">
+      {#if icon}
         {@render icon()}
-      </div>
-    {:else}
-      <div class="alert-icon alert-icon-default">
-        {#if variant === 'success'}
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0-1.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zm2.354-7.354a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7 8.793l2.646-2.647a.5.5 0 0 1 .708 0z"/></svg>
-        {:else if variant === 'error'}
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0-1.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM7.25 5v3.5a.75.75 0 0 0 1.5 0V5a.75.75 0 0 0-1.5 0zm.75 6a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z"/></svg>
-        {:else if variant === 'warning'}
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a.75.75 0 0 1 .65.38l6.25 10.75a.75.75 0 0 1-.65 1.12H1.75a.75.75 0 0 1-.65-1.12L7.35 1.88A.75.75 0 0 1 8 1.5zm0 1.73L2.57 12.25h10.86L8 3.23zM7.25 6v2.5a.75.75 0 0 0 1.5 0V6a.75.75 0 0 0-1.5 0zm.75 5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z"/></svg>
-        {:else}
-          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0-1.5a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11zM7.25 5a.75.75 0 0 1 1.5 0v3.5a.75.75 0 0 1-1.5 0V5zm.75 6a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5z"/></svg>
-        {/if}
-      </div>
-    {/if}
+      {:else}
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          {@html STATUS_ICONS[variant] ?? STATUS_ICONS.info}
+        </svg>
+      {/if}
+    </div>
 
     <div class="alert-content">
       {#if title}
@@ -93,13 +102,18 @@
     </div>
 
     {#if dismissible}
-      <button
-        type="button"
-        class="alert-close"
-        onclick={handleClose}
-        aria-label="Dismiss"
-      >
-        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.28 3.22a.75.75 0 0 0-1.06 1.06L6.94 8l-3.72 3.72a.75.75 0 1 0 1.06 1.06L8 9.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L9.06 8l3.72-3.72a.75.75 0 0 0-1.06-1.06L8 6.94 4.28 3.22z"/></svg>
+      <button type="button" class="alert-close" onclick={handleClose} aria-label="Dismiss">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          {@html DISMISS_ICON}
+        </svg>
       </button>
     {/if}
   </div>
@@ -107,137 +121,152 @@
 
 <style>
   .alert {
+    --alert-tone: var(--color-base0C);
+    --alert-line: calc(var(--text-sm) * 1.5);
+    --alert-icon-size: 1rem;
     display: flex;
     align-items: flex-start;
-    gap: var(--space-6);
-    border-radius: var(--radius-lg);
-    border: var(--border-width-default) solid;
+    gap: var(--space-4);
+    border-radius: var(--radius-default);
+    border: var(--border-width-default) solid
+      color-mix(in srgb, var(--alert-tone) 25%, transparent);
+    background: color-mix(in srgb, var(--alert-tone) 8%, transparent);
   }
 
-  /* Size variants */
+  /* One hue per status, shared with Toast and Badge (owner 2026-12-09:
+     warning is orange base09, info is cyan base0C). */
+  .alert-info {
+    --alert-tone: var(--color-base0C);
+  }
+
+  .alert-success {
+    --alert-tone: var(--color-base0B);
+  }
+
+  .alert-warning {
+    --alert-tone: var(--color-base09);
+  }
+
+  .alert-error {
+    --alert-tone: var(--color-base08);
+  }
+
+  /* Sizes (sm is the default: most uses asked for it) */
   .alert-sm {
     padding: var(--space-4) var(--space-6);
   }
 
   .alert-md {
+    gap: var(--space-6);
     padding: var(--space-6) var(--space-8);
   }
 
   .alert-lg {
+    --alert-line: calc(var(--text-base) * 1.5);
+    --alert-icon-size: 1.25rem;
+    gap: var(--space-6);
     padding: var(--space-8) var(--space-10);
   }
 
-  /* Variant colors */
-  .alert-info {
-    background: color-mix(in srgb, var(--color-base0D) 8%, transparent);
-    border-color: color-mix(in srgb, var(--color-base0D) 25%, transparent);
-    color: var(--color-base0D);
+  /* Plain: icon and text only, no box. For dialogs, popovers, menus and
+     dense rows, where a boxed message would add a block of height. */
+  .alert.alert-plain {
+    padding: 0;
+    border: none;
+    background: none;
+    gap: var(--space-3);
   }
 
-  .alert-success {
-    background: color-mix(in srgb, var(--color-base0B) 8%, transparent);
-    border-color: color-mix(in srgb, var(--color-base0B) 25%, transparent);
-    color: var(--color-base0B);
-  }
-
-  .alert-warning {
-    background: color-mix(in srgb, var(--color-base0A) 8%, transparent);
-    border-color: color-mix(in srgb, var(--color-base0A) 25%, transparent);
-    color: var(--color-base0A);
-  }
-
-  .alert-error {
-    background: color-mix(in srgb, var(--color-base08) 8%, transparent);
-    border-color: color-mix(in srgb, var(--color-base08) 25%, transparent);
-    color: var(--color-base08);
-  }
-
-  /* Icon */
-  /* One text line tall, so the icon centres on the first line (the title, or
-     the message), however many lines follow. A bare 16px box sat on the top
-     edge of the 21px line and read as misaligned (owner 2026-12-08). */
+  /* Icon: one text line tall, so it centres on the first line (the title,
+     or the message) however many lines follow. */
   .alert-icon {
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: calc(var(--text-sm) * 1.5);
+    height: var(--alert-line);
+    color: var(--alert-tone);
   }
 
-  .alert-lg .alert-icon {
-    height: calc(var(--text-base) * 1.5);
+  .alert-icon :global(svg) {
+    width: var(--alert-icon-size);
+    height: var(--alert-icon-size);
   }
 
-  .alert-icon-default svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .alert-lg .alert-icon-default svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* Content */
   .alert-content {
     flex: 1;
     min-width: 0;
   }
 
+  /* Text stays neutral: raw accents fail 4.5:1 as small text on the light
+     theme (yellow 3.6:1, green 4.3:1). The icon carries the status. */
   .alert-title {
-    font-weight: var(--font-weight-semibold);
     font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
     line-height: 1.5;
-    margin-bottom: var(--space-2);
+    color: var(--color-base06);
+    margin-bottom: var(--space-1);
   }
-
-  .alert-info .alert-title { color: var(--color-base0D); }
-  .alert-success .alert-title { color: var(--color-base0B); }
-  .alert-warning .alert-title { color: var(--color-base0A); }
-  .alert-error .alert-title { color: var(--color-base08); }
 
   .alert-message {
     font-size: var(--text-sm);
-    color: var(--color-base05);
     line-height: 1.5;
+    color: var(--color-base05);
   }
 
+  .alert-lg .alert-title,
   .alert-lg .alert-message {
     font-size: var(--text-base);
   }
 
+  /* A plain line reads in the status's text tone, as the error lines it
+     replaces did, mixed toward the body text for contrast. */
+  .alert-plain .alert-message {
+    color: color-mix(in oklab, var(--alert-tone) 80%, var(--color-base05));
+  }
+
   .alert-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .alert-md .alert-actions,
+  .alert-lg .alert-actions {
     margin-top: var(--space-6);
   }
 
-  /* Close button */
   .alert-close {
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 24px;
-    height: 24px;
+    width: var(--alert-line);
+    height: var(--alert-line);
     padding: 0;
-    margin: calc(var(--space-2) * -1);
     border: none;
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-default);
     background: transparent;
-    color: currentColor;
-    opacity: 0.6;
+    color: var(--color-base04);
     cursor: pointer;
-    transition: opacity var(--duration-base) ease, background var(--duration-base) ease;
+    transition:
+      color var(--duration-fast) ease,
+      background var(--duration-fast) ease;
   }
 
   .alert-close:hover {
-    opacity: 1;
-    background: color-mix(in srgb, currentColor 10%, transparent);
+    color: var(--color-base06);
+    background: color-mix(in srgb, var(--alert-tone) 12%, transparent);
+  }
+
+  .alert-close:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-shadow);
   }
 
   .alert-close svg {
-    width: 14px;
-    height: 14px;
+    width: 0.875rem;
+    height: 0.875rem;
   }
 </style>

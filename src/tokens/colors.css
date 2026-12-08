@@ -99,7 +99,7 @@
   --color-text-subtle: var(--gray-8);
   --color-primary: var(--base0D);
   --color-success: var(--base0B);
-  --color-warning: var(--base0A);
+  --color-warning: var(--base09); /* orange (owner 2026-12-09); base0A = highlights */
   --color-error: var(--base08);
   --color-info: var(--base0C);
   --color-border: var(--gray-7);
