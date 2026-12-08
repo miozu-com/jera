@@ -153,11 +153,19 @@
   }
 
   /* Icon */
+  /* One text line tall, so the icon centres on the first line (the title, or
+     the message), however many lines follow. A bare 16px box sat on the top
+     edge of the 21px line and read as misaligned (owner 2026-12-08). */
   .alert-icon {
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
+    height: calc(var(--text-sm) * 1.5);
+  }
+
+  .alert-lg .alert-icon {
+    height: calc(var(--text-base) * 1.5);
   }
 
   .alert-icon-default svg {
@@ -179,6 +187,7 @@
   .alert-title {
     font-weight: var(--font-weight-semibold);
     font-size: var(--text-sm);
+    line-height: 1.5;
     margin-bottom: var(--space-2);
   }
 

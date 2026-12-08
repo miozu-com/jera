@@ -1083,8 +1083,8 @@
       "events": ["onclose"],
       "consumers": ["dash", "admin"],
       "stage": "stable",
-      "revision": 4,
-      "lastReviewed": "2026-10-07",
+      "revision": 5,
+      "lastReviewed": "2026-12-08",
       "breaking": [],
       "docLevel": "standard"
     },
