@@ -1351,8 +1351,8 @@
       "events": ["onclose"],
       "consumers": ["dash", "admin", "miozu"],
       "stage": "stable",
-      "revision": 12,
-      "lastReviewed": "2026-12-06",
+      "revision": 13,
+      "lastReviewed": "2026-12-08",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -1403,8 +1403,8 @@
       "events": ["onclose"],
       "consumers": ["dash"],
       "stage": "beta",
-      "revision": 5,
-      "lastReviewed": "2026-10-19",
+      "revision": 6,
+      "lastReviewed": "2026-12-08",
       "breaking": [],
       "docLevel": "minimal"
     },
@@ -1717,8 +1717,8 @@
       "snippets": ["icon", "children"],
       "consumers": ["dash", "admin"],
       "stage": "stable",
-      "revision": 6,
-      "lastReviewed": "2026-10-31",
+      "revision": 7,
+      "lastReviewed": "2026-12-08",
       "breaking": [],
       "docLevel": "standard"
     },

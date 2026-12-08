@@ -207,8 +207,11 @@
 
   /* Backdrop */
   dialog.sheet::backdrop {
-    background: color-mix(in srgb, var(--color-base00) 70%, transparent);
+    /* Lighter than before (80%, owner 2026-12-08): the page stays readable behind. */
+    background: color-mix(in srgb, var(--color-base00) 55%, transparent);
     backdrop-filter: blur(3px);
+    /* Closed: what the exit fades to (it stayed opaque and cut off before). */
+    opacity: 0;
     transition:
       opacity var(--duration-base) ease-out,
       overlay var(--duration-base) ease-out allow-discrete,

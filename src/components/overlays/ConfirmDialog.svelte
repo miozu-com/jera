@@ -314,8 +314,9 @@
   }
 
   dialog.confirm-dialog::backdrop {
-    background: color-mix(in srgb, var(--color-base00) 80%, transparent);
-    backdrop-filter: blur(8px);
+    /* Lighter than before (80%, owner 2026-12-08): the page stays readable behind. */
+    background: color-mix(in srgb, var(--color-base00) 55%, transparent);
+    backdrop-filter: blur(3px);
   }
 
   /* Entry animation using @starting-style */
@@ -341,7 +342,27 @@
     }
   }
 
-  dialog.confirm-dialog {
+  /* The exit: the closed state is what closing animates to (see Modal). */
+  dialog.confirm-dialog:not([open]) {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+
+  dialog.confirm-dialog::backdrop {
+    opacity: 0;
+  }
+
+  dialog.confirm-dialog,
+  dialog.confirm-dialog::backdrop {
+    transition:
+      opacity var(--duration-fast) ease-in,
+      transform var(--duration-fast) ease-in,
+      overlay var(--duration-fast) ease-in allow-discrete,
+      display var(--duration-fast) ease-in allow-discrete;
+  }
+
+  dialog.confirm-dialog[open],
+  dialog.confirm-dialog[open]::backdrop {
     transition:
       opacity var(--duration-base) ease-out,
       transform var(--duration-base) ease-out,
@@ -349,11 +370,13 @@
       display var(--duration-base) ease-out allow-discrete;
   }
 
-  dialog.confirm-dialog::backdrop {
-    transition:
-      opacity var(--duration-base) ease-out,
-      overlay var(--duration-base) ease-out allow-discrete,
-      display var(--duration-base) ease-out allow-discrete;
+  @media (prefers-reduced-motion: reduce) {
+    dialog.confirm-dialog,
+    dialog.confirm-dialog::backdrop,
+    dialog.confirm-dialog[open],
+    dialog.confirm-dialog[open]::backdrop {
+      transition-duration: 0s;
+    }
   }
 
   .confirm-close {

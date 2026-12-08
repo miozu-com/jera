@@ -383,8 +383,9 @@
 
   /* Native backdrop - automatically handled by browser */
   dialog.modal::backdrop {
-    background: color-mix(in srgb, var(--color-base00) 80%, transparent);
-    backdrop-filter: blur(4px);
+    /* Lighter than before (80%, owner 2026-12-08): the page stays readable behind. */
+    background: color-mix(in srgb, var(--color-base00) 55%, transparent);
+    backdrop-filter: blur(3px);
   }
 
   /* Entry/exit animations using @starting-style */
@@ -410,8 +411,31 @@
     }
   }
 
-  /* Transitions for smooth open/close */
-  dialog.modal {
+  /* The exit (2026-12-08). Closing drops [open], so the closed state is what
+     the dialog animates TO: without opacity 0 here it stayed fully painted for
+     the whole transition and vanished in one frame when display went none.
+     The transition a state change uses is the destination's, so the closed
+     rule carries the exit (shorter, ease-in) and the [open] rule the entry. */
+  dialog.modal:not([open]) {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+
+  dialog.modal::backdrop {
+    opacity: 0;
+  }
+
+  dialog.modal,
+  dialog.modal::backdrop {
+    transition:
+      opacity var(--duration-fast) ease-in,
+      transform var(--duration-fast) ease-in,
+      overlay var(--duration-fast) ease-in allow-discrete,
+      display var(--duration-fast) ease-in allow-discrete;
+  }
+
+  dialog.modal[open],
+  dialog.modal[open]::backdrop {
     transition:
       opacity var(--duration-base) ease-out,
       transform var(--duration-base) ease-out,
@@ -419,11 +443,13 @@
       display var(--duration-base) ease-out allow-discrete;
   }
 
-  dialog.modal::backdrop {
-    transition:
-      opacity var(--duration-base) ease-out,
-      overlay var(--duration-base) ease-out allow-discrete,
-      display var(--duration-base) ease-out allow-discrete;
+  @media (prefers-reduced-motion: reduce) {
+    dialog.modal,
+    dialog.modal::backdrop,
+    dialog.modal[open],
+    dialog.modal[open]::backdrop {
+      transition-duration: 0s;
+    }
   }
 
   .modal-close {
