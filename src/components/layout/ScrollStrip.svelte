@@ -9,8 +9,11 @@
   - drag with the mouse to scroll (a click that did not move still clicks; a
     drag never fires the click it ended on);
   - a vertical mouse wheel scrolls it sideways;
-  - the item matching `activeSelector` is scrolled into view whenever it
-    changes (and on mount), so the selected tab is never off screen.
+  - the item matching `activeSelector` is scrolled into view, clear of the
+    edge fade, on mount and whenever `activeKey` changes (instantly during
+    first paint, smoothly after); it is re-revealed while the strip or its
+    items resize (titles resolving, the pane settling) until the user scrolls
+    the strip by hand.
 
   Touch and trackpads scroll it natively. Keyboard focus moving onto an item
   scrolls it into view by the browser's own rules. Zero deps; one
@@ -59,29 +62,85 @@
     atEnd = el.scrollLeft >= max - 1;
   }
 
-  $effect(() => {
-    if (!el) return;
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    for (const child of el.children) ro.observe(child);
-    return () => ro.disconnect();
-  });
+  // ── keep the active item in view ──
+  // `touched`: the user has scrolled the strip (pointer, wheel, touch or keys),
+  // so resizes stop pulling it back. Input events rather than scroll events:
+  // a strip that grows clamps its scrollLeft and fires a scroll nobody made.
+  let ro = null;
+  let touched = false;
+  // The first second after mount is still first paint (tabs restored, titles
+  // resolving): reveals in it jump instead of animating.
+  let settled = false;
+  let last = {client: -1, left: -1, width: -1};
 
-  // Keep the active item visible. `activeKey` is read so a change re-runs this.
-  $effect(() => {
-    void activeKey;
+  // The fade width in px, so the item lands clear of it (`fade` is any length).
+  function fadePx() {
+    const n = parseFloat(fade);
+    if (!Number.isFinite(n)) return 0;
+    if (fade.endsWith('rem')) return n * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    if (fade.endsWith('em')) return n * parseFloat(getComputedStyle(el).fontSize);
+    return n;
+  }
+
+  function reveal(behavior) {
     if (!el || !activeSelector) return;
     const item = el.querySelector(activeSelector);
     if (!item) return;
-    const pad = 24;
+    const pad = Math.max(24, fadePx());
     const left = item.offsetLeft;
     const right = left + item.offsetWidth;
-    if (left - pad < el.scrollLeft) el.scrollTo({left: left - pad, behavior: 'smooth'});
+    last = {client: el.clientWidth, left, width: item.offsetWidth};
+    if (left - pad < el.scrollLeft) el.scrollTo({left: left - pad, behavior});
     else if (right + pad > el.scrollLeft + el.clientWidth) {
-      el.scrollTo({left: right + pad - el.clientWidth, behavior: 'smooth'});
+      el.scrollTo({left: right + pad - el.clientWidth, behavior});
     }
+  }
+
+  // Widths settle after the first reveal: follow them until the user scrolls.
+  function followActive() {
+    if (touched || !el || !activeSelector) return;
+    const item = el.querySelector(activeSelector);
+    if (!item) return;
+    if (
+      el.clientWidth !== last.client ||
+      item.offsetLeft !== last.left ||
+      item.offsetWidth !== last.width
+    ) {
+      reveal('auto');
+    }
+  }
+
+  $effect(() => {
+    if (!el) return;
+    measure();
+    ro = new ResizeObserver(() => {
+      measure();
+      followActive();
+    });
+    ro.observe(el);
+    for (const child of el.children) ro.observe(child);
+    const settle = setTimeout(() => (settled = true), 1000);
+    return () => {
+      clearTimeout(settle);
+      ro.disconnect();
+      ro = null;
+    };
   });
+
+  // Reveal on mount and on every `activeKey` change (read so a change re-runs this).
+  $effect(() => {
+    void activeKey;
+    if (!el) return;
+    // Items added since mount (restored tabs) must be watched too; observing an
+    // already-observed element is a no-op.
+    for (const child of el.children) ro?.observe(child);
+    touched = false;
+    reveal(settled ? 'smooth' : 'auto');
+  });
+
+  function markTouched() {
+    touched = true;
+  }
 
   // ── drag to scroll (mouse only; touch and pens scroll natively) ──
   const THRESHOLD = 4;
@@ -91,6 +150,7 @@
   let moved = false;
 
   function onpointerdown(event) {
+    markTouched();
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
     if (el.scrollWidth <= el.clientWidth) return;
     pointerId = event.pointerId;
@@ -137,6 +197,7 @@
   // A plain vertical wheel scrolls sideways; a trackpad's own horizontal
   // delta is left alone.
   function onwheel(event) {
+    markTouched();
     if (el.scrollWidth <= el.clientWidth) return;
     if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
     const before = el.scrollLeft;
@@ -154,6 +215,8 @@
   style:--strip-gap={gap}
   style:--strip-fade={fade}
   onscroll={measure}
+  ontouchstart={markTouched}
+  onkeydown={markTouched}
   {onpointerdown}
   {onpointermove}
   onpointerup={end}

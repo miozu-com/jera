@@ -90,10 +90,25 @@
     }, delay);
   }
 
-  function hide() {
+  /** Close at once (Escape, a tap away). */
+  function hideNow() {
     clearTimeout(timeout);
     timeout = null;
     visible = false;
+  }
+
+  /**
+   * Close; a rich bubble (`content`, it may hold a link) waits a short grace
+   * first, so the pointer can cross the gap from the trigger into it — its own
+   * `mouseenter` cancels the close.
+   */
+  function hide() {
+    if (content && visible) {
+      clearTimeout(timeout);
+      timeout = setTimeout(hideNow, 200);
+      return;
+    }
+    hideNow();
   }
 
   function onpointerdown(event) {
@@ -127,7 +142,7 @@
   function onkeydown(event) {
     if (event.key === 'Escape' && visible) {
       event.stopPropagation();
-      hide();
+      hideNow();
     }
   }
 
@@ -170,7 +185,7 @@
   $effect(() => {
     if (!visible) return;
     function onEscape(event) {
-      if (event.key === 'Escape') hide();
+      if (event.key === 'Escape') hideNow();
     }
     document.addEventListener('keydown', onEscape);
     return () => document.removeEventListener('keydown', onEscape);
@@ -182,7 +197,7 @@
     function away(event) {
       if (wrapEl && !wrapEl.contains(event.target)) {
         touched = false;
-        hide();
+        hideNow();
       }
     }
     document.addEventListener('pointerdown', away, true);

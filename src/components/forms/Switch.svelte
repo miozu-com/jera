@@ -132,6 +132,16 @@
     transition: var(--transition-colors);
   }
 
+  /* Touch: grow the hit area past the drawn track (a stack of sm switches is
+     32x16px each). Invisible and outside layout. */
+  @media (pointer: coarse) {
+    .switch-track::after {
+      content: '';
+      position: absolute;
+      inset: -0.5rem -0.25rem;
+    }
+  }
+
   .switch-track-checked {
     background-color: var(--color-base0D);
   }

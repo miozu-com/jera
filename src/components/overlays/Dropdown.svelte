@@ -298,8 +298,10 @@
     top: calc(anchor(bottom) + 4px);
     left: anchor(left);
 
-    /* Auto-flip when near viewport edges */
-    position-try-fallbacks: flip-block, flip-inline;
+    /* Auto-flip when near viewport edges; when neither side fits (a 20rem
+       panel under a mid-row trigger on a phone), pin it to the left gutter. */
+    position-try-fallbacks: flip-block, flip-inline, --jera-fit-inline;
+    max-inline-size: calc(100vw - 1rem);
 
     &[data-position="bottom-end"] {
       left: unset;
@@ -309,6 +311,8 @@
     &[data-position="bottom-center"] {
       left: anchor(center);
       translate: -50% 0;
+      /* translate cannot be undone inside @position-try, so no gutter pin */
+      position-try-fallbacks: flip-block, flip-inline;
     }
 
     &[data-position="top-start"] {
@@ -329,7 +333,13 @@
       bottom: calc(anchor(top) + 4px);
       left: anchor(center);
       translate: -50% 0;
+      position-try-fallbacks: flip-block, flip-inline;
     }
+  }
+
+  @position-try --jera-fit-inline {
+    left: 0.5rem;
+    right: auto;
   }
 
   /* JS fallback: animation for top-positioned */

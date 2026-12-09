@@ -618,8 +618,8 @@
       "events": ["onchange"],
       "consumers": ["admin", "miozu", "dash"],
       "stage": "stable",
-      "revision": 5,
-      "lastReviewed": "2026-10-23",
+      "revision": 6,
+      "lastReviewed": "2026-11-29",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -675,8 +675,8 @@
       "events": ["onchange", "onclick"],
       "consumers": ["dash", "admin"],
       "stage": "stable",
-      "revision": 6,
-      "lastReviewed": "2026-10-05",
+      "revision": 7,
+      "lastReviewed": "2026-10-26",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -2555,8 +2555,8 @@
       "events": [],
       "consumers": ["dash"],
       "stage": "beta",
-      "revision": 1,
-      "lastReviewed": "2026-10-05",
+      "revision": 2,
+      "lastReviewed": "2026-10-26",
       "breaking": [],
       "docLevel": "none"
     },
@@ -3045,7 +3045,7 @@
       "snippets": ["children", "content"],
       "cssVars": ["--tooltip-max-width", "--tooltip-color", "--tooltip-bg", "--tooltip-border", "--tooltip-radius", "--tooltip-weight"],
       "stage": "stable",
-      "revision": 8,
+      "revision": 9,
       "lastReviewed": "2026-11-25",
       "breaking": [],
       "docLevel": "standard"
@@ -3540,8 +3540,8 @@
       },
       "snippets": ["trigger", "children"],
       "stage": "beta",
-      "revision": 10,
-      "lastReviewed": "2026-10-17",
+      "revision": 11,
+      "lastReviewed": "2026-10-26",
       "breaking": [
         "v2: Content portaled to body via fixed positioning instead of relative. Consumers using :global(.dropdown-content) position overrides should remove them."
       ],

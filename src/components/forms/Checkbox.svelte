@@ -71,6 +71,8 @@
     <svg
       class="checkbox-icon"
       class:checkbox-icon-visible={checked || indeterminate}
+      aria-hidden="true"
+      focusable="false"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
