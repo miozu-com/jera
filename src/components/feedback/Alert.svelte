@@ -220,9 +220,11 @@
     overflow-wrap: anywhere;
   }
 
-  /* Untitled message with actions: the actions sit on the message line when
-     they fit and wrap under it when they don't. The negative block margin
-     keeps a 2rem button from making the line (and the box) taller. */
+  /* Untitled message with actions: the actions sit at the end of the
+     message line when the whole message fits beside them, and wrap under it,
+     still at the end, when it doesn't. The negative block margin keeps a 2rem
+     button from making the line (and the box) taller, so the icon stays on
+     the text's line. */
   .alert-content-inline {
     display: flex;
     flex-wrap: wrap;
@@ -231,16 +233,13 @@
   }
 
   .alert-content-inline .alert-message {
-    flex: 1 1 16ch;
+    flex: 1 1 auto;
   }
 
   .alert-content-inline .alert-actions {
     margin-top: 0;
+    margin-inline-start: auto;
     margin-block: calc((var(--alert-line) - 2rem) / 2);
-  }
-
-  .alert-plain .alert-content-inline .alert-actions {
-    margin-block: 0;
   }
 
   /* Text stays neutral: raw accents fail 4.5:1 as small text on the light
