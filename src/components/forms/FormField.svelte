@@ -100,7 +100,7 @@
          2026-09-27). One described element covers every combination. -->
     <div class="form-field-footer" id={describedById}>
       {#if error}
-        <p class="form-field-error">{error}</p>
+        <p class="form-field-error" role="alert">{error}</p>
       {:else if hint}
         <p class="form-field-hint">{hint}</p>
       {/if}

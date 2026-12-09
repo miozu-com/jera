@@ -18,6 +18,9 @@
     Please review your settings before continuing.
   </Alert>
 
+  @example Under one hand-built field (helper-text size, reads like a FormField error)
+  <Alert variant="error" plain size="xs">Enter a price above zero.</Alert>
+
   @example Plain: no box, for dialogs, popovers and dense rows
   <Alert variant="error" plain>Couldn't save. Try again.</Alert>
 
@@ -87,7 +90,7 @@
       {/if}
     </div>
 
-    <div class="alert-content">
+    <div class="alert-content" class:alert-content-inline={actions && !title}>
       {#if title}
         <div class="alert-title">{title}</div>
       {/if}
@@ -156,6 +159,19 @@
     padding: var(--space-4) var(--space-6);
   }
 
+  /* xs: the helper-text size, for an error under one hand-built field so it
+     reads the same as a FormField error. */
+  .alert-xs {
+    --alert-line: calc(var(--text-xs) * 1.5);
+    --alert-icon-size: 0.75rem;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .alert-xs .alert-title,
+  .alert-xs .alert-message {
+    font-size: var(--text-xs);
+  }
+
   .alert-md {
     gap: var(--space-6);
     padding: var(--space-6) var(--space-8);
@@ -177,6 +193,10 @@
     gap: var(--space-3);
   }
 
+  .alert.alert-plain.alert-xs {
+    gap: var(--space-2);
+  }
+
   /* Icon: one text line tall, so it centres on the first line (the title,
      or the message) however many lines follow. */
   .alert-icon {
@@ -196,6 +216,31 @@
   .alert-content {
     flex: 1;
     min-width: 0;
+    /* A long URL or id wraps inside the box instead of running out of it. */
+    overflow-wrap: anywhere;
+  }
+
+  /* Untitled message with actions: the actions sit on the message line when
+     they fit and wrap under it when they don't. The negative block margin
+     keeps a 2rem button from making the line (and the box) taller. */
+  .alert-content-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .alert-content-inline .alert-message {
+    flex: 1 1 16ch;
+  }
+
+  .alert-content-inline .alert-actions {
+    margin-top: 0;
+    margin-block: calc((var(--alert-line) - 2rem) / 2);
+  }
+
+  .alert-plain .alert-content-inline .alert-actions {
+    margin-block: 0;
   }
 
   /* Text stays neutral: raw accents fail 4.5:1 as small text on the light

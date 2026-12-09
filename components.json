@@ -1093,9 +1093,9 @@
           "description": "Show close button"
         },
         "size": {
-          "type": "'sm'|'md'|'lg'",
+          "type": "'xs'|'sm'|'md'|'lg'",
           "default": "'sm'",
-          "description": "Alert size"
+          "description": "Alert size; xs is the helper-text size for an error under one hand-built field"
         },
         "plain": {
           "type": "boolean",
@@ -1125,7 +1125,7 @@
         "admin"
       ],
       "stage": "stable",
-      "revision": 6,
+      "revision": 7,
       "lastReviewed": "2026-12-09",
       "breaking": [
         {
@@ -4362,14 +4362,18 @@
       "path": "src/components/forms/FormField.svelte",
       "description": "Label-pairing wrapper for one editable row: label, control, hint/error, live counter, provenance/AI meta slot",
       "props": {
-        "layout": { "type": "'stacked'|'inline'", "default": "'stacked'", "description": "inline: a short label on the control's row (opt-in)" },
+        "layout": {
+          "type": "'stacked'|'inline'",
+          "default": "'stacked'",
+          "description": "inline: a short label on the control's row (opt-in)"
+        },
         "label": {
           "type": "string",
           "description": "The field's visible label (--text-xs medium base04)"
         },
         "for": {
           "type": "string",
-          "description": "The id of the control inside children \u2014 wires <label for>"
+          "description": "The id of the control inside children — wires <label for>"
         },
         "hint": {
           "type": "string|null",
@@ -4389,7 +4393,7 @@
         "counter": {
           "type": "{value: number, max: number, soft?: number}|null",
           "default": "null",
-          "description": "Live character/item counter \u2014 base04 under soft, base09 past soft, base08 past max"
+          "description": "Live character/item counter — base04 under soft, base09 past soft, base08 past max"
         },
         "class": {
           "type": "string",
@@ -4398,13 +4402,15 @@
         }
       },
       "snippets": {
-        "children": "The control \u2014 called with (describedById) so it can wire its own aria-describedby",
-        "meta": "Optional trailing slot beside the label \u2014 a provenance chip, a regenerate button"
+        "children": "The control — called with (describedById) so it can wire its own aria-describedby",
+        "meta": "Optional trailing slot beside the label — a provenance chip, a regenerate button"
       },
-      "consumers": ["dash"],
+      "consumers": [
+        "dash"
+      ],
       "stage": "beta",
-      "revision": 5,
-      "lastReviewed": "2026-10-11",
+      "revision": 6,
+      "lastReviewed": "2026-12-09",
       "breaking": [],
       "docLevel": "minimal"
     },
