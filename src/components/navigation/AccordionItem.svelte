@@ -400,13 +400,21 @@
   /*
     Summary (opt-in): a two-line trigger, the title line (title, badge, trailing)
     over one meta line. After the base trigger and the size rules so it wins on
-    the same specificity; the lg rule repeats height: auto because
-    `.accordion-item-lg .accordion-trigger` fixes 3rem.
+    the same specificity; the sm and lg rules repeat height: auto because
+    `.accordion-item-sm .accordion-trigger` fixes 2rem with no padding and
+    `.accordion-item-lg .accordion-trigger` fixes 3rem: a fixed height stops
+    the two lines from growing (larger text overflows it).
   */
   .accordion-trigger-summary {
     height: auto;
     min-height: 2.75rem;
     padding-block: var(--space-4);
+  }
+
+  .accordion-item-sm .accordion-trigger-summary {
+    height: auto;
+    min-height: 2rem;
+    padding-block: var(--space-2);
   }
 
   .accordion-item-lg .accordion-trigger-summary {

@@ -176,6 +176,57 @@ test("summary gets the open state", () => {
   );
 });
 
+test("summary: every size that fixes the trigger's height lets the two lines grow", () => {
+  // Server renders carry no layout, so this reads the stylesheet: a size rule
+  // that fixes `.accordion-trigger`'s height beats `.accordion-trigger-summary`
+  // (two classes against one) unless the size has its own summary rule, later
+  // in the sheet, with `height: auto` (revision 11 missed it for sm).
+  const source = readFileSync(
+    new URL(
+      "../src/components/navigation/AccordionItem.svelte",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  const css = source.slice(source.indexOf("<style>"));
+  const block = (selector) => {
+    const at = css.indexOf(`\n  ${selector} {`);
+    return at < 0 ? null : { at, body: css.slice(at, css.indexOf("}", at)) };
+  };
+  const fixed = [
+    ...css.matchAll(
+      /\n {2}\.accordion-item-(\w+) \.accordion-trigger \{([^}]*)\}/g,
+    ),
+  ]
+    .filter(([, , body]) =>
+      /\bheight:\s*(?!auto)[^;\s]/.test(body.replace(/min-height/g, "")),
+    )
+    .map(([, size]) => size);
+  // The parse found the two sizes known to fix it; any size added later is checked too.
+  assert.ok(fixed.includes("sm") && fixed.includes("lg"), `fixed-height sizes: ${fixed}`);
+  for (const size of fixed) {
+    const sizeRule = block(`.accordion-item-${size} .accordion-trigger`);
+    const summaryRule = block(
+      `.accordion-item-${size} .accordion-trigger-summary`,
+    );
+    assert.ok(summaryRule, `no summary rule for size ${size}`);
+    assert.ok(
+      summaryRule.at > sizeRule.at,
+      `the ${size} summary rule must follow the ${size} trigger rule`,
+    );
+    assert.match(
+      summaryRule.body,
+      /\n\s+height: auto;/,
+      `size ${size}: the summary trigger keeps a fixed height`,
+    );
+    assert.match(
+      summaryRule.body,
+      /padding-block:/,
+      `size ${size}: the summary trigger has no block padding`,
+    );
+  }
+});
+
 // Revision 10 markup (before `summary` existed) for the fixture's items, normalised with `dom()`.
 const REV10_SOLO_FOLDED =
   '<div class="accordion-item  svelte-H accordion-item-solo"><button type="button" id="trigger-solo" class="accordion-trigger svelte-H" aria-expanded="false" aria-controls="content-solo"><span class="mark">1</span> <span class="accordion-title svelte-H">Products</span> <span class="accordion-badge svelte-H">3</span> <span class="tag">Optional</span> <span class="accordion-indicator svelte-H"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></button> </div>';

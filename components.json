@@ -1940,7 +1940,7 @@
       "snippets": ["children", "leading", "trailing", "indicator", "meta", "summary"],
       "consumers": ["dash", "miozu"],
       "stage": "stable",
-      "revision": 11,
+      "revision": 12,
       "lastReviewed": "2026-12-11",
       "breaking": [
         {
