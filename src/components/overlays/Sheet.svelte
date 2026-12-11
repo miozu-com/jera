@@ -19,6 +19,13 @@
   a detail drawer on a desktop screen. Below 40rem it falls back to the bottom
   sheet, so the consumer never branches. 'bottom' (default) is unchanged.
 
+  `modal` (rev 7, default true and unchanged): `modal={false}` opens with
+  show(): no ::backdrop, dim or blur, the page beside the panel stays usable.
+  Escape closes it while focus is inside it; an outside press does not
+  (`closeOnBackdrop` has no meaning). Focus moves in on open and back to the
+  opener on close. Stacks above the page at `--z-modal`. A change of `modal`
+  while open (a breakpoint crossed) reopens it in the new mode, focus kept.
+
   @example
   <Sheet bind:open={showSheet} ariaLabel="Workspaces">
     <nav>…</nav>
@@ -27,6 +34,7 @@
 <script>
   let {
     open = $bindable(false),
+    modal = true,
     closeOnBackdrop = true,
     closeOnEscape = true,
     showHandle = true,
@@ -46,18 +54,78 @@
   let capturedEl = null;
   let capturedPointerId = null;
 
+  // modal={false} bookkeeping. Plain: no template reads them.
+  let openedModal = true; // how the open dialog was shown
+  let opener = null; // focus to hand back when a modeless sheet closes
+  let staleCloses = 0; // close events a mode switch queued
+
+  const FOCUSABLE =
+    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
   // Sync the bindable `open` with the native dialog's modal state.
   $effect(() => {
     if (!dialogEl) return;
     if (open && !dialogEl.open) {
-      dialogEl.showModal();
+      showDialog();
     } else if (!open && dialogEl.open) {
       dialogEl.close();
+    } else if (open && dialogEl.open && openedModal !== modal) {
+      switchMode();
     }
   });
 
+  function showDialog() {
+    openedModal = modal;
+    if (modal) dialogEl.showModal();
+    else showModeless();
+  }
+
+  /** show(): no top layer, no backdrop. Remember the opener, then move focus in. */
+  function showModeless() {
+    const active = document.activeElement;
+    opener = active && active !== document.body && !dialogEl.contains(active) ? active : null;
+    dialogEl.show();
+    // The browser may focus the panel (tabindex -1) or nothing: a control first.
+    const panel = dialogEl.firstElementChild;
+    const now = document.activeElement;
+    if (now && now !== panel && dialogEl.contains(now)) return;
+    const target =
+      dialogEl.querySelector('[autofocus]') ??
+      [...dialogEl.querySelectorAll(FOCUSABLE)].find((el) => el.getClientRects().length > 0) ??
+      panel;
+    target?.focus({ preventScroll: true });
+  }
+
+  /** `modal` changed while open: reopen in the new mode, focus where it was. */
+  function switchMode() {
+    const active = document.activeElement;
+    const keep = dialogEl.contains(active) ? active : null;
+    const back = openedModal ? null : opener;
+    staleCloses++;
+    dialogEl.close(); // a modal close hands focus back to its opener itself
+    back?.focus({ preventScroll: true }); // so the next show records the same opener
+    showDialog();
+    keep?.focus({ preventScroll: true });
+  }
+
+  /** A modeless close: focus back to the opener if it was inside or would be lost. */
+  function returnFocus() {
+    const back = opener;
+    opener = null;
+    if (!back?.isConnected) return;
+    const active = document.activeElement;
+    if (!active || active === document.body || dialogEl?.contains(active)) {
+      back.focus({ preventScroll: true });
+    }
+  }
+
   // Native close event (ESC, .close(), backdrop) — reset drag + notify consumer.
   function handleClose() {
+    if (staleCloses > 0) {
+      staleCloses--;
+      if (dialogEl?.open) return; // queued by a mode switch; it is open again
+    }
+    if (!openedModal) returnFocus();
     open = false;
     dragY = 0;
     onclose();
@@ -67,10 +135,26 @@
     if (!closeOnEscape) e.preventDefault();
   }
 
+  /**
+   * modal={false}: show() dialogs get no cancel on Escape, so read the key
+   * while focus is inside. Not when it was handled already, came from a dialog
+   * opened from the sheet, or an open auto popover inside holds it (that closes).
+   */
+  function handleKeydown(e) {
+    if (e.key !== 'Escape' || !closeOnEscape || e.defaultPrevented || e.isComposing) return;
+    const from = e.target instanceof Element ? e.target : null;
+    if (from?.closest('dialog') !== dialogEl) return;
+    for (const el of dialogEl.querySelectorAll(':popover-open')) {
+      if (el.popover === 'auto') return;
+    }
+    e.preventDefault();
+    close();
+  }
+
   // A click whose target is the dialog itself is a backdrop click (children
-  // sit inside .sheet-panel, so they never match).
+  // sit inside .sheet-panel, so they never match). A modeless sheet has none.
   function handleBackdropClick(e) {
-    if (closeOnBackdrop && e.target === dialogEl) dialogEl.close();
+    if (modal && closeOnBackdrop && e.target === dialogEl) dialogEl.close();
   }
 
   function close() {
@@ -110,15 +194,18 @@
   class={['sheet', className]}
   class:sheet-dragging={dragging}
   class:sheet-right={side === 'right'}
+  class:sheet-modeless={!modal}
   style="--sheet-y: {dragY}px"
   aria-label={ariaLabel || undefined}
-  aria-modal="true"
+  aria-modal={modal ? 'true' : undefined}
   onclose={handleClose}
   oncancel={handleCancel}
   onclick={handleBackdropClick}
+  onkeydown={modal ? undefined : handleKeydown}
   {...rest}
 >
-  <div class="sheet-panel">
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -- -1 when modeless only: a press on the panel's text keeps focus inside, so Escape still closes it -->
+  <div class="sheet-panel" tabindex={modal ? undefined : -1}>
     {#if showHandle}
       <div
         class="sheet-handle-zone"
@@ -224,6 +311,17 @@
     dialog.sheet[open]::backdrop {
       opacity: 0;
     }
+  }
+
+  /* modal={false}: show() puts it in no top layer and draws no ::backdrop, so
+     it stacks above the page here. The full-screen layer lets pointer input
+     through to the page beside the panel; only the panel takes it. */
+  dialog.sheet.sheet-modeless {
+    z-index: var(--z-modal);
+    pointer-events: none;
+  }
+  dialog.sheet.sheet-modeless .sheet-panel {
+    pointer-events: auto;
   }
 
   /* side="right": a full-height drawer from 40rem up; the bottom sheet below. */

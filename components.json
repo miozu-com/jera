@@ -1408,7 +1408,7 @@
       "name": "Sheet",
       "category": "overlays",
       "path": "src/components/overlays/Sheet.svelte",
-      "description": "Bottom-sheet overlay (native dialog top-layer, drag-to-dismiss); side=right drawer on wide screens",
+      "description": "Bottom-sheet overlay (native dialog top-layer, drag-to-dismiss); side=right drawer on wide screens; modal=false leaves the page usable (show(), no backdrop)",
       "props": {
         "open": {
           "type": "boolean",
@@ -1416,10 +1416,15 @@
           "bindable": true,
           "description": "Sheet visibility (bindable)"
         },
+        "modal": {
+          "type": "boolean",
+          "default": "true",
+          "description": "false: opened with show(), no ::backdrop, dim or blur, the page beside it stays usable; Escape closes it while focus is inside, outside presses do not; focus moves in on open and back to the opener on close; stacks at --z-modal. A change while open reopens it in the new mode. true (default) is unchanged"
+        },
         "closeOnBackdrop": {
           "type": "boolean",
           "default": "true",
-          "description": "Close when clicking the backdrop"
+          "description": "Close when clicking the backdrop (modal only: a modeless sheet has none)"
         },
         "closeOnEscape": {
           "type": "boolean",
@@ -1451,8 +1456,8 @@
       "events": ["onclose"],
       "consumers": ["dash"],
       "stage": "beta",
-      "revision": 6,
-      "lastReviewed": "2026-12-08",
+      "revision": 7,
+      "lastReviewed": "2026-12-11",
       "breaking": [],
       "docLevel": "minimal"
     },
