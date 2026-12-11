@@ -1419,7 +1419,7 @@
         "modal": {
           "type": "boolean",
           "default": "true",
-          "description": "false: opened with show(), no ::backdrop, dim or blur, the page beside it stays usable; Escape closes it while focus is inside, outside presses do not; focus moves in on open and back to the opener on close; stacks at --z-modal. A change while open reopens it in the new mode. true (default) is unchanged"
+          "description": "false: opened with show(), no ::backdrop, dim or blur, the page beside it stays usable; Escape closes it while focus is inside, outside presses do not; focus moves in on open and back to the opener (the element focused when it opened) on close; Safari focuses no link or button on a click, so a trigger focuses itself before it opens the sheet; stacks at --z-modal. A change while open reopens it in the new mode. true (default) is unchanged"
         },
         "closeOnBackdrop": {
           "type": "boolean",

@@ -2,6 +2,10 @@
  * Sheet: the markup as the server renders it. There is no DOM here, so
  * showModal()/show(), Escape, focus moves and drag-to-dismiss are not
  * exercised; these tests pin the modal and modeless contracts in the markup.
+ * The modeless behaviour runs in Chromium in dash's Team chat harness
+ * (tests/e2e/team-chat-sheet.spec.js: no backdrop, the page beside usable,
+ * Escape inside and outside, a menu's and a nested dialog's own Escape, focus
+ * in and back, a mode change while open).
  */
 
 import "./helpers/svelte-server.js";

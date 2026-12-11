@@ -16,10 +16,13 @@ This project is pre-1.0: breaking changes bump the **minor** version.
 dialog gets no `cancel`, so the sheet reads the key; an open auto popover or a
 dialog opened from the sheet keeps its own Escape); an outside press does not
 close it and `closeOnBackdrop` has no meaning. Focus moves into it on open and
-back to the opener on close, as the modal path does; a press on the panel's
-text keeps focus inside (the panel is `tabindex="-1"` when modeless). Out of the
-top layer, it stacks above the page at `--z-modal`, the full-screen layer lets
-pointer input through, and only the panel takes it. A change of `modal` while
+back to the opener on close, as the modal path does. The opener is the element
+focused when the sheet opens: Safari focuses no link or button on a click, so a
+trigger focuses itself before it opens the sheet (the modal path's native focus
+return needs the same). A press on the panel's text keeps focus inside (the
+panel is `tabindex="-1"` when modeless). Out of the top layer, it stacks above
+the page at `--z-modal`, the full-screen layer lets pointer input through, and
+only the panel takes it. A change of `modal` while
 open (a breakpoint crossed) reopens it in the new mode with focus kept and no
 `onclose`.
 
