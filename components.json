@@ -1931,13 +1931,14 @@
           "type": "string|number",
           "default": "null",
           "description": "Badge text in header"
-        }
+        },
+        "summary": {"type": "Snippet (open: boolean)", "default": "undefined", "description": "A meta line under the title inside the trigger (opt-in). The trigger becomes two lines: the title with `trailing` beside it, then the summary (12px/400, --accordion-summary-color else base04, one line, ellipsis). It is the trigger's accessible description (aria-describedby), not part of its name. With size lg the trigger is at least 3.5rem and the title is --text-base."}
       },
-      "snippets": ["children", "leading", "trailing", "indicator", "meta"],
+      "snippets": ["children", "leading", "trailing", "indicator", "meta", "summary"],
       "consumers": ["dash", "miozu"],
       "stage": "stable",
-      "revision": 10,
-      "lastReviewed": "2026-12-06",
+      "revision": 11,
+      "lastReviewed": "2026-12-11",
       "breaking": [
         {
           "revision": 7,

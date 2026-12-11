@@ -46,6 +46,12 @@
   @example Large (opt-in) — a step row in a numbered path, 48px trigger, body-size title
   <AccordionItem {accordion} title="Find products worth buying" size="lg" flush>…</AccordionItem>
 
+  @example Summary (opt-in): a meta line under the title inside the trigger, the trigger's description and not its name
+  <AccordionItem {accordion} title="Products" size="lg" flush>
+    {#snippet summary(open)}<b>2</b> products · <b>20</b> units{/snippet}
+    …
+  </AccordionItem>
+
   @example Meta (interactive content right of the title, outside the trigger button) + small
   <AccordionItem title="Competition" size="sm">
     {#snippet meta()}<Badge onremove={clear}>≤ 20 sellers</Badge>{/snippet}
@@ -69,6 +75,8 @@
     trailing,
     indicator,
     meta,
+    /** Snippet `(open: boolean)`: a meta line under the title, inside the trigger (opt-in). */
+    summary,
     size = 'md',
     /** 'default' | 'quiet' | 'meta' — quiet: a secondary disclosure, dense 500-weight base05 title, 12px chevron; meta: a 12px/400 meta line (`--accordion-meta-color`, else base04) that reads as a note, not a heading (opt-in). */
     tone = 'default',
@@ -104,17 +112,33 @@
     id="trigger-{itemId}"
     class="accordion-trigger"
     class:accordion-trigger-open={isOpen}
+    class:accordion-trigger-summary={!!summary}
     aria-expanded={isOpen}
     aria-controls="content-{itemId}"
+    aria-describedby={summary ? `summary-${itemId}` : undefined}
     {disabled}
     onclick={handleClick}
   >
     {#if leading}{@render leading()}{/if}
-    <span class="accordion-title">{title}</span>
-    {#if badge != null}
-      <span class="accordion-badge">{badge}</span>
+    {#if summary}
+      <!-- The summary is the trigger's description, not part of its name: hidden from the name, referenced by aria-describedby. -->
+      <span class="accordion-heading">
+        <span class="accordion-title-line">
+          <span class="accordion-title">{title}</span>
+          {#if badge != null}
+            <span class="accordion-badge">{badge}</span>
+          {/if}
+          {#if trailing}{@render trailing()}{/if}
+        </span>
+        <span class="accordion-summary" id="summary-{itemId}" aria-hidden="true">{@render summary(isOpen)}</span>
+      </span>
+    {:else}
+      <span class="accordion-title">{title}</span>
+      {#if badge != null}
+        <span class="accordion-badge">{badge}</span>
+      {/if}
+      {#if trailing}{@render trailing()}{/if}
     {/if}
-    {#if trailing}{@render trailing()}{/if}
     <span class="accordion-indicator" class:accordion-indicator-open={isOpen}>
       {#if indicator}
         {@render indicator(isOpen)}
@@ -371,6 +395,55 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  /*
+    Summary (opt-in): a two-line trigger, the title line (title, badge, trailing)
+    over one meta line. After the base trigger and the size rules so it wins on
+    the same specificity; the lg rule repeats height: auto because
+    `.accordion-item-lg .accordion-trigger` fixes 3rem.
+  */
+  .accordion-trigger-summary {
+    height: auto;
+    min-height: 2.75rem;
+    padding-block: var(--space-4);
+  }
+
+  .accordion-item-lg .accordion-trigger-summary {
+    height: auto;
+    min-height: 3.5rem;
+    padding-block: var(--space-5);
+    font-size: var(--text-base);
+  }
+
+  .accordion-heading {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .accordion-title-line {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .accordion-title-line .accordion-title {
+    flex: 0 1 auto;
+  }
+
+  .accordion-summary {
+    overflow: hidden;
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.35;
+    color: var(--accordion-summary-color, var(--color-base04));
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
   }
 
   /* Badge */

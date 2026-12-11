@@ -114,3 +114,85 @@ test("orphan guard: the client build throws in dev on a solo item inside the Acc
   assert.match(js.code, /accordion-item-solo/);
   assert.match(js.code, /throw new Error\(/);
 });
+
+// ---------------------------------------------------------------------------
+// summary (opt-in, revision 11): a meta line under the title inside the trigger
+// ---------------------------------------------------------------------------
+
+const { default: SummaryFixture } =
+  await import("./fixtures/AccordionSummary.svelte");
+
+/** Hydration comments and the CSS-hash class differ between builds; the DOM does not. */
+const dom = (body) =>
+  body.replace(/<!--[^>]*-->/g, "").replace(/svelte-[a-z0-9]+/g, "svelte-H");
+const summaryHtml = (props) => render(SummaryFixture, { props }).body;
+
+test("summary: a second line inside the trigger, the description and not the name", () => {
+  const body = summaryHtml({ withSummary: true });
+  const trigger = tag(body, /id="trigger-solo"/);
+  assert.equal(attr(trigger, "aria-describedby"), "summary-solo");
+  assert.match(trigger, /accordion-trigger-summary/);
+
+  const line = tag(body, /id="summary-solo"/);
+  assert.equal(attr(line, "aria-hidden"), "true");
+  assert.match(line, /class="accordion-summary/);
+  assert.match(
+    dom(body),
+    /id="summary-solo"[^>]*><b>2<\/b> products · folded<\/span>/,
+  );
+
+  // Title, badge and trailing share the title line; the summary sits under it.
+  const titleLine = dom(body).match(
+    /<span class="accordion-title-line[^"]*">(.*?)<\/span> <span class="accordion-summary/,
+  );
+  assert.ok(titleLine, "the title line precedes the summary");
+  assert.match(titleLine[1], /class="accordion-title[^"]*">Products<\/span>/);
+  assert.match(titleLine[1], /class="accordion-badge[^"]*">3<\/span>/);
+  assert.match(titleLine[1], /<span class="tag">Optional<\/span>/);
+  // Leading stays before the heading, outside it.
+  assert.match(
+    dom(body),
+    /<span class="mark">1<\/span> <span class="accordion-heading/,
+  );
+});
+
+test("summary gets the open state", () => {
+  const body = summaryHtml({
+    withSummary: true,
+    group: true,
+    expanded: ["one"],
+  });
+  assert.match(
+    dom(body),
+    /id="summary-one"[^>]*><b>2<\/b> products · open<\/span>/,
+  );
+  assert.match(
+    dom(body),
+    /id="summary-two"[^>]*><b>2<\/b> products · folded<\/span>/,
+  );
+  assert.equal(
+    attr(tag(body, /id="trigger-one"/), "aria-describedby"),
+    "summary-one",
+  );
+});
+
+// Revision 10 markup (before `summary` existed) for the fixture's items, normalised with `dom()`.
+const REV10_SOLO_FOLDED =
+  '<div class="accordion-item  svelte-H accordion-item-solo"><button type="button" id="trigger-solo" class="accordion-trigger svelte-H" aria-expanded="false" aria-controls="content-solo"><span class="mark">1</span> <span class="accordion-title svelte-H">Products</span> <span class="accordion-badge svelte-H">3</span> <span class="tag">Optional</span> <span class="accordion-indicator svelte-H"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></button> </div>';
+const REV10_SOLO_OPEN =
+  '<div class="accordion-item  svelte-H accordion-item-solo"><button type="button" id="trigger-solo" class="accordion-trigger svelte-H accordion-trigger-open" aria-expanded="true" aria-controls="content-solo"><span class="mark">1</span> <span class="accordion-title svelte-H">Products</span> <span class="accordion-badge svelte-H">3</span> <span class="tag">Optional</span> <span class="accordion-indicator svelte-H accordion-indicator-open"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></button> <div id="content-solo" class="accordion-content svelte-H" role="region" aria-labelledby="trigger-solo"><div class="accordion-body svelte-H">Body</div></div></div>';
+const REV10_GROUP_LG_FLUSH =
+  '<div class="jera-accordion  svelte-H jera-accordion-flush"><div class="accordion-item  svelte-H accordion-item-lg accordion-item-flush"><button type="button" id="trigger-one" class="accordion-trigger svelte-H accordion-trigger-open" aria-expanded="true" aria-controls="content-one"><span class="mark">1</span> <span class="accordion-title svelte-H">Products</span>   <span class="accordion-indicator svelte-H accordion-indicator-open"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></button> <div id="content-one" class="accordion-content svelte-H" role="region" aria-labelledby="trigger-one"><div class="accordion-body svelte-H">Body one</div></div></div> <div class="accordion-item  svelte-H accordion-item-lg accordion-item-flush"><button type="button" id="trigger-two" class="accordion-trigger svelte-H" aria-expanded="false" aria-controls="content-two"> <span class="accordion-title svelte-H">Send</span>   <span class="accordion-indicator svelte-H"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span></button> </div></div>';
+
+test("no summary: the revision 10 markup", () => {
+  assert.equal(dom(summaryHtml({})), REV10_SOLO_FOLDED);
+  assert.equal(dom(summaryHtml({ open: true })), REV10_SOLO_OPEN);
+  assert.equal(
+    dom(summaryHtml({ group: true, expanded: ["one"] })),
+    REV10_GROUP_LG_FLUSH,
+  );
+  assert.doesNotMatch(
+    summaryHtml({ open: true }),
+    /aria-describedby|accordion-heading|accordion-summary/,
+  );
+});
