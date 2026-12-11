@@ -44,6 +44,13 @@
     {#snippet head(isCollapsed)}Publish a product · Expired{/snippet}
   </Card>
 
+  @example Compact + collapsible + toggleCorner: a record that opens in place to edit; while open the head row goes and the status and an icon-only toggle sit in the top-end corner
+  <Card density="compact" as="article" collapsible toggleCorner toggleLabel="Poncho rojo" bind:collapsed>
+    {#snippet head(isCollapsed)}<span>Poncho rojo</span><span>12</span>{/snippet}
+    {#snippet status()}Saved{/snippet}
+    <div style="padding-inline-end: 8rem">…the first body row, clear of the corner…</div>
+  </Card>
+
   @example Compact + statusCorner — on a narrow container the folded row's status (a link) leaves the row for its bottom-end corner, so the head keeps the full width; the head's last line leaves room at its end
   <Card density="compact" collapsible collapsed statusCorner>
     {#snippet head(isCollapsed)}<span>Search Amazon for Citizen watches</span><span style="padding-inline-end: 7rem">200 found › 78 picks</span>{/snippet}
@@ -51,6 +58,8 @@
   </Card>
 -->
 <script>
+  import { tick } from 'svelte';
+
   let {
     title = '',
     variant = 'default',
@@ -74,6 +83,14 @@
      * head keeps the row's full width; the head's last line leaves room at its end for the status.
      */
     statusCorner = false,
+    /**
+     * Compact + collapsible (opt-in): while open there is no head row; the `status` snippet and an
+     * icon-only toggle (the chevron, aria-expanded="true", aria-label = toggleLabel) sit in the card's
+     * top-end corner over the body, and the card is drawn as the one being edited (base00, base03 border).
+     * Folded, the head row is the toggle as without it. Give `toggleLabel`: the corner button has no text.
+     * The consumer keeps its first body row clear of the corner (about 8rem).
+     */
+    toggleCorner = false,
     class: className = '',
     head,
     status,
@@ -86,10 +103,21 @@
   const tag = $derived(['article', 'section', 'div'].includes(as) ? as : 'div');
   const toggles = $derived(collapsible && !fixed);
   const folded = $derived((collapsible || fixed) && collapsed);
+  /** toggleCorner, open: the corner replaces the head row. */
+  const cornerOpen = $derived(toggles && toggleCorner && !folded);
 
-  function toggle() {
+  /** The head row's toggle and the corner's: focus follows a press from one to the other. */
+  let headEl = $state(null);
+  let cornerEl = $state(null);
+
+  async function toggle(event) {
+    // Only a press on the focused toggle moves focus; a parent folding the card moves nothing.
+    const follow = toggleCorner && event?.currentTarget === document.activeElement;
     collapsed = !collapsed;
     ontoggle?.(collapsed);
+    if (!follow) return;
+    await tick();
+    (collapsed ? headEl : cornerEl)?.focus();
   }
 </script>
 
@@ -98,10 +126,25 @@
     this={tag}
     class="card-compact {className}"
     class:card-compact-collapsed={folded}
+    class:card-compact-corner-open={cornerOpen}
     data-collapsed={collapsible || fixed ? String(folded) : undefined}
     {...rest}
   >
-    {#if head || status}
+    {#if cornerOpen}
+      <div class="card-compact-corner">
+        {#if status}<div class="card-compact-status">{@render status(folded)}</div>{/if}
+        <button
+          type="button"
+          class="card-compact-corner-toggle"
+          aria-expanded="true"
+          aria-label={toggleLabel || undefined}
+          bind:this={cornerEl}
+          onclick={toggle}
+        >
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+      </div>
+    {:else if head || status}
       <div
         class="card-compact-head"
         class:card-compact-head-toggle={toggles}
@@ -113,6 +156,7 @@
             class="card-compact-toggle"
             aria-expanded={!folded}
             aria-label={toggleLabel || undefined}
+            bind:this={headEl}
             onclick={toggle}
           >
             {@render head?.(folded)}
@@ -351,5 +395,53 @@
     align-items: center;
     gap: var(--space-4);
     margin-top: var(--space-5);
+  }
+
+  /* toggleCorner (opt-in), open: the record being edited; no head row, the
+     status and an icon-only toggle in the top-end corner over the body. */
+  .card-compact-corner-open {
+    position: relative;
+    background: var(--color-base00);
+    border-color: var(--color-base03);
+  }
+
+  .card-compact-corner {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: var(--space-3);
+    inset-inline-end: var(--space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .card-compact-corner-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-base04);
+    cursor: pointer;
+  }
+
+  .card-compact-corner-toggle:hover {
+    color: var(--color-base06);
+  }
+
+  .card-compact-corner-toggle:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-shadow, 0 0 0 2px var(--color-base0D));
+  }
+
+  @media (pointer: coarse) {
+    .card-compact-corner-toggle {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
   }
 </style>
