@@ -415,13 +415,17 @@
     gap: var(--space-2);
   }
 
+  /* The chevron sits at the toggle's end, on the folded rows' chevron x: the
+     card's inline padding (--space-6) less the corner's inset (--space-3).
+     The coarse-pointer target grows towards the start, the chevron stays put. */
   .card-compact-corner-toggle {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     width: 2rem;
     height: 2rem;
     padding: 0;
+    padding-inline-end: calc(var(--space-6) - var(--space-3));
     border: none;
     border-radius: var(--radius-sm);
     background: transparent;
