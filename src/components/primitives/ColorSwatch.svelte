@@ -14,21 +14,33 @@
 
   @example Named, larger
   <ColorSwatch hex={brand.primary} size="xl" label="Primary, #1F3A5F" />
+
+  @example Multicolour (opt-in): stripes of the accent tones for a striped or printed fabric
+  <ColorSwatch multi size="xs" />
 -->
 <script>
   import { normalizeHex } from '../../utils/color.js';
 
-  let { hex = '', size = 'md', label = '', class: className = '', ...rest } = $props();
+  let {
+    hex = '',
+    size = 'md',
+    label = '',
+    /** Opt-in: many colours at once (a striped or printed fabric): stripes of the accent tones; `hex` is ignored. */
+    multi = false,
+    class: className = '',
+    ...rest
+  } = $props();
 
   const color = $derived(normalizeHex(hex));
 </script>
 
 <span
   role="img"
-  aria-label={label || color || 'No colour'}
+  aria-label={label || (multi ? 'Multicolour' : color || 'No colour')}
   class="color-swatch color-swatch-{size} {className}"
-  class:color-swatch-empty={!color}
-  style:background-color={color}
+  class:color-swatch-empty={!multi && !color}
+  class:color-swatch-multi={multi}
+  style:background-color={multi ? undefined : color}
   {...rest}
 ></span>
 
@@ -73,6 +85,18 @@
       -45deg,
       var(--color-base01) 0 4px,
       var(--color-base02) 4px 5px
+    );
+  }
+
+  /* Multi (opt-in): five vertical stripes of the accent tones, tokens only. */
+  .color-swatch-multi {
+    background: linear-gradient(
+      90deg,
+      var(--color-base08) 0 20%,
+      var(--color-base0A) 20% 40%,
+      var(--color-base0B) 40% 60%,
+      var(--color-base0D) 60% 80%,
+      var(--color-base0E) 80% 100%
     );
   }
 </style>

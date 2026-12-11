@@ -3486,16 +3486,17 @@
           "default": "''",
           "description": "aria-label; defaults to the normalised hex, or 'No colour'"
         },
+        "multi": {"type": "boolean", "default": "false", "description": "Opt-in: vertical stripes of the accent tones for 'many colours'; hex is ignored; aria-label defaults to 'Multicolour'"},
         "class": {
           "type": "string",
           "default": "''",
           "description": "Additional CSS classes on the root span"
         }
       },
-      "consumers": [],
+      "consumers": ["dash"],
       "stage": "beta",
-      "revision": 1,
-      "lastReviewed": "2026-09-28",
+      "revision": 2,
+      "lastReviewed": "2026-12-11",
       "breaking": [],
       "docLevel": "minimal"
     },
