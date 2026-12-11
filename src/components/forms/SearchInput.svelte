@@ -8,6 +8,11 @@
 
   @example With loading state
   <SearchInput bind:value={query} loading={isSearching} />
+
+  @example Leading (opt-in): the chosen value's swatch in place of the magnifier; the field is then not a search landmark
+  <SearchInput bind:value={colour}>
+    {#snippet leading()}<ColorSwatch hex={hexOf(colour)} size="xs" aria-hidden="true" />{/snippet}
+  </SearchInput>
 -->
 <script>
   import { cn } from '../../utils/cn.svelte.js';
@@ -27,6 +32,9 @@
     // `inputEl.focus()` to programmatically take focus (e.g. for the
     // chat-route `f` keyboard shortcut). Optional — defaults to null.
     inputEl = $bindable(null),
+    /** Snippet (opt-in): drawn in place of the magnifier (the loading spinner still wins); the field is
+     *  then not a search landmark (a plain div), for a combobox that picks a value rather than searches. */
+    leading,
     ...rest
   } = $props();
 
@@ -42,13 +50,16 @@
   }
 </script>
 
-<search class={cn('search-input', `search-input-${size}`, error && 'search-input-error', className)}>
+<!-- The icon slot, the input and the clear button, written once for both roots. -->
+{#snippet field()}
   <span class="search-icon">
     {#if loading}
       <svg class="search-spinner" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="10" opacity="0.2" />
         <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round" />
       </svg>
+    {:else if leading}
+      {@render leading()}
     {:else}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"></circle>
@@ -83,7 +94,17 @@
       </svg>
     </button>
   {/if}
-</search>
+{/snippet}
+
+{#if leading}
+  <div class={cn('search-input', `search-input-${size}`, 'search-input-leading', error && 'search-input-error', className)}>
+    {@render field()}
+  </div>
+{:else}
+  <search class={cn('search-input', `search-input-${size}`, error && 'search-input-error', className)}>
+    {@render field()}
+  </search>
+{/if}
 
 <style>
   .search-input {
@@ -101,6 +122,11 @@
     justify-content: center;
     color: var(--color-base04);
     pointer-events: none;
+  }
+
+  /* Leading (opt-in): the consumer's mark keeps its own colour. */
+  .search-input-leading .search-icon {
+    color: inherit;
   }
 
   @media (prefers-reduced-motion: no-preference) {

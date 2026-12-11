@@ -726,13 +726,15 @@
           "type": "boolean",
           "default": "false",
           "description": "Show error border state"
-        }
+        },
+        "leading": {"type": "Snippet", "default": "undefined", "description": "Opt-in: drawn in place of the magnifier (the spinner still wins while loading); the root is a div, not a search landmark"}
       },
+      "snippets": ["leading"],
       "events": ["oninput", "onchange", "onclear"],
       "consumers": ["admin"],
       "stage": "stable",
-      "revision": 6,
-      "lastReviewed": "2026-09-26",
+      "revision": 7,
+      "lastReviewed": "2026-12-11",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -845,14 +847,15 @@
           "type": "string",
           "default": "'Selected'",
           "description": "aria-label of the chip group"
-        }
+        },
+        "leading": {"type": "Snippet", "default": "undefined", "description": "Opt-in: SearchInput's leading slot (e.g. the chosen colour's swatch); the field is then not a search landmark"}
       },
-      "snippets": ["item", "empty", "header", "chip"],
+      "snippets": ["item", "empty", "header", "chip", "leading"],
       "events": ["onquery", "onpick", "onopen", "ondismiss", "onadd", "onremove", "oncustom", "onrefuse"],
       "consumers": ["dash"],
       "stage": "beta",
-      "revision": 2,
-      "lastReviewed": "2026-10-23",
+      "revision": 3,
+      "lastReviewed": "2026-12-11",
       "breaking": [],
       "docLevel": "minimal"
     },

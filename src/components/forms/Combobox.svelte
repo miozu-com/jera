@@ -88,6 +88,8 @@
     onremove = undefined,
     oncustom = undefined,
     onrefuse = undefined,
+    /** Snippet (opt-in): SearchInput's leading slot (e.g. the chosen colour's swatch); the field is then not a search landmark. */
+    leading = undefined,
     ...rest
   } = $props();
 
@@ -387,6 +389,7 @@
         {...rest}
         {id}
         {size}
+        {leading}
         placeholder={full ? '' : placeholder}
         {disabled}
         {loading}
@@ -411,6 +414,7 @@
       {...rest}
       {id}
       {size}
+      {leading}
       {placeholder}
       {disabled}
       {loading}

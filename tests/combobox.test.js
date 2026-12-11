@@ -613,3 +613,80 @@ test("multiple: at max the field is readonly with no placeholder", () => {
   assert.equal(attr(room, "readonly"), null);
   assert.equal(attr(room, "placeholder"), "Any");
 });
+
+// ---------------------------------------------------------------------------
+// leading (opt-in): SearchInput revision 7, Combobox revision 3
+// ---------------------------------------------------------------------------
+
+const { default: SearchInput } =
+  await import("../src/components/forms/SearchInput.svelte");
+
+const swatch = createRawSnippet(() => ({
+  render: () => '<span class="swatch-mine" aria-hidden="true"></span>',
+}));
+
+test("leading replaces the magnifier and the field is not a search landmark", () => {
+  const body = dom(
+    html({
+      open: false,
+      items,
+      value: "b",
+      id: "colour",
+      query: "Rojo",
+      leading: swatch,
+    }),
+  );
+  assert.doesNotMatch(body, /<search/);
+  assert.match(
+    body,
+    /<div class="search-input search-input-sm search-input-leading svelte-H">/,
+  );
+  assert.match(
+    body,
+    /<span class="search-icon svelte-H"><span class="swatch-mine" aria-hidden="true"><\/span><\/span>/,
+  );
+  assert.doesNotMatch(body, /<circle cx="11"/, "no magnifier");
+  const input = tag(body, /role="combobox"/);
+  assert.equal(attr(input, "id"), "colour");
+  assert.equal(attr(input, "leading"), null, "the snippet is not an attribute");
+  // The clear button stays.
+  assert.match(body, /class="search-clear svelte-H"/);
+});
+
+test("leading: the loading spinner still wins", () => {
+  const body = dom(
+    render(SearchInput, { props: { leading: swatch, loading: true } }).body,
+  );
+  assert.match(body, /class="search-spinner/);
+  assert.doesNotMatch(body, /swatch-mine/);
+  assert.doesNotMatch(body, /<search/);
+});
+
+test("leading in multiple mode: the chip field's SearchInput gets it too", () => {
+  const body = dom(
+    html({ multiple: true, values: [], getKey: byKey, leading: swatch }),
+  );
+  assert.doesNotMatch(body, /<search/);
+  assert.match(body, /swatch-mine/);
+});
+
+// SearchInput revision 6 markup (before `leading` existed), normalised with `dom()`.
+const SEARCH_REV6_VALUE = '<search class="search-input search-input-sm extra svelte-H"><span class="search-icon svelte-H"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svelte-H"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span> <input type="search" value="wa" placeholder="Find" class="search-field svelte-H" id="q"/> <button type="button" class="search-clear svelte-H" aria-label="Clear search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button></search>';
+const SEARCH_REV6_LOADING = '<search class="search-input search-input-lg search-input-error svelte-H"><span class="search-icon svelte-H"><svg class="search-spinner svelte-H" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" opacity="0.2"></circle><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path></svg></span> <input type="search" value="" placeholder="Search..." class="search-field svelte-H"/> </search>';
+
+test("no leading: the SearchInput revision 6 markup", () => {
+  const value = render(SearchInput, {
+    props: {
+      value: "wa",
+      placeholder: "Find",
+      id: "q",
+      size: "sm",
+      class: "extra",
+    },
+  }).body;
+  assert.equal(dom(value), SEARCH_REV6_VALUE);
+  const loading = render(SearchInput, {
+    props: { loading: true, error: true, size: "lg" },
+  }).body;
+  assert.equal(dom(loading), SEARCH_REV6_LOADING);
+});
