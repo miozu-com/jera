@@ -46,9 +46,14 @@
     return { heading: null, seen, emit: null };
   }
 
-  /** The scroll stopped on slide `id`: a trip that did not arrive ends here. */
-  export function settleAt({ heading, seen }, id) {
-    if (heading === null || !id || id === seen) return { heading: null, seen, emit: null };
+  /**
+   * The scroll stopped on slide `id`. Whatever moved it (a trip that did not
+   * arrive, a hand that took the track mid-trip), the slide it rests on is
+   * the active one: the observer only reports a slide crossing 60%, so a
+   * slide that never left view is told here.
+   */
+  export function settleAt({ seen }, id) {
+    if (!id || id === seen) return { heading: null, seen, emit: null };
     return { heading: null, seen: id, emit: id };
   }
 
@@ -118,7 +123,7 @@
   }
 
   function settle() {
-    if (heading === null || !track) return;
+    if (!track) return;
     const starts = [...track.querySelectorAll(":scope > .carousel-slide")].map(
       (el) => el.offsetLeft - track.offsetLeft
     );
@@ -203,7 +208,9 @@
   .carousel {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: calc(100% - var(--carousel-peek, 0px));
+    /* 100% of the content box, which the end padding below has already
+       narrowed by the peek: each slide is the track less the peek. */
+    grid-auto-columns: 100%;
     gap: var(--carousel-gap);
     align-items: stretch;
     min-width: 0;

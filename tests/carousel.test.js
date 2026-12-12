@@ -94,11 +94,14 @@ test("a trip whose scroll ends short of its slide settles where it stopped", () 
   assert.equal(st.emit, "companies");
   // Arrived: nothing to settle, nothing announced twice.
   assert.equal(settleAt({ heading: null, seen: "quotes" }, "quotes").emit, null);
+  // Taken mid-trip and put back on a slide that never left view: the rest tells it.
+  st = settleAt(interrupt({ heading: "shipments", seen: "shipments" }), "companies");
+  assert.deepEqual(st, { heading: null, seen: "companies", emit: "companies" });
   assert.equal(nearestSlide([0, 352, 704, 1056], 1040), 3);
   assert.equal(nearestSlide([0, 352, 704], 100), 0);
 });
 
 test("the track ends with a peek-wide padding, so the last slide snaps to the start edge", () => {
   const src = readFileSync(new URL("../src/components/layout/Carousel.svelte", import.meta.url), "utf8");
-  assert.match(src, /\.carousel \{[^}]*padding-inline-end: var\(--carousel-peek, 0px\)/);
+  assert.match(src, /\.carousel \{[^}]*grid-auto-columns: 100%;[^}]*padding-inline-end: var\(--carousel-peek, 0px\)/);
 });
