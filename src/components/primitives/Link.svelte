@@ -19,6 +19,9 @@
   @example Inherit (opt-in) — a link inside a headline, at the headline's size and weight, underlined
   <h2>Need even more credits? <b><Link size="inherit" showIcon={false} onclick={contact}>Contact sales</Link></b></h2>
 
+  @example Underlined (opt-in) — a small link beside a sentence, told apart by its underline as well as its colour
+  <p>Nancy's Ponchos is your only supplier. <Link size="sm" underline showIcon={false} onclick={change}>Change</Link></p>
+
   @example Custom icon
   <Link href="/external" external>
     {#snippet icon()}
@@ -37,6 +40,8 @@
     size = 'md',
     /** 'link' (default) | 'meta' — meta: quiet text (`--link-meta-color`, else base04) that darkens on hover (opt-in). */
     tone = 'link',
+    /** Underline at rest (opt-in): a link not told apart by colour alone (WCAG 1.4.1). */
+    underline = false,
     class: className = '',
     onclick,
     children,
@@ -47,7 +52,7 @@
   const target = $derived(external ? '_blank' : undefined);
   const rel = $derived(external ? 'noopener noreferrer' : undefined);
   const optIn = $derived(
-    `${size === 'sm' ? ' link-sm' : ''}${size === 'inherit' ? ' link-inherit' : ''}${tone === 'meta' ? ' link-meta' : ''}`
+    `${size === 'sm' ? ' link-sm' : ''}${size === 'inherit' ? ' link-inherit' : ''}${tone === 'meta' ? ' link-meta' : ''}${underline ? ' link-underline' : ''}`
   );
   const iconSize = $derived(
     size === 'sm' ? 12
@@ -149,6 +154,17 @@
     line-height: inherit;
     text-decoration: underline;
     text-underline-offset: 0.12em;
+  }
+
+  /* Underlined (opt-in): the line in a lighter mix of the link's colour, full on hover. */
+  .link-underline {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  .link-underline:hover {
+    text-decoration-color: currentColor;
   }
 
   .link-meta {
