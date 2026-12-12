@@ -4,7 +4,7 @@
   "description": "Zero-dependency, AI-first component library for Svelte 5",
   "framework": "svelte5",
   "cssSystem": "scoped-css-base16",
-  "totalComponents": 95,
+  "totalComponents": 97,
   "stageDefinitions": {
     "draft": "Under development, API may change",
     "beta": "Functional, not yet in production consumers",
@@ -2570,6 +2570,73 @@
       "docLevel": "none"
     },
     {
+      "name": "Carousel",
+      "category": "layout",
+      "path": "src/components/layout/Carousel.svelte",
+      "description": "Horizontal scroll-snap track with one active slide and no pager of its own (wire jera Tabs to it); non-active slides inert; a swipe read by one IntersectionObserver; no autoplay, no timers",
+      "props": {
+        "items": {
+          "type": "Array<{id: string, label?: string}>",
+          "default": "[]",
+          "description": "The slides, in order"
+        },
+        "active": {
+          "type": "string (bindable)",
+          "default": "first item's id",
+          "description": "The slide in view; setting it scrolls there, a swipe sets it"
+        },
+        "label": {
+          "type": "string",
+          "default": "required",
+          "description": "Accessible name of the track"
+        },
+        "idPrefix": {
+          "type": "string",
+          "default": "''",
+          "description": "Slide ids are {idPrefix}-{item.id}: the value for a tab's panelId"
+        },
+        "tabIdPrefix": {
+          "type": "string",
+          "default": "''",
+          "description": "When set each slide is role=tabpanel labelled by {tabIdPrefix}-{item.id}; else role=group with aria-roledescription=slide"
+        },
+        "peek": {
+          "type": "CSS length",
+          "default": "'0px'",
+          "description": "How much of the next slide shows at the end edge"
+        },
+        "gap": {
+          "type": "CSS length",
+          "default": "'var(--space-4)'",
+          "description": "Space between slides"
+        },
+        "onchange": {
+          "type": "(id: string) => void",
+          "default": "undefined",
+          "description": "Called when a swipe changes the slide"
+        },
+        "class": {
+          "type": "string",
+          "default": "''",
+          "description": "Extra classes"
+        }
+      },
+      "snippets": [
+        "slide"
+      ],
+      "events": [
+        "onchange"
+      ],
+      "consumers": [
+        "dash"
+      ],
+      "stage": "beta",
+      "revision": 1,
+      "lastReviewed": "2026-12-12",
+      "breaking": [],
+      "docLevel": "none"
+    },
+    {
       "name": "CodeBlock",
       "category": "docs",
       "path": "src/components/docs/CodeBlock.svelte",
@@ -3156,6 +3223,74 @@
       "lastReviewed": "2026-10-08",
       "breaking": [],
       "docLevel": "standard"
+    },
+    {
+      "name": "ActionRow",
+      "category": "primitives",
+      "path": "src/components/primitives/ActionRow.svelte",
+      "description": "One frameless clickable row (glyph, words, quiet hint, arrow) holding the one hover rule: base01 wash on the page, base02 on a base01 card, arrow drawn at rest and stepping 2px on hover/focus, ink unchanged",
+      "props": {
+        "href": {
+          "type": "string",
+          "default": "undefined",
+          "description": "With it the row is an <a>; without it a <button type=\"button\">"
+        },
+        "hint": {
+          "type": "string",
+          "default": "undefined",
+          "description": "A quiet word before the arrow"
+        },
+        "arrow": {
+          "type": "boolean",
+          "default": "true",
+          "description": "The trailing arrow, drawn at rest (--action-row-arrow, hover --action-row-arrow-hover)"
+        },
+        "size": {
+          "type": "'sm'|'md'",
+          "default": "'md'",
+          "description": "32 or 36px tall; at least 44px on a coarse pointer"
+        },
+        "surface": {
+          "type": "'page'|'card'",
+          "default": "'page'",
+          "description": "Hover wash: base01 on the page, base02 on a base01 card"
+        },
+        "hang": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Inline padding hangs outside, so the words sit on the parent's reading line"
+        },
+        "busy": {
+          "type": "boolean",
+          "default": "false",
+          "description": "A Spinner in the glyph's place and aria-busy"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Disabled (a disabled row with href renders a disabled button)"
+        },
+        "class": {
+          "type": "string",
+          "default": "''",
+          "description": "Extra classes"
+        }
+      },
+      "snippets": [
+        "icon",
+        "children"
+      ],
+      "events": [
+        "onclick"
+      ],
+      "consumers": [
+        "dash"
+      ],
+      "stage": "beta",
+      "revision": 1,
+      "lastReviewed": "2026-12-12",
+      "breaking": [],
+      "docLevel": "none"
     },
     {
       "name": "LazyImage",

@@ -36,6 +36,7 @@ export { default as Card } from "./components/primitives/Card.svelte";
 export { default as Stat } from "./components/primitives/Stat.svelte";
 export { default as Link } from "./components/primitives/Link.svelte";
 export { default as LinkCard } from "./components/primitives/LinkCard.svelte";
+export { default as ActionRow } from "./components/primitives/ActionRow.svelte";
 export { default as LazyImage } from "./components/primitives/LazyImage.svelte";
 export { default as MetricCard } from "./components/primitives/MetricCard.svelte";
 export { default as ChecklistCard } from "./components/primitives/ChecklistCard.svelte";
@@ -141,6 +142,7 @@ export { default as SettingItem } from "./components/layout/SettingItem.svelte";
 export { default as BottomPanel } from "./components/layout/BottomPanel.svelte";
 export { default as ResizeHandle } from "./components/layout/ResizeHandle.svelte";
 export { default as ScrollStrip } from "./components/layout/ScrollStrip.svelte";
+export { default as Carousel } from "./components/layout/Carousel.svelte";
 
 // --------------------------------------------
 // COMPONENTS - Documentation
