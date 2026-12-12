@@ -11,7 +11,8 @@
   - the arrow is drawn at rest in a quiet ink (`--action-row-arrow`, else
     base04); on hover or focus it takes `--action-row-arrow-hover` (else
     base0D) and steps 2px. The glyph is never recoloured.
-  - focus is a 2px base0D ring; transitions are 120ms on background-color,
+  - focus is jera's one ring (`--focus-ring-shadow`, as Button, Link and
+    Tabs draw it); transitions are 120ms on background-color,
     color and transform, none under reduced motion.
 
   With `href` it is an `<a>`, without one a `<button type="button">`. The
@@ -162,8 +163,8 @@
   }
 
   .action-row:focus-visible {
-    outline: 2px solid var(--color-base0D);
-    outline-offset: -2px;
+    outline: none;
+    box-shadow: var(--focus-ring-shadow);
   }
 
   .action-row:disabled {

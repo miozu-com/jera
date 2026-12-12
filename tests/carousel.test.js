@@ -11,6 +11,7 @@ import { render } from "svelte/server";
 import { readFileSync } from "node:fs";
 
 const { default: Fixture } = await import("./fixtures/CarouselWired.svelte");
+const { readSlide, interrupt, settleAt, nearestSlide } = await import("../src/components/layout/Carousel.svelte");
 
 const html = (props = {}) =>
   render(Fixture, { props })
@@ -66,5 +67,38 @@ test("CPU rule: one observer with a disconnect, no timer, no animation frame loo
   assert.equal(script.match(/new IntersectionObserver/g)?.length, 1);
   assert.match(script, /io\.disconnect\(\)/);
   assert.doesNotMatch(script, /setInterval|setTimeout|requestAnimationFrame|addEventListener|onscroll|autoplay/i);
+  // The trip's end is read from the track's own one-shot events, never a scroll listener.
+  assert.match(src, /onscrollend=\{settle\}/);
+  assert.doesNotMatch(src, /onscroll=/);
   assert.match(script, /prefers-reduced-motion/);
+});
+
+test("a tab press, then a swipe elsewhere before arrival: the swipe wins and later swipes keep counting", () => {
+  // Tab press on Quotes: the effect sets seen and heading to quotes.
+  let st = { heading: "quotes", seen: "quotes" };
+  st = readSlide(st, "suppliers"); // passed on the way: not a swipe
+  assert.equal(st.emit, null);
+  assert.equal(st.heading, "quotes");
+  st = interrupt(st); // the owner's finger lands on the track
+  assert.equal(st.heading, null);
+  st = readSlide(st, "companies"); // and swipes back
+  assert.equal(st.emit, "companies");
+  st = readSlide(st, "suppliers");
+  assert.equal(st.emit, "suppliers", "a later swipe still follows the track");
+});
+
+test("a trip whose scroll ends short of its slide settles where it stopped", () => {
+  let st = settleAt({ heading: "quotes", seen: "quotes" }, "suppliers");
+  assert.deepEqual(st, { heading: null, seen: "suppliers", emit: "suppliers" });
+  st = readSlide(st, "companies");
+  assert.equal(st.emit, "companies");
+  // Arrived: nothing to settle, nothing announced twice.
+  assert.equal(settleAt({ heading: null, seen: "quotes" }, "quotes").emit, null);
+  assert.equal(nearestSlide([0, 352, 704, 1056], 1040), 3);
+  assert.equal(nearestSlide([0, 352, 704], 100), 0);
+});
+
+test("the track ends with a peek-wide padding, so the last slide snaps to the start edge", () => {
+  const src = readFileSync(new URL("../src/components/layout/Carousel.svelte", import.meta.url), "utf8");
+  assert.match(src, /\.carousel \{[^}]*padding-inline-end: var\(--carousel-peek, 0px\)/);
 });

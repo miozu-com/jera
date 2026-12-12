@@ -524,6 +524,12 @@
     color: var(--color-base06);
   }
 
+  /* Selection follows focus, so the focused tab is the active one: its ring
+     must outrank the rule above (same specificity, later). */
+  .tabs-underline .tab-active:focus-visible {
+    box-shadow: var(--focus-ring-shadow);
+  }
+
   .tabs-underline .tab:hover:not(.tab-disabled) {
     background: transparent;
     color: var(--color-base06);

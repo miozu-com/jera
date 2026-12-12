@@ -14,6 +14,11 @@
     (threshold 0.6), disconnected on destroy. No scroll listener, no timer, no
     animation frame loop, and no autoplay: nothing moves on its own.
   - Setting `active` scrolls there, smoothly, or at once under reduced motion.
+    A trip that is interrupted (a pointer, touch or wheel on the track, or a
+    scroll that ends short of the slide) ends there: the slide it settles on
+    is the active one, so the tabs never lose the track.
+  - The peek shows only the next slide: the track ends with a peek-wide
+    padding, so the last slide snaps to the start edge like every other one.
   - Server render: the first slide is in view at scroll position 0.
 
   @example
@@ -22,6 +27,41 @@
     {#snippet slide(item, {active})}<JobCard {item} />{/snippet}
   </Carousel>
 -->
+<script module>
+  /**
+   * The trip logic, pure (tests/carousel.test.js). `heading` is the slide a
+   * set `active` is scrolling to; `seen` the slide last sent to or settled on.
+   * Each returns the new state and the id to announce as `active`, or null.
+   */
+
+  /** A slide came 60% into view. */
+  export function readSlide({ heading, seen }, id) {
+    if (heading !== null) return { heading: id === heading ? null : heading, seen, emit: null };
+    if (!id || id === seen) return { heading, seen, emit: null };
+    return { heading, seen: id, emit: id };
+  }
+
+  /** The owner took the track mid-trip: what the observer sees next is a swipe. */
+  export function interrupt({ seen }) {
+    return { heading: null, seen, emit: null };
+  }
+
+  /** The scroll stopped on slide `id`: a trip that did not arrive ends here. */
+  export function settleAt({ heading, seen }, id) {
+    if (heading === null || !id || id === seen) return { heading: null, seen, emit: null };
+    return { heading: null, seen: id, emit: id };
+  }
+
+  /** The index of the slide whose start is nearest the scroll position. */
+  export function nearestSlide(starts, scrollLeft) {
+    let best = 0;
+    starts.forEach((x, i) => {
+      if (Math.abs(x - scrollLeft) < Math.abs(starts[best] - scrollLeft)) best = i;
+    });
+    return best;
+  }
+</script>
+
 <script>
   /**
    * @type {{
@@ -65,6 +105,27 @@
   /** A slide the track is scrolling to for `active`: slides passed on the way are not a swipe. */
   let heading = null;
 
+  function apply(next) {
+    heading = next.heading;
+    seen = next.seen;
+    if (next.emit === null) return;
+    active = next.emit;
+    onchange?.(next.emit);
+  }
+
+  function release() {
+    if (heading !== null) apply(interrupt({ heading, seen }));
+  }
+
+  function settle() {
+    if (heading === null || !track) return;
+    const starts = [...track.querySelectorAll(":scope > .carousel-slide")].map(
+      (el) => el.offsetLeft - track.offsetLeft
+    );
+    const id = items[nearestSlide(starts, track.scrollLeft)]?.id;
+    apply(settleAt({ heading, seen }, id));
+  }
+
   function reducedMotion() {
     return (
       typeof window !== 'undefined' &&
@@ -81,7 +142,7 @@
     if (id === seen) return;
     seen = id;
     const index = items.findIndex(item => item.id === id);
-    const el = track.children[index];
+    const el = track.querySelectorAll(":scope > .carousel-slide")[index];
     if (!el) return;
     const left = el.offsetLeft - track.offsetLeft;
     if (Math.abs(track.scrollLeft - left) < 1) return;
@@ -97,20 +158,13 @@
         for (const record of records) {
           if (!record.isIntersecting) continue;
           const id = /** @type {HTMLElement} */ (record.target).dataset.slideId;
-          if (heading !== null) {
-            // On the way to `active`: only its arrival counts, and it ends the trip.
-            if (id === heading) heading = null;
-            continue;
-          }
-          if (!id || id === seen) continue;
-          seen = id;
-          active = id;
-          onchange?.(id);
+          // On the way to `active` only its arrival counts, and it ends the trip.
+          apply(readSlide({ heading, seen }, id));
         }
       },
       {root: track, threshold: 0.6}
     );
-    for (const child of track.children) io.observe(child);
+    for (const child of track.querySelectorAll(":scope > .carousel-slide")) io.observe(child);
     return () => io.disconnect();
   });
 </script>
@@ -122,6 +176,9 @@
   style:--carousel-peek={peek}
   style:--carousel-gap={gap}
   bind:this={track}
+  onpointerdown={release}
+  onwheel={(e) => Math.abs(e.deltaX) > Math.abs(e.deltaY) && release()}
+  onscrollend={settle}
   {...rest}
 >
   {#each items as item, index (item.id)}
@@ -155,6 +212,9 @@
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
+    /* A peek-wide end: without it the last slide cannot reach the start edge,
+       sits a peek in and shows the previous slide's edge. */
+    padding-inline-end: var(--carousel-peek, 0px);
   }
 
   .carousel::-webkit-scrollbar {
