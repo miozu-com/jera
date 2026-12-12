@@ -1,8 +1,8 @@
-<!-- A compact collapsible record (head, status, body, actions), with toggleCorner when set. -->
+<!-- A compact collapsible record (head, status, body, actions), with toggleCorner and outline when set. -->
 <script>
   import Card from '../../src/components/primitives/Card.svelte';
 
-  let { collapsed = false, toggleCorner = false, toggleLabel = 'Poncho rojo', withStatus = true } = $props();
+  let { collapsed = false, toggleCorner = false, toggleLabel = 'Poncho rojo', withStatus = true, outline = false } = $props();
 </script>
 
 {#snippet head(folded)}<span class="row">Poncho rojo{folded ? ' · 12' : ''}</span>{/snippet}
@@ -15,6 +15,7 @@
   collapsible
   {collapsed}
   toggleCorner={toggleCorner || undefined}
+  outline={outline || undefined}
   {toggleLabel}
   {head}
   status={withStatus ? status : undefined}

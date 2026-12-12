@@ -51,6 +51,12 @@
     <div style="padding-inline-end: 8rem">…the first body row, clear of the corner…</div>
   </Card>
 
+  @example Compact + outline: the border is the frame, no fill (a feed of lighter records)
+  <Card density="compact" outline as="article">
+    {#snippet head()}<span>Find suppliers</span>{/snippet}
+    <p>Ponchos, alpaca, Peru</p>
+  </Card>
+
   @example Compact + statusCorner — on a narrow container the folded row's status (a link) leaves the row for its bottom-end corner, so the head keeps the full width; the head's last line leaves room at its end
   <Card density="compact" collapsible collapsed statusCorner>
     {#snippet head(isCollapsed)}<span>Search Amazon for Citizen watches</span><span style="padding-inline-end: 7rem">200 found › 78 picks</span>{/snippet}
@@ -91,6 +97,11 @@
      * The consumer keeps its first body row clear of the corner (about 8rem).
      */
     toggleCorner = false,
+    /**
+     * Compact (opt-in): the frame is its border alone, `--border-width-default` in base02 with no
+     * fill, so the record sits on the page's own surface (a feed of lighter, unfilled records).
+     */
+    outline = false,
     class: className = '',
     head,
     status,
@@ -127,6 +138,7 @@
     class="card-compact {className}"
     class:card-compact-collapsed={folded}
     class:card-compact-corner-open={cornerOpen}
+    class:card-compact-outline={outline}
     data-collapsed={collapsible || fixed ? String(folded) : undefined}
     {...rest}
   >
@@ -274,6 +286,12 @@
     background: var(--color-base01);
   }
 
+  /* outline (opt-in): the border is the frame, the page's surface shows through. */
+  .card-compact-outline {
+    border-width: var(--border-width-default);
+    background: transparent;
+  }
+
   /* Collapsed: one 32px row, the same frame. */
   .card-compact-collapsed {
     padding-block: 0;
@@ -403,6 +421,10 @@
     position: relative;
     background: var(--color-base00);
     border-color: var(--color-base03);
+  }
+
+  .card-compact-outline.card-compact-corner-open {
+    background: transparent;
   }
 
   .card-compact-corner {

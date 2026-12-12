@@ -3141,6 +3141,7 @@
         "toggleLabel": {"type": "string|null", "default": "null", "description": "Compact + collapsible: aria-label for the toggle"},
         "statusCorner": {"type": "boolean", "default": "false", "description": "Compact + folded, under a 28rem container (opt-in): the status snippet sits in the row's bottom-end corner (inset --card-compact-corner-inset, default --space-2) so the head keeps the full width; the head's last line leaves room at its end"},
         "toggleCorner": {"type": "boolean", "default": "false", "description": "Compact + collapsible (opt-in): while open there is no head row; the status snippet and an icon-only toggle (the chevron, aria-expanded=\"true\", aria-label = toggleLabel) sit in the card's top-end corner over the body, and the card is drawn as the one being edited (base00, base03 border). Folded, the head row is the toggle as without it. Give toggleLabel: the corner button has no text. The consumer keeps its first body row clear of the corner (about 8rem)."},
+        "outline": {"type": "boolean", "default": "false", "description": "Compact (opt-in): the frame is its border alone (--border-width-default, base02) with no fill, so the record sits on the page's own surface"},
         "title": {
           "type": "string",
           "default": "''",
@@ -3154,8 +3155,8 @@
       },
       "snippets": ["children", "head", "status", "summary", "actions"],
       "stage": "beta",
-      "revision": 8,
-      "lastReviewed": "2026-12-11",
+      "revision": 9,
+      "lastReviewed": "2026-12-12",
       "breaking": [],
       "docLevel": "standard"
     },

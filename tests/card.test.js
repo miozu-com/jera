@@ -76,3 +76,11 @@ test("no toggleCorner: the revision 6 markup", () => {
   assert.equal(dom(html({})), REV6_OPEN);
   assert.equal(dom(html({ collapsed: true })), REV6_FOLDED);
 });
+
+test("outline (revision 9): the frame's class only; the markup is otherwise the revision 6 record's", () => {
+  const open = dom(html({ outline: true }));
+  assert.match(attr(tag(open, /id="product-a"/), "class"), /card-compact-outline/);
+  assert.equal(open.replace(" card-compact-outline", ""), REV6_OPEN);
+  const folded = dom(html({ outline: true, collapsed: true }));
+  assert.equal(folded.replace(" card-compact-outline", ""), REV6_FOLDED);
+});
