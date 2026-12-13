@@ -28,6 +28,13 @@
 
   @example Soft chips beside other chip fields (a quiet 12% accent tint, body text)
   <TagInput bind:tags={words} size="sm" tone="soft" placeholder="Any" filledPlaceholder="Add another" />
+
+  Chips (2026-12-13 system, rev 9): the default variant draws a neutral chip,
+  a base02 hairline on no fill, body ink at 400, the radius token, and a
+  remove x centred in a target as tall as the chip with an accessible name
+  (`Remove <tag>`). A colour variant keeps its 15% tint (`tone="tint"`). The
+  box is the form standard: base02 border, base03 on hover, the focus ring,
+  `--radius-default`; `sm` is 32 px and 40 px on a coarse pointer.
 -->
 <script>
   import { tagRejection } from './tagInput.rules.js';
@@ -43,11 +50,12 @@
     inputLabel = null,
     variant = 'default',
     size = 'md',
-    /** `tint`: the chip in its variant colour at 15% with variant-coloured
-        text. `soft`: a 12% accent tint on the surface with body text — the
-        chip a checklist or combobox field draws, so word lists beside them
-        read as the same chip. */
-    tone = 'tint',
+    /** `outline`: a neutral chip, base02 hairline, no fill, body text (the
+        default for `variant="default"`). `tint`: the chip in its variant
+        colour at 15% with variant-coloured text (the default for a colour
+        variant). `soft`: a 12% accent tint on the surface with body text, the
+        chip a checklist or combobox field draws. */
+    tone = null,
     maxTags = Infinity,
     maxTagLength = Infinity,
     disabled = false,
@@ -74,6 +82,12 @@
   let announcement = $state('');
 
   const atLimit = $derived(tags.length >= maxTags);
+  /** The chip surface: neutral outline unless a colour variant or a tone is asked for. */
+  const chipTone = $derived(
+    tone === 'soft' || tone === 'tint' || tone === 'outline' ? tone
+    : variant === 'default' ? 'outline'
+    : 'tint'
+  );
   const fieldLabel = $derived(inputLabel || placeholder || 'Add tag');
   /** The visible placeholder: `filledPlaceholder` once a tag is in, when set. */
   const shownPlaceholder = $derived(
@@ -150,7 +164,7 @@
   class:tag-input-disabled={disabled}
   class:tag-input-invalid={overLength}
   style="--_variant-color: {variantColor}"
-  data-tone={tone === 'soft' ? 'soft' : undefined}
+  data-tone={chipTone}
   role="group"
   aria-label={label}
   onclick={() => inputRef?.focus()}
@@ -166,7 +180,7 @@
           onclick={(e) => { e.stopPropagation(); removeTag(i); }}
           aria-label="Remove {tag}"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
@@ -218,17 +232,22 @@
     position: relative;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.375rem;
-    padding: 0.375rem 0.5rem;
+    gap: var(--gap-bind, 0.25rem);
+    padding: var(--space-2, 0.25rem) var(--space-3, 0.375rem);
     min-height: 2.5rem;
     background-color: var(--color-base00);
     border: var(--border-width-default) solid var(--color-base02);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-default, 0.25rem);
     cursor: text;
     transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
   }
 
-  .tag-input-container:focus-within {
+  .tag-input-container:hover:not(.tag-input-disabled) {
+    border-color: var(--color-base03);
+  }
+
+  .tag-input-container:focus-within,
+  .tag-input-container:focus-within:hover {
     border-color: var(--color-base0D);
     box-shadow: var(--focus-ring-shadow);
   }
@@ -250,40 +269,59 @@
     cursor: not-allowed;
   }
 
-  /* Size scale: chip padding/font and the row's own min-height, `md` matching
-     the unscaled rule above. `sm` is for a table cell or a compact facts row
-     beside `Input size="sm"`: one line of 1.5rem chips is exactly the 2rem of
-     the inputs beside it (1px borders + 0.25rem padding-block). */
+  /* Size scale. `sm` is the card and table control: 32 px, one line of 24 px
+     chips inside it (1 px borders + 3 px padding-block), so it sits level with
+     `Input size="sm"`. A coarse pointer gets 40 px, never a wide pane alone. */
   .tag-input-sm {
-    gap: 0.25rem;
-    padding: var(--space-1, 0.125rem) 0.375rem;
+    padding: var(--space-1, 0.125rem) var(--space-2, 0.25rem);
     min-height: 2rem;
-  }
-
-  .tag-input-sm .tag-chip {
-    height: 1.5rem;
-    padding: 0 var(--space-1, 0.125rem) 0 var(--space-3, 0.375rem);
-    font-size: var(--text-xs, 0.75rem);
   }
 
   .tag-input-sm .tag-field {
     font-size: var(--text-xs, 0.75rem);
+    line-height: var(--line-xs, 1.125rem);
+  }
+
+  @media (pointer: coarse) {
+    .tag-input-sm {
+      min-height: 2.5rem;
+    }
+
+    .tag-input-sm .tag-chip {
+      min-height: 2rem;
+    }
   }
 
   .tag-chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    padding: 0.125rem 0.5rem;
-    border-radius: var(--radius-full, 9999px);
+    gap: 0;
+    min-height: 1.5rem;
+    padding: 0 0 0 var(--space-3, 0.375rem);
+    border: var(--border-width-default) solid transparent;
+    border-radius: var(--radius-default, 0.25rem);
     font-size: var(--text-xs, 0.75rem);
-    font-weight: var(--font-weight-medium);
+    line-height: var(--line-xs, 1.125rem);
+    font-weight: var(--font-weight-normal, 400);
     background: color-mix(in srgb, var(--_variant-color) 15%, transparent);
     color: var(--_variant-color);
     /* A pasted URL or a long unbroken string must not push the chip past the
        row it shares with other chips — the row wraps, not this one chip. */
     min-width: 0;
     max-width: 100%;
+  }
+
+  .tag-input-disabled .tag-chip,
+  .tag-chip:has(.tag-chip-text:only-child) {
+    padding-inline-end: var(--space-3, 0.375rem);
+  }
+
+  /* Outline: the neutral chip of the 2026-12-13 system, a hairline and body
+     ink, no fill. */
+  [data-tone='outline'] .tag-chip {
+    border-color: var(--color-base02);
+    background: none;
+    color: var(--color-base05);
   }
 
   /* Soft: the surface a checklist or combobox chip paints — a 12% accent tint
@@ -293,13 +331,16 @@
     color: var(--color-base05);
   }
 
+  [data-tone='outline'] .tag-remove,
   [data-tone='soft'] .tag-remove {
     color: var(--color-base04);
+    opacity: 1;
   }
 
+  [data-tone='outline'] .tag-remove:hover,
   [data-tone='soft'] .tag-remove:hover {
     color: var(--color-base06);
-    background: color-mix(in srgb, var(--color-base0D) 20%, var(--color-base00));
+    background: var(--color-base02);
   }
 
   .tag-chip-text {
@@ -309,19 +350,25 @@
     white-space: nowrap;
   }
 
+  /* The x sits in a target as tall as the chip, its glyph on the text's
+     centre line; the target keeps the chip's right edge. */
   .tag-remove {
     display: inline-flex;
+    align-self: stretch;
     align-items: center;
     justify-content: center;
-    padding: 0.0625rem;
+    flex-shrink: 0;
+    width: 1.25rem;
+    min-height: 1.25rem;
+    margin: 0;
+    padding: 0;
     border: 0;
-    border-radius: var(--radius-full, 9999px);
+    border-radius: var(--radius-default, 0.25rem);
     background: transparent;
     color: inherit;
     cursor: pointer;
-    opacity: 0.6;
-    transition: opacity var(--duration-fast);
-    flex-shrink: 0;
+    opacity: 0.7;
+    transition: opacity var(--duration-fast), background-color var(--duration-fast);
   }
 
   .tag-remove:hover {
@@ -329,19 +376,27 @@
     background: color-mix(in srgb, var(--_variant-color) 20%, transparent);
   }
 
+  .tag-remove:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring-shadow);
+  }
+
   .tag-remove svg {
-    width: 0.625rem;
-    height: 0.625rem;
+    display: block;
+    width: 0.75rem;
+    height: 0.75rem;
   }
 
   .tag-field {
     flex: 1;
-    min-width: 80px;
-    padding: 0.125rem 0.25rem;
+    min-width: 5rem;
+    min-height: 1.5rem;
+    padding: 0 var(--space-2, 0.25rem);
     border: 0;
     background: transparent;
     font-size: var(--text-sm, 0.875rem);
-    color: var(--color-base07);
+    line-height: var(--line-sm, 1.25rem);
+    color: var(--color-base05);
     outline: none;
   }
 
@@ -350,13 +405,14 @@
   }
 
   .tag-field::placeholder {
-    color: var(--color-base04);
+    color: var(--gray-9, var(--color-base04));
   }
 
   .tag-limit {
     font-size: var(--text-xs, 0.75rem);
+    line-height: var(--line-xs, 1.125rem);
     color: var(--color-base04);
-    padding: 0.125rem 0.25rem;
+    padding: 0 var(--space-2, 0.25rem);
     font-variant-numeric: tabular-nums;
   }
 

@@ -4624,7 +4624,7 @@
       "name": "TagInput",
       "category": "forms",
       "path": "src/components/forms/TagInput.svelte",
-      "description": "Tag/chip input with add/remove, deduplication, and variant colors",
+      "description": "Tag/chip input with add/remove, deduplication, neutral outline chips and variant colors",
       "props": {
         "tags": {
           "type": "string[]",
@@ -4693,9 +4693,9 @@
           "description": "Chip and field height: sm = 1.5rem chips in a 2rem field (beside Input size=\"sm\"), md = a standalone field"
         },
         "tone": {
-          "type": "'tint'|'soft'",
-          "default": "'tint'",
-          "description": "Chip surface: tint = the variant colour at 15% with variant text; soft = a 12% accent tint on base00 with body text (matches checklist and combobox chips)"
+          "type": "'outline'|'tint'|'soft'|null",
+          "default": "null",
+          "description": "Chip surface. Unset: outline (base02 hairline, no fill, body ink) for variant default, tint for a colour variant. tint = the variant colour at 15% with variant text; soft = a 12% accent tint on base00 with body text (matches checklist and combobox chips)"
         },
         "suggestions": {
           "type": "string[]",
@@ -4705,8 +4705,8 @@
       },
       "dependencies": [],
       "stage": "beta",
-      "revision": 8,
-      "lastReviewed": "2026-11-26",
+      "revision": 9,
+      "lastReviewed": "2026-12-13",
       "docLevel": "standard",
       "breaking": []
     },
