@@ -7,6 +7,11 @@ This project is pre-1.0: breaking changes bump the **minor** version.
 
 ## [Unreleased]
 
+### Fixed: CopyField multiline fold (2026-12-14, rev 5)
+
+A folded block no longer shows half of the next line in its bottom padding:
+the line clamp sits on the text (`.copy-body`) inside the padded block.
+
 ### Added: CopyField multiline and share (2026-12-14)
 
 Opt-in on `CopyField` (rev 3 and 4, nothing existing moves): `multiline` shows

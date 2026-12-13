@@ -4605,7 +4605,7 @@
       },
       "events": ["oncopy", "onerror", "onshare"],
       "stage": "beta",
-      "revision": 4,
+      "revision": 5,
       "lastReviewed": "2026-12-14",
       "breaking": [],
       "docLevel": "minimal"

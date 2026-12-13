@@ -17,7 +17,7 @@
   `variant`: `solid` when copying is the reader's step now (one filled button
   per block), `outline` otherwise.
 
-  `multiline` (rev 3): a message to read before it is sent. The whole text in
+  `multiline` (rev 3; rev 5 clamps the text, not the padded block): a message to read before it is sent. The whole text in
   a quiet raised block (14 on 22, wraps, keeps its line breaks), folded to
   `lines` lines with Show all when it is longer; Copy (plain, neutral) at the
   block's right. `{...rest}` goes to the block (pass `lang` for a message in
@@ -324,8 +324,6 @@
     <div
       id={blockId}
       class="copy-text"
-      class:folded={long && !expanded}
-      style="--copy-lines: {lines}"
       role="textbox"
       aria-readonly="true"
       aria-multiline="true"
@@ -333,7 +331,9 @@
       tabindex="0"
       onfocus={selectBlock}
       {...rest}
-    >{#if shown}{shown}{:else}<span class="copy-placeholder">{placeholder}</span>{/if}</div>
+    ><span class="copy-body" class:folded={long && !expanded} style="--copy-lines: {lines}"
+        >{#if shown}{shown}{:else}<span class="copy-placeholder">{placeholder}</span>{/if}</span
+      ></div>
     <div class="copy-actions">
       {#if long}
         <Button
@@ -469,8 +469,14 @@
     box-shadow: var(--focus-ring-shadow);
   }
 
-  /* Folded to `lines` lines until Show all. */
-  .copy-text.folded {
+  .copy-body {
+    display: block;
+  }
+
+  /* Folded to `lines` lines until Show all. The clamp sits on the text, not
+     the padded block: clamped on the block, the next line showed half in its
+     bottom padding (render check 2026-12-14). */
+  .copy-body.folded {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: var(--copy-lines);

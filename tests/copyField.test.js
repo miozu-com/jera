@@ -205,7 +205,7 @@ test("render multiline: the whole text in a read-only block, Copy plain neutral 
 test("render multiline: a long text folds with Show all", () => {
   const text = Array.from({ length: 8 }, (_, i) => `line ${i}`).join("\n");
   const body = clean(render(CopyField, { props: { value: text, multiline: true } }).body);
-  assert.match(body, /class="copy-text folded"/);
+  assert.match(body, /class="copy-body folded"/);
   assert.match(body, /aria-expanded="false"[^>]*aria-controls="jera-copy-text-/);
   assert.match(body, /Show all/);
 });
