@@ -430,6 +430,22 @@
     min-height: 3rem;
   }
 
+  /* In a narrow pane every control is 40 px tall (a phone's pane, or a pane
+     squeezed beside chat): `xs` and `sm` take the `md` height inside a
+     container named `pane` under 35rem. Opt-in by name, so a small card with
+     its own containment keeps compact buttons. */
+  @container pane (max-width: 35rem) {
+    .xs,
+    .sm {
+      min-height: 2.5rem;
+    }
+
+    .xs.icon-only,
+    .sm.icon-only {
+      min-width: 2.5rem;
+    }
+  }
+
   /* ============================================
      MODIFIERS
      ============================================ */
