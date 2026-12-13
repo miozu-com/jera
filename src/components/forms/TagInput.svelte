@@ -1,5 +1,6 @@
 <!--
   @component TagInput
+  file-size: justified -- one control: chip list, input, keyboard model and its variant styles share state; the length is the scoped CSS
 
   Tag/chip input with add/remove, deduplication, and variant colors.
 
