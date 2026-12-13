@@ -4500,7 +4500,7 @@
       "name": "CopyField",
       "category": "forms",
       "path": "src/components/forms/CopyField.svelte",
-      "description": "Read-only ButtonInput whose button copies the value, says Copied for two seconds and announces it; takes a promise or a function so the text can be fetched inside the click (ClipboardItem)",
+      "description": "Read-only ButtonInput whose button copies the value, says Copied for two seconds and announces it; takes a promise or a function so the text can be fetched inside the click (ClipboardItem). multiline: the whole text in a readable raised block (folds with Show all) with Copy at its right; share: a Share button (share sheet, else WhatsApp, Email, Copy)",
       "props": {
         "value": {
           "type": "string|Promise<string>|() => string|Promise<string>",
@@ -4547,16 +4547,61 @@
           "default": "false",
           "description": "Disable the button"
         },
+        "multiline": {
+          "type": "boolean",
+          "default": "false",
+          "description": "The whole text in a read-only block (14 on 22, wraps, keeps line breaks) with a plain neutral Copy at its right; rest goes to the block"
+        },
+        "lines": {
+          "type": "number",
+          "default": "4",
+          "description": "Lines the block shows before Show all"
+        },
+        "showAllLabel": {
+          "type": "string",
+          "default": "'Show all'",
+          "description": "Show all's words"
+        },
+        "showLessLabel": {
+          "type": "string",
+          "default": "'Show less'",
+          "description": "Its words once open"
+        },
+        "share": {
+          "type": "boolean",
+          "default": "false",
+          "description": "A plain go Share button after Copy: navigator.share where available, else a menu with WhatsApp, Email and Copy; disabled until the text is known"
+        },
+        "shareLabel": {
+          "type": "string",
+          "default": "'Share'",
+          "description": "Share's words"
+        },
+        "shareUrl": {
+          "type": "string",
+          "default": "''",
+          "description": "Added to the share when the text does not carry it"
+        },
+        "shareTitle": {
+          "type": "string",
+          "default": "''",
+          "description": "The share sheet's title and the email subject"
+        },
+        "buttonSize": {
+          "type": "'xs'|'sm'",
+          "default": "'sm'",
+          "description": "The block's Copy and the Share button"
+        },
         "class": {
           "type": "string",
           "default": "''",
           "description": "Extra class on the root"
         }
       },
-      "events": ["oncopy", "onerror"],
+      "events": ["oncopy", "onerror", "onshare"],
       "stage": "beta",
-      "revision": 2,
-      "lastReviewed": "2026-12-13",
+      "revision": 3,
+      "lastReviewed": "2026-12-14",
       "breaking": [],
       "docLevel": "minimal"
     },

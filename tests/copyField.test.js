@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 import { render } from "svelte/server";
 import { readFileSync } from "node:fs";
 
-const { copyToClipboard, COPIED_MS } = await import("../src/components/forms/copyField.js");
+const { copyToClipboard, COPIED_MS, shareData, canShareNatively, shareLinks, shareNatively } = await import("../src/components/forms/copyField.js");
 const { default: CopyField } = await import("../src/components/forms/CopyField.svelte");
 
 function fakeClipboard({ withWrite = true } = {}) {
@@ -155,4 +155,69 @@ test("CSS: 40 px controls follow the field's own width (container), and touch", 
   assert.match(src, /@container \(max-width: 35rem\) \{\s*\.jera-copy-field :global\(\.copy-input\)/);
   assert.match(src, /@media \(pointer: coarse\)/);
   assert.doesNotMatch(src, /@media \(max-width: 35rem\)/);
+});
+
+test("share data: the text, the url only when the text does not carry it, the title", () => {
+  assert.deepEqual(shareData("Hola https://x.test/i/a/", { url: "https://x.test/i/a/" }), { text: "Hola https://x.test/i/a/" });
+  assert.deepEqual(shareData("Hola", { url: "https://x.test/i/a/", title: "Ponchos" }), { text: "Hola", url: "https://x.test/i/a/", title: "Ponchos" });
+});
+
+test("share: the sheet only where navigator.share takes the data", () => {
+  const data = { text: "Hola" };
+  assert.equal(canShareNatively(data, { navigator: {} }), false, "no navigator.share: the menu");
+  assert.equal(canShareNatively(data, { navigator: undefined }), false);
+  assert.equal(canShareNatively(data, { navigator: { share: async () => {} } }), true);
+  assert.equal(canShareNatively(data, { navigator: { share: async () => {}, canShare: () => false } }), false);
+  assert.equal(canShareNatively(data, { navigator: { share: async () => {}, canShare: () => { throw new Error("x"); } } }), false);
+});
+
+test("share menu addresses: WhatsApp and Email carry the whole text, encoded", () => {
+  const links = shareLinks("Hola Nancy\n\nhttps://x.test/i/a/", { title: "33 ponchos" });
+  assert.equal(links.whatsapp, "https://wa.me/?text=Hola%20Nancy%0A%0Ahttps%3A%2F%2Fx.test%2Fi%2Fa%2F");
+  assert.equal(links.email, "mailto:?subject=33%20ponchos&body=Hola%20Nancy%0A%0Ahttps%3A%2F%2Fx.test%2Fi%2Fa%2F");
+  assert.equal(shareLinks("Hola", { url: "https://x.test/i/a/" }).email, "mailto:?body=Hola%0A%0Ahttps%3A%2F%2Fx.test%2Fi%2Fa%2F");
+});
+
+test("share sheet: shared, cancelled (AbortError), any other refusal rejects", async () => {
+  const seen = [];
+  assert.equal(await shareNatively({ text: "a" }, { navigator: { share: async (d) => seen.push(d) } }), "shared");
+  assert.deepEqual(seen, [{ text: "a" }]);
+  const abort = Object.assign(new Error("closed"), { name: "AbortError" });
+  assert.equal(await shareNatively({ text: "a" }, { navigator: { share: async () => { throw abort; } } }), "cancelled");
+  await assert.rejects(shareNatively({ text: "a" }, { navigator: { share: async () => { throw new Error("NotAllowedError"); } } }), /NotAllowedError/);
+  await assert.rejects(shareNatively({ text: "a" }, { navigator: {} }), /share_unavailable/);
+});
+
+test("render multiline: the whole text in a read-only block, Copy plain neutral at its right", () => {
+  const text = "Hola Nancy,\nfotos aqui:\nhttps://x.test/i/a/";
+  const body = clean(render(CopyField, { props: { value: text, multiline: true, label: "Message to send", buttonLabel: "Copy message", lang: "es" } }).body);
+  assert.match(body, /data-mode="block"/);
+  assert.match(body, /role="textbox"[^>]*aria-readonly="true"[^>]*aria-multiline="true"[^>]*aria-label="Message to send"/);
+  assert.match(body, /lang="es"/);
+  assert.ok(body.includes(text), "the text with its line breaks");
+  assert.doesNotMatch(body, /<input/);
+  assert.match(body, /<button[^>]*class="jera-btn plain sm tone tone-neutral"[^>]*data-copy-button/);
+  assert.match(body, /Copy message\s*<\/button>/);
+  assert.doesNotMatch(body, /Show all/, "a short text is not folded");
+  assert.doesNotMatch(body, /Share/);
+});
+
+test("render multiline: a long text folds with Show all", () => {
+  const text = Array.from({ length: 8 }, (_, i) => `line ${i}`).join("\n");
+  const body = clean(render(CopyField, { props: { value: text, multiline: true } }).body);
+  assert.match(body, /class="copy-text folded"/);
+  assert.match(body, /aria-expanded="false"[^>]*aria-controls="jera-copy-text-/);
+  assert.match(body, /Show all/);
+});
+
+test("render share: a plain go Share button after Copy; disabled until the text is known", () => {
+  const body = clean(render(CopyField, { props: { value: "Hola", multiline: true, share: true } }).body);
+  const shareBtn = body.match(/<button[^>]*data-copy-share=""[^>]*>/)[0];
+  assert.match(shareBtn, /plain/);
+  assert.match(shareBtn, /tone-go/);
+  assert.doesNotMatch(shareBtn, /disabled/);
+  assert.ok(body.indexOf("data-copy-button") < body.indexOf("data-copy-share"), "Share after Copy");
+  assert.doesNotMatch(body, /WhatsApp/, "the menu renders only when opened");
+  const unknown = clean(render(CopyField, { props: { value: () => "x", share: true } }).body);
+  assert.match(unknown.match(/<button[^>]*data-copy-share=""[^>]*>/)[0], /disabled/);
 });
