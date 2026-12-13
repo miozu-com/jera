@@ -328,7 +328,7 @@
     border-radius: var(--radius-md);
     font-weight: var(--font-weight-semibold);
     font-size: var(--text-sm);
-    line-height: 1.2;
+    line-height: var(--line-sm);
     color: var(--color-base05);
     white-space: nowrap;
     cursor: default;
@@ -502,7 +502,7 @@
 
   .brand-desc {
     font-size: var(--text-xs);
-    line-height: 1.5;
+    line-height: var(--line-read-xs);
     color: var(--color-base04);
     margin: 0;
   }

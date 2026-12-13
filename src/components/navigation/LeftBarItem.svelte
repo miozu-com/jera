@@ -521,14 +521,15 @@
     flex-shrink: 0;
   }
 
-  /* A nav count is a compact square chip: 1rem tall, at least as wide, one
-     step smaller type than Badge xs (owner 2026-10-18). */
+  /* A nav count is a compact square chip: 1rem tall, at least as wide, in
+     the tag size (11 px is the floor; the 10 px of 2026-10-18 went with the
+     2026-12-13 type system). */
   .nav-badge-wrap :global(.jera-badge.jera-badge-xs) {
     min-width: 1rem;
     height: 1rem;
     padding: 0 0.1875rem;
     justify-content: center;
-    font-size: 0.625rem;
+    font-size: var(--text-2xs);
     line-height: 1;
   }
 
