@@ -65,3 +65,8 @@ test("rest is forwarded and class is appended", () => {
   assert.match(body, /data-testid="row"/);
   assert.match(body, /aria-label="Open"/);
 });
+
+test("wrap is opt-in: one line by default, a class when asked", () => {
+  assert.doesNotMatch(html(), /action-row-wrap/);
+  assert.match(html({ wrap: true }).match(/class="(action-row [^"]*)"/)[1], /action-row-wrap/);
+});

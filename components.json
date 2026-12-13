@@ -3321,6 +3321,11 @@
           "default": "false",
           "description": "Inline padding hangs outside, so the words sit on the parent's reading line"
         },
+        "wrap": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Opt-in: the words wrap onto more lines (the row grows) instead of one line cut with an ellipsis"
+        },
         "busy": {
           "type": "boolean",
           "default": "false",
@@ -3348,8 +3353,8 @@
         "dash"
       ],
       "stage": "beta",
-      "revision": 2,
-      "lastReviewed": "2026-12-12",
+      "revision": 3,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "none"
     },

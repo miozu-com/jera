@@ -17,8 +17,10 @@
 
   With `href` it is an `<a>`, without one a `<button type="button">`. The
   words stay on one line, cut with an ellipsis, the full text in `title`
-  (pass `title`, or the row uses `label` when given). `hang` hangs the inline
-  padding outside, so the words sit on the parent's reading line.
+  (pass `title`, or the row uses `label` when given). `wrap` (opt-in) lets
+  the words run onto more lines instead, for a short list of asks in a narrow
+  column where a cut sentence says less than a taller row. `hang` hangs the
+  inline padding outside, so the words sit on the parent's reading line.
 
   @example
   <ActionRow onclick={ask} hint="Write">
@@ -39,6 +41,7 @@
    *   size?: 'sm' | 'md',
    *   surface?: 'page' | 'card',
    *   hang?: boolean,
+   *   wrap?: boolean,
    *   busy?: boolean,
    *   disabled?: boolean,
    *   class?: string,
@@ -54,6 +57,7 @@
     size = 'md',
     surface = 'page',
     hang = false,
+    wrap = false,
     busy = false,
     disabled = false,
     class: className = '',
@@ -61,7 +65,7 @@
   } = $props();
 
   const classes = $derived(
-    `action-row action-row-${size} action-row-on-${surface}${hang ? ' action-row-hang' : ''}${icon || busy ? ' action-row-glyphed' : ''} ${className}`.trim()
+    `action-row action-row-${size} action-row-on-${surface}${hang ? ' action-row-hang' : ''}${wrap ? ' action-row-wrap' : ''}${icon || busy ? ' action-row-glyphed' : ''} ${className}`.trim()
   );
 </script>
 
@@ -182,6 +186,14 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  /* Opt-in: the words wrap and the row grows from its minimum height. */
+  .action-row-wrap .action-row-words {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .action-row-hint {
