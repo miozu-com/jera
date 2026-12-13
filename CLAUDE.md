@@ -142,14 +142,14 @@ The type, ink, colour, border and spacing system every jera component follows, a
 | -------------------------- | ---------------- | ------- | ---------- |
 | Title                      | `--color-base06` | #1a1d23 | 16.9:1     |
 | Body                       | `--color-base05` | #2b2e34 | 13.6:1     |
-| Secondary, meta            | `--color-base04` | #5f636c | 6.0:1      |
-| Placeholder, disabled only | `--gray-9`       | #7d8088 | 3.95:1     |
+| Secondary, meta            | `--color-base04` | #5a5e66 | 6.5:1 (4.8 on gray-5) |
+| Placeholder, disabled only | `--gray-9`       | #686c73 | 5.3:1 (4.6 on gray-3) |
 | Page                       | `--color-base00` | #ffffff |            |
 | Raised surface             | `--color-base01` | #f6f7f9 |            |
 | Hairline, hover fill       | `--color-base02` | #e4e6ea | decorative |
 
 - Three text inks. `--color-base07` is the one strongest thing on a page or nothing. `--color-base03` is a border colour and never text.
-- Every text pair is 4.5:1 or more in both themes, measured, not assumed from lightness.
+- Every text pair is 4.5:1 or more in both themes, measured on the darkest surface it may sit on (gray-5 for secondary and action text, gray-3 for placeholder), not only on white. `tests/tokenContrast.test.js` locks the token pairs.
 - Coloured text uses a text role (`--action-*`, `--tone-*-text`), never a raw accent: raw `base0B` and `base09` are under 4.5:1 on white.
 
 **Action tones** (`src/tokens/colors.css`, ACTION TONES; Button `tone` above). What the action does decides its colour: `go` green, `neutral` ink grey, `danger` red, `review` orange, `link` blue. Blue (`base0D`) is links, the current or selected item, and focus; a go action is never blue. Colour is never the only cue: a coloured action has a verb, a status has a word or a StageMark. Verdict tones (`--tone-good|fair|weak|bad`, `data-verdict`) judge data and are not for buttons.

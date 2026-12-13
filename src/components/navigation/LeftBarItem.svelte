@@ -432,8 +432,9 @@
     background-color: color-mix(in srgb, var(--color-base0D) 5%, transparent);
   }
 
+  /* No colour here: it would outrank the light-theme darkened text above at
+     equal specificity and drop the current item to 4.2:1 (review 2026-12-13). */
   .nav-item.split.active {
-    color: var(--color-base0D);
     background-color: color-mix(in srgb, var(--color-base0D) 15%, transparent);
   }
 

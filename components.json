@@ -2231,7 +2231,7 @@
         "miozu"
       ],
       "stage": "stable",
-      "revision": 17,
+      "revision": 18,
       "lastReviewed": "2026-12-13",
       "breaking": [
         {
@@ -3468,7 +3468,7 @@
       "path": "src/components/primitives/FilterChip.svelte",
       "description": "Toggleable filter chip with active state indicator",
       "stage": "beta",
-      "revision": 11,
+      "revision": 12,
       "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard",

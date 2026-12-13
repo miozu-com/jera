@@ -79,7 +79,7 @@ test("colors 2026-12-13: white page, three inks, action tones in both themes", (
   const l = {};
   for (const m of light.matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)) if (!(m[1] in l)) l[m[1]] = m[2].trim();
   assert.equal(l["--gray-1"], "oklch(1 0 0)");
-  assert.equal(l["--gray-11"], "oklch(0.500 0.014 265)");
+  assert.equal(l["--gray-11"], "oklch(0.480 0.014 265)"); // 4.8:1 on gray-5 (review 2026-12-13)
   assert.equal(l["--gray-12"], "oklch(0.300 0.012 265)");
   assert.equal(l["--base06"], "oklch(0.230 0.012 265)");
   for (const t of ["go", "neutral", "danger", "review", "link"]) {

@@ -135,19 +135,22 @@
     cursor: not-allowed;
   }
 
-  /* Active states by variant — each variant only sets the accent token;
-     the shared .active rule derives bg/border/text/count from it. */
-  .filter-chip-default.active { --chip-accent: var(--color-base0D); }
-  .filter-chip-error.active   { --chip-accent: var(--color-base08); }
-  .filter-chip-warning.active { --chip-accent: var(--color-base0A); }
-  .filter-chip-success.active { --chip-accent: var(--color-base0B); }
-  .filter-chip-info.active    { --chip-accent: var(--color-base0C); }
-  .filter-chip-accent.active  { --chip-accent: var(--color-base0E); }
+  /* Active states by variant: each variant sets a fill accent (tint and
+     border) and a text ink. The ink is a text role, never the raw accent:
+     raw light yellow is 3.6:1 and raw green 4.3:1 on white (review
+     2026-12-13). The count pill fills with the ink, so its page-colour
+     number clears 4.5:1 too. */
+  .filter-chip-default.active { --chip-accent: var(--color-base0D); --chip-ink: var(--action-link); }
+  .filter-chip-error.active   { --chip-accent: var(--color-base08); --chip-ink: var(--action-danger); }
+  .filter-chip-warning.active { --chip-accent: var(--color-base0A); --chip-ink: var(--tone-fair-text); }
+  .filter-chip-success.active { --chip-accent: var(--color-base0B); --chip-ink: var(--action-go); }
+  .filter-chip-info.active    { --chip-accent: var(--color-base0C); --chip-ink: color-mix(in oklab, var(--color-base0C) 80%, var(--color-base05)); }
+  .filter-chip-accent.active  { --chip-accent: var(--color-base0E); --chip-ink: color-mix(in oklab, var(--color-base0E) 80%, var(--color-base05)); }
 
   .filter-chip.active {
     background: color-mix(in srgb, var(--chip-accent) 10%, transparent);
     border-color: color-mix(in srgb, var(--chip-accent) 40%, transparent);
-    color: var(--chip-accent);
+    color: var(--chip-ink, var(--chip-accent));
     font-weight: var(--font-weight-medium);
   }
 
@@ -181,7 +184,7 @@
      NOTE: never use `background: currentColor` here — currentColor resolves
      against this element's own `color`, so fill and text collapse to one value. */
   .filter-chip.active .chip-count {
-    background: var(--chip-accent);
+    background: var(--chip-ink, var(--chip-accent));
     color: var(--color-base00);
   }
 </style>

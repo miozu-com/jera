@@ -121,7 +121,7 @@
   /* 12-step gray scale — inverted lightness.
      Paper and ink of 2026-12-13 (typography audit, After B, owner-approved):
      a white page, three text inks a clear step apart (title 16.9:1, body
-     13.6:1, secondary 6.0:1 on white) instead of four near-blacks, and
+     13.6:1, secondary 6.5:1 on white and 4.8:1 on the selected gray-5) instead of four near-blacks, and
      greys with less blue (chroma 0.003 to 0.014). */
   --gray-1:  oklch(1 0 0);            /* App background — #ffffff */
   --gray-2:  oklch(0.975 0.003 265);  /* Card / surface — #f6f7f9 */
@@ -131,9 +131,13 @@
   --gray-6:  oklch(0.850 0.008 265);  /* Subtle border — #cbced3 */
   --gray-7:  oklch(0.780 0.010 265);  /* UI border — #b4b7be */
   --gray-8:  oklch(0.680 0.012 265);  /* Strong border / focus — #9598a0 */
-  --gray-9:  oklch(0.600 0.012 265);  /* Placeholder, disabled — #7d8088, 3.95:1 */
-  --gray-10: oklch(0.540 0.012 265);  /* Tertiary text — #6b6f76, 5.06:1 */
-  --gray-11: oklch(0.500 0.014 265);  /* Secondary text — #5f636c, 6.0:1 */
+  /* Text greys are measured on the darkest surface they may sit on, not
+     only on white (review 2026-12-13): tertiary and placeholder through
+     gray-3, secondary through gray-5 (the selected step). Locked by
+     tests/tokenContrast.test.js. */
+  --gray-9:  oklch(0.530 0.012 265);  /* Placeholder, disabled — #686c73, 5.3 white, 4.6 gray-3 (was .60, 3.5 on gray-3) */
+  --gray-10: oklch(0.500 0.012 265);  /* Tertiary text — #60636a, 6.0 white, 4.8 gray-4 (was .54, 4.4 on gray-3) */
+  --gray-11: oklch(0.480 0.014 265);  /* Secondary text — #5a5e66, 6.5 white, 4.8 gray-5 (was .50, 4.4 on gray-5) */
   --gray-12: oklch(0.300 0.012 265);  /* Body text — #2b2e34, 13.6:1 */
 
   /* Base16 grayscale — light mode mapping */
@@ -202,7 +206,8 @@
  * (bar fill, ring arc) or a word, because green and red share a lightness
  * and look alike to ~8% of men.
  */
-:root {
+:root,
+[data-theme] {
   --tone-good: var(--color-base0B);
   --tone-fair: var(--color-base0A);
   --tone-weak: var(--color-base09);
@@ -265,9 +270,14 @@
  *           and focus, never a go action)
  *
  * - `--action-<tone>` is the text and icon colour of a plain or tinted
- *   button. Light uses a darker step of the hue than the raw accent, so 12
- *   to 14 px text clears 4.5:1 on white (raw base0B is 4.3:1). Measured on
- *   #ffffff: go 6.0, neutral 6.0, danger 6.6, review 5.8, link 5.7.
+ *   button. Light uses a darker step of the hue than the raw accent (raw
+ *   base0B is 4.3:1 on white). Measured on the darkest surface a plain
+ *   button may sit on, gray-5 (selected) and a 16% press tint over gray-3,
+ *   not only on white (review 2026-12-13). Light, white / gray-5: go 6.6 /
+ *   4.8, neutral 6.5 / 4.8, danger 6.9 / 5.1, review 6.6 / 4.8, link 6.8 /
+ *   5.0. Dark, page / gray-5: go 9.7 / 6.9, neutral 9.8 / 6.9, danger 6.7 /
+ *   4.8, review 8.4 / 5.9, link 6.7 / 4.7. Locked by
+ *   tests/tokenContrast.test.js.
  * - `--action-<tone>-fill` is the fill of the one solid commit of a pane,
  *   with `--color-on-accent` text: go 5.5, danger 6.6, review 5.8, link 5.7
  *   (the same fills in both themes, so white text passes in dark too).
@@ -275,13 +285,17 @@
  *   (`--action-neutral-on`).
  * - Hover and press tints are `color-mix(in srgb, <tone> 10% | 16%,
  *   transparent)`, the same ladder in every hue.
+ * - Declared on `:root, [data-theme]`, and every tone again in the light
+ *   block, so a nested `[data-theme]` container resolves its own colours
+ *   instead of inheriting the root's computed value.
  */
-:root {
-  --action-go: var(--color-base0B);              /* 9.7:1 on the dark page */
+:root,
+[data-theme] {
+  --action-go: var(--color-base0B);
   --action-neutral: var(--color-base04);
-  --action-danger: var(--color-base08);          /* 6.2:1 */
-  --action-review: var(--color-base09);          /* 8.4:1 */
-  --action-link: var(--color-base0D);            /* 6.7:1 */
+  --action-danger: oklch(0.70 0.19 25);          /* raw base08 is 4.4 on gray-5 */
+  --action-review: var(--color-base09);
+  --action-link: var(--color-base0D);
 
   --action-go-fill: oklch(0.50 0.15 152);        /* #007a34 */
   --action-neutral-fill: var(--color-base05);
@@ -292,7 +306,9 @@
 }
 
 [data-theme="miozu-light"] {
-  --action-go: oklch(0.48 0.14 152);             /* #007332, 6.0:1 */
-  --action-danger: oklch(0.50 0.19 25);          /* #b71824, 6.6:1 */
-  --action-review: oklch(0.52 0.15 52);          /* #a94800, 5.8:1 */
+  --action-go: oklch(0.46 0.14 152);
+  --action-neutral: var(--color-base04);
+  --action-danger: oklch(0.49 0.19 25);
+  --action-review: oklch(0.49 0.15 52);
+  --action-link: oklch(0.48 0.20 260);
 }
