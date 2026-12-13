@@ -28,7 +28,9 @@
   Edge), else a menu with WhatsApp, Email and Copy. It shares the text on
   screen, so it is disabled until the text is known (never fetched inside the
   click). `shareUrl` is added when the text does not carry it; `shareTitle` is
-  the sheet's title and the email subject. Nothing is logged or stored.
+  the sheet's title and the email subject. The live region (rev 4) says `sharedLabel`
+  once the sheet took the text, or Opened WhatsApp / Opened Email. Nothing is
+  logged or stored.
 
   @example
   <CopyField value={url} label="Link for Nancy's Ponchos" buttonLabel="Copy link" variant="solid" oncopy={markCopied} />
@@ -82,6 +84,8 @@
     /** A Share button after Copy (share sheet, else WhatsApp, Email, Copy). */
     share = false,
     shareLabel = 'Share',
+    /** Announced after the share sheet took the text. */
+    sharedLabel = 'Shared',
     /** Added to the share when the text does not carry it. */
     shareUrl = '',
     /** The share sheet's title and the email subject. */
@@ -207,7 +211,10 @@
     event.stopPropagation();
     shareNatively(sharing).then(
       (outcome) => {
-        if (outcome === 'shared') onshare?.('native');
+        if (outcome !== 'shared') return;
+        announce(sharedLabel);
+        settle();
+        onshare?.('native');
       },
       () => {
         shareOpen = true;
@@ -220,6 +227,8 @@
     const links = shareLinks(shown, { url: shareUrl, title: shareTitle });
     if (how === 'whatsapp') globalThis.open?.(links.whatsapp, '_blank', 'noopener');
     else globalThis.location?.assign?.(links.email);
+    announce(how === 'whatsapp' ? 'Opened WhatsApp' : 'Opened Email');
+    settle();
     onshare?.(how);
   }
 

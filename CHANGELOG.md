@@ -7,6 +7,16 @@ This project is pre-1.0: breaking changes bump the **minor** version.
 
 ## [Unreleased]
 
+### Added: CopyField multiline and share (2026-12-14)
+
+Opt-in on `CopyField` (rev 3 and 4, nothing existing moves): `multiline` shows
+the whole text in a raised read-only block (folds past `lines` with Show all)
+with Copy at its right; `share` adds a Share button after Copy (the browser's
+share sheet where there is one, else a menu with WhatsApp, Email and Copy),
+disabled until the text is known; `shareUrl`, `shareTitle`, `sharedLabel` and
+`onshare(how)`. The live region announces Shared, Opened WhatsApp or Opened
+Email after a share.
+
 ### Added: read-page type tokens and four parts (2026-12-13)
 
 Tokens (nothing existing moves): `--line-2xs` to `--line-2xl` (one line

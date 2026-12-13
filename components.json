@@ -4577,6 +4577,11 @@
           "default": "'Share'",
           "description": "Share's words"
         },
+        "sharedLabel": {
+          "type": "string",
+          "default": "'Shared'",
+          "description": "Announced after the share sheet took the text (a WhatsApp or Email pick announces Opened WhatsApp / Opened Email)"
+        },
         "shareUrl": {
           "type": "string",
           "default": "''",
@@ -4600,7 +4605,7 @@
       },
       "events": ["oncopy", "onerror", "onshare"],
       "stage": "beta",
-      "revision": 3,
+      "revision": 4,
       "lastReviewed": "2026-12-14",
       "breaking": [],
       "docLevel": "minimal"

@@ -221,3 +221,12 @@ test("render share: a plain go Share button after Copy; disabled until the text 
   const unknown = clean(render(CopyField, { props: { value: () => "x", share: true } }).body);
   assert.match(unknown.match(/<button[^>]*data-copy-share=""[^>]*>/)[0], /disabled/);
 });
+
+test("share is announced: Shared after the sheet, Opened WhatsApp or Email after a menu pick", () => {
+  const src = readFileSync(new URL("../src/components/forms/CopyField.svelte", import.meta.url), "utf8");
+  const native = src.slice(src.indexOf("function shareClick"), src.indexOf("function shareTo"));
+  assert.match(native, /if \(outcome !== 'shared'\) return;\s*announce\(sharedLabel\);/);
+  const menu = src.slice(src.indexOf("function shareTo"), src.indexOf("function copyFromMenu"));
+  assert.match(menu, /announce\(how === 'whatsapp' \? 'Opened WhatsApp' : 'Opened Email'\)/);
+  assert.match(src, /sharedLabel = 'Shared'/);
+});
