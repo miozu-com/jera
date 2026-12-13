@@ -257,8 +257,11 @@
     flex-shrink: 0;
   }
 
+  /* Fills the title section, so a `menu` sits at the line's right end, not
+     beside a short title (the title's own `margin-right: auto` needs the room). */
   .title-text {
     display: flex;
+    flex: 1 1 auto;
     flex-direction: column;
     gap: var(--space-2);
     min-width: 0;
