@@ -138,15 +138,15 @@ The type, ink, colour, border and spacing system every jera component follows, a
 
 **Ink and paper** (light theme values; dark is tuned on its own, never mirrored).
 
-| Role                       | Token            | Light   | On white   |
-| -------------------------- | ---------------- | ------- | ---------- |
-| Title                      | `--color-base06` | #1a1d23 | 16.9:1     |
-| Body                       | `--color-base05` | #2b2e34 | 13.6:1     |
+| Role                       | Token            | Light   | On white              |
+| -------------------------- | ---------------- | ------- | --------------------- |
+| Title                      | `--color-base06` | #1a1d23 | 16.9:1                |
+| Body                       | `--color-base05` | #2b2e34 | 13.6:1                |
 | Secondary, meta            | `--color-base04` | #5a5e66 | 6.5:1 (4.8 on gray-5) |
 | Placeholder, disabled only | `--gray-9`       | #686c73 | 5.3:1 (4.6 on gray-3) |
-| Page                       | `--color-base00` | #ffffff |            |
-| Raised surface             | `--color-base01` | #f6f7f9 |            |
-| Hairline, hover fill       | `--color-base02` | #e4e6ea | decorative |
+| Page                       | `--color-base00` | #ffffff |                       |
+| Raised surface             | `--color-base01` | #f6f7f9 |                       |
+| Hairline, hover fill       | `--color-base02` | #e4e6ea | decorative            |
 
 - Three text inks. `--color-base07` is the one strongest thing on a page or nothing. `--color-base03` is a border colour and never text.
 - Every text pair is 4.5:1 or more in both themes, measured on the darkest surface it may sit on (gray-5 for secondary and action text, gray-3 for placeholder), not only on white. `tests/tokenContrast.test.js` locks the token pairs.
@@ -161,6 +161,28 @@ The type, ink, colour, border and spacing system every jera component follows, a
 **Spacing.** 4 px grid. Gaps between things use the five named tokens only: `--gap-bind` 4 (lines of one item), `--gap-row` 8 (rows, items on a line, icon to label), `--gap-block` 12 (a title to its content), `--gap-group` 20, `--gap-section` 32. The 2 px steps of `--space-N` (2, 6, 10, 14) are optical nudges inside one control. Row heights `--row-height-dense` (32) and `--row-height` (48).
 
 **Empty states.** One line saying why it is empty and the one action that fills it; no illustration larger than its text; no sample rows.
+
+**Arrows and chevrons: one meaning per shape** (owner 2026-12-13). Each shape says one thing and points where it acts. jera inlines the lucide paths; consumers use their icon files.
+
+| Shape                  | Meaning                                                        | Examples                                                  | Never                                               |
+| ---------------------- | -------------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------------------- |
+| `ArrowUp` in round btn | Send                                                           | Composer send                                             | Upload, scroll to top                               |
+| `ArrowRight`           | Go to another view or tab in the app; next wizard step         | Door links, LinkCard to a page, Continue                  | In-place actions, external links                    |
+| `ArrowUpRight`         | Leaves the app (new browser tab, other site)                   | `Link external`, Stripe, Amazon                           | In-app links; the `ExternalLink` box icon (retired) |
+| `ArrowUpLeft`          | Puts this text into the box above; the chosen row stays marked | `ActionRow` of kind prefill, ask chips                    | Rows that run in place                              |
+| `ArrowLeft`            | Back (the one back shape)                                      | Back links and buttons                                    | `ChevronLeft` for back                              |
+| `ChevronRight`         | Drill in: a row or card opens its own detail; a submenu        | `DropdownSub`, list rows                                  | A link to a different view                          |
+| `ChevronDown`/`Up`     | Expand or collapse in place, open a menu                       | `Select`, `AccordionItem`, `LeftBarGroup`, `Card` compact | Sort direction, reorder                             |
+| `ChevronLeft`/`Right`  | Previous or next item or page; fold a side panel its way       | `DatePicker` months, `ScrollNav`, `LeftBarToggle`         | Back                                                |
+| `ArrowUp`/`Down`       | Move: reorder, sort direction, jump to latest                  | Column sort, move up/down                                 | Chevrons or triangle glyphs for these               |
+| `ArrowUpDown`          | Sort menu                                                      | Toolbars                                                  |                                                     |
+| `CornerUpLeft`         | Reply or undo                                                  | Message reply                                             | Any other action                                    |
+| none                   | Acts in place                                                  | Save, choose, request                                     | Any arrow                                           |
+| text `→ › ↑ ↓`         | Data, not pressable                                            | "Off → On", funnel "200 found › 78 picks", trends         | Typed arrows in button or link labels               |
+
+- `Link` default icon follows its props: `external` → `ArrowUpRight`, `href` → `ArrowRight`, `onclick` only → none (an `icon` snippet or `showIcon={false}` still wins). Inside a sentence pass `showIcon={false}`; `mailto:` gets no arrow.
+- `ActionRow` trailing arrow follows the row's kind: `arrow="fill"` → `ArrowUpLeft` (prefill; pair with a chosen mark), `arrow="go"` → `ArrowRight` (door/panel), `arrow={false}` for rows that act in place. Never one hardcoded right arrow for all kinds.
+- Labels carry no typed arrow (`'Import ->'`): render the icon.
 
 **Check.** `bash /home/ng/prod/.claude/scripts/type-lint.sh <files>` flags size, weight, line-height and tracking literals and `base03` as text. Full rules with reasons: `.claude/rules/ui-design-system.md` and the `product-ui` skill (`typography.md`, `color.md`).
 
