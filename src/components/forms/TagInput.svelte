@@ -358,8 +358,10 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 1.25rem;
-    min-height: 1.25rem;
+    /* 24 px wide and at least the chip's 24 px tall: the WCAG 2.2 minimum
+       target (2.5.8) without leaning on the spacing exception. */
+    width: 1.5rem;
+    min-height: 1.5rem;
     margin: 0;
     padding: 0;
     border: 0;

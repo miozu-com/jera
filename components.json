@@ -4705,10 +4705,21 @@
       },
       "dependencies": [],
       "stage": "beta",
-      "revision": 9,
+      "revision": 10,
       "lastReviewed": "2026-12-13",
       "docLevel": "standard",
-      "breaking": []
+      "breaking": [
+        {
+          "revision": 9,
+          "date": "2026-12-13",
+          "change": "Visual: variant=\"default\" now draws a neutral outline chip (base02 hairline, no fill, body ink) instead of the base04 tint; pass tone=\"tint\" for the old look. The tone prop defaults to null (was 'tint'), so tone=\"tint\" is now an explicit opt-in on the default variant. No API removed."
+        },
+        {
+          "revision": 10,
+          "date": "2026-12-13",
+          "change": "The remove target is 24 px wide (was 20 px), so a chip is 4 px wider."
+        }
+      ]
     },
     {
       "name": "FormField",
