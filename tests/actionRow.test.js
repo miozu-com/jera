@@ -70,3 +70,17 @@ test("wrap is opt-in: one line by default, a class when asked", () => {
   assert.doesNotMatch(html(), /action-row-wrap/);
   assert.match(html({ wrap: true }).match(/class="(action-row [^"]*)"/)[1], /action-row-wrap/);
 });
+
+test("the arrow follows the kind: go (default) right, fill up-left, false none", () => {
+  assert.match(html(), /action-row-arrow-go/);
+  assert.match(html({ arrow: "go" }), /action-row-arrow-go[^>]*>\s*<line x1="5" y1="12" x2="19" y2="12">/);
+  const fill = html({ arrow: "fill" });
+  assert.match(fill, /action-row-arrow-fill/);
+  assert.match(fill, /<path d="M7 17V7h10">/);
+  assert.doesNotMatch(html({ arrow: false }), /action-row-arrow/);
+});
+
+test("chosen keeps the row marked with a class; off by default", () => {
+  assert.doesNotMatch(html(), /action-row-chosen/);
+  assert.match(html({ arrow: "fill", chosen: true }).match(/class="(action-row [^"]*)"/)[1], /action-row-chosen/);
+});

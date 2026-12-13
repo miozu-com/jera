@@ -4,6 +4,11 @@
   A minimal link component with optional trailing icon.
   Renders as <a> with href, or <button> without.
 
+  The default icon follows the props (one meaning per shape): `external` draws
+  an up-right arrow (leaves the app), an in-app `href` a right arrow (another
+  view), `onclick` only none (acts in place), `mailto:`/`tel:` none. An `icon`
+  snippet or `showIcon={false}` still wins.
+
   @example Basic link
   <Link href="/about">Learn more</Link>
 
@@ -54,12 +59,43 @@
   const optIn = $derived(
     `${size === 'sm' ? ' link-sm' : ''}${size === 'inherit' ? ' link-inherit' : ''}${tone === 'meta' ? ' link-meta' : ''}${underline ? ' link-underline' : ''}`
   );
+  /* One meaning per shape: external leaves the app (up-right), an in-app href
+     goes to another view (right), an onclick-only link acts in place (none).
+     A `mailto:`/`tel:` href draws none. An `icon` snippet still wins. */
+  const defaultIcon = $derived(
+    external ? 'out'
+    : href && !/^(mailto|tel):/i.test(href) ? 'go'
+    : null
+  );
   const iconSize = $derived(
     size === 'sm' ? 12
     : size === 'inherit' ? '1em'
     : 14
   );
 </script>
+
+{#snippet arrowIcon()}
+  <svg
+    class="link-icon link-icon-{defaultIcon}"
+    width={iconSize}
+    height={iconSize}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    {#if defaultIcon === 'out'}
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    {:else}
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+      <polyline points="12 5 19 12 12 19"></polyline>
+    {/if}
+  </svg>
+{/snippet}
 
 {#if href}
   <a {href} {target} {rel} class="link{optIn} {className}" {onclick} {...rest}>
@@ -69,21 +105,8 @@
     {#if showIcon}
       {#if icon}
         {@render icon()}
-      {:else}
-        <svg
-          class="link-icon"
-          width={iconSize}
-          height={iconSize}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
+      {:else if defaultIcon}
+        {@render arrowIcon()}
       {/if}
     {/if}
   </a>
@@ -95,21 +118,8 @@
     {#if showIcon}
       {#if icon}
         {@render icon()}
-      {:else}
-        <svg
-          class="link-icon"
-          width={iconSize}
-          height={iconSize}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
+      {:else if defaultIcon}
+        {@render arrowIcon()}
       {/if}
     {/if}
   </button>
@@ -186,7 +196,11 @@
     transition: transform var(--duration-fast) ease;
   }
 
-  .link:hover .link-icon {
+  .link:hover .link-icon-out {
     transform: translate(2px, -2px);
+  }
+
+  .link:hover .link-icon-go {
+    transform: translateX(2px);
   }
 </style>

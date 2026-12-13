@@ -6,13 +6,15 @@
   onclick the WHOLE row is the click target and the action chip sits right after the
   label — never right-aligned, so it stays next to its label on wide viewports.
   Hides itself entirely when all steps are complete.
+  The action label carries no typed arrow: an href step draws a right arrow
+  (goes to another view), an onclick step none (acts in place).
 
   @example Basic setup checklist
   <ChecklistCard
     title="Quick setup"
     steps={[
       { id: 'connect', label: 'Connect your store', done: true },
-      { id: 'products', label: 'Sync products', done: false, href: '/catalog/', actionLabel: 'Import →' },
+      { id: 'products', label: 'Sync products', done: false, href: '/catalog/', actionLabel: 'Import' },
       { id: 'worker', label: 'Hire your first AI worker', done: false },
     ]}
   />
@@ -22,7 +24,7 @@
     title="Get started"
     steps={[
       { id: 'step1', label: 'Step one', done: true },
-      { id: 'step2', label: 'Step two', done: false, onclick: handleStep, actionLabel: 'Do it →' },
+      { id: 'step2', label: 'Step two', done: false, onclick: handleStep, actionLabel: 'Do it' },
     ]}
   />
 -->
@@ -64,7 +66,22 @@
   {@render icon(isDone, isCurrent)}
   <span class="step-label">{step.label}</span>
   {#if withAction}
-    <span class="step-action">{step.actionLabel ?? 'Set up →'}</span>
+    <span class="step-action"
+      >{step.actionLabel ?? 'Set up'}{#if step.href}<svg
+          class="step-action-arrow"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          ><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"
+          ></polyline></svg
+        >{/if}</span
+    >
   {/if}
 {/snippet}
 
@@ -220,6 +237,9 @@
      presentational (the row is the control), styled as a small outlined chip so
      it reads as an action rather than a footnote. */
   .step-action {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-bind, 0.25rem);
     flex-shrink: 0;
     margin-inline-start: 0.25rem;
     font-size: var(--text-xs);

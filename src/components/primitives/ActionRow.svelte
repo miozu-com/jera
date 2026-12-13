@@ -10,7 +10,14 @@
     and press. The ink does not change.
   - the arrow is drawn at rest in a quiet ink (`--action-row-arrow`, else
     base04); on hover or focus it takes `--action-row-arrow-hover` (else
-    base0D) and steps 2px. The glyph is never recoloured.
+    base0D) and steps 2px the way it points. The glyph is never recoloured.
+  - the arrow says what the press does (one meaning per shape):
+    `arrow="fill"` draws an up-left arrow (the row puts its text into the box
+    above; the consumer keeps the chosen row marked, e.g. with `aria-current`
+    or a class), `arrow="go"` (or `true`, the default) a right arrow (goes to
+    another view or opens a panel), `arrow={false}` none (acts in place).
+  - `chosen` (opt-in) keeps the row marked: the quiet wash and the arrow in
+    its hover ink, for the fill row whose text is in the box.
   - focus is jera's one ring (`--focus-ring-shadow`, as Button, Link and
     Tabs draw it); transitions are 120ms on background-color,
     color and transform, none under reduced motion.
@@ -37,7 +44,8 @@
    *   icon?: import('svelte').Snippet,
    *   children: import('svelte').Snippet,
    *   hint?: string,
-   *   arrow?: boolean,
+   *   arrow?: boolean | 'go' | 'fill',
+   *   chosen?: boolean,
    *   size?: 'sm' | 'md',
    *   surface?: 'page' | 'card',
    *   hang?: boolean,
@@ -54,6 +62,7 @@
     children,
     hint = undefined,
     arrow = true,
+    chosen = false,
     size = 'md',
     surface = 'page',
     hang = false,
@@ -64,8 +73,13 @@
     ...rest
   } = $props();
 
+  const arrowKind = $derived(
+    arrow === 'fill' ? 'fill'
+    : arrow ? 'go'
+    : null
+  );
   const classes = $derived(
-    `action-row action-row-${size} action-row-on-${surface}${hang ? ' action-row-hang' : ''}${wrap ? ' action-row-wrap' : ''}${icon || busy ? ' action-row-glyphed' : ''} ${className}`.trim()
+    `action-row action-row-${size} action-row-on-${surface}${hang ? ' action-row-hang' : ''}${wrap ? ' action-row-wrap' : ''}${icon || busy ? ' action-row-glyphed' : ''}${chosen ? ' action-row-chosen' : ''} ${className}`.trim()
   );
 </script>
 
@@ -77,9 +91,9 @@
   {/if}
   <span class="action-row-words">{@render children()}</span>
   {#if hint}<span class="action-row-hint">{hint}</span>{/if}
-  {#if arrow}
+  {#if arrowKind}
     <svg
-      class="action-row-arrow"
+      class="action-row-arrow action-row-arrow-{arrowKind}"
       width="14"
       height="14"
       viewBox="0 0 24 24"
@@ -90,8 +104,13 @@
       stroke-linejoin="round"
       aria-hidden="true"
     >
-      <line x1="5" y1="12" x2="19" y2="12"></line>
-      <polyline points="12 5 19 12 12 19"></polyline>
+      {#if arrowKind === 'fill'}
+        <path d="M7 17V7h10"></path>
+        <path d="M17 17 7 7"></path>
+      {:else}
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      {/if}
     </svg>
   {/if}
 {/snippet}
@@ -210,8 +229,18 @@
       transform 120ms ease;
   }
 
+  .action-row-arrow-fill {
+    transform: translate(2px, 2px);
+  }
+
+  /* The chosen fill row: its text is in the box. Quiet wash, arrow in its hover ink. */
+  .action-row-chosen {
+    background-color: var(--_wash);
+  }
+
   .action-row:hover:not(:disabled) .action-row-arrow,
-  .action-row:focus-visible .action-row-arrow {
+  .action-row:focus-visible .action-row-arrow,
+  .action-row-chosen .action-row-arrow {
     color: var(--action-row-arrow-hover, var(--color-base0D));
     transform: none;
   }

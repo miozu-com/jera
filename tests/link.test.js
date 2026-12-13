@@ -27,7 +27,7 @@ test("underline adds link-underline and nothing else", () => {
 test("without the prop the markup is byte-identical to before (no class added)", () => {
   assert.match(
     html(),
-    /^<button type="button" class="link  svelte-H">Change <svg/,
+    /^<button type="button" class="link  svelte-H">Change <\/button>/,
   );
   assert.match(
     html({ href: "/x/" }),
@@ -41,4 +41,20 @@ test("the underline rule is in the component's CSS", () => {
     "utf8",
   );
   assert.match(src, /\.link-underline \{[^}]*text-decoration: underline;/);
+});
+
+test("the default icon follows the props: external up-right, href right, onclick only none", () => {
+  const out = html({ href: "https://example.com/", external: true });
+  assert.match(out, /target="_blank"/);
+  assert.match(
+    out,
+    /<svg class="link-icon link-icon-out[^"]*"[^>]*aria-hidden="true"/,
+  );
+  assert.match(out, /<polyline points="7 7 17 7 17 17">/);
+  const go = html({ href: "/x/" });
+  assert.match(go, /<svg class="link-icon link-icon-go/);
+  assert.match(go, /<polyline points="12 5 19 12 12 19">/);
+  assert.doesNotMatch(html(), /<svg/);
+  assert.doesNotMatch(html({ href: "mailto:a@b.c" }), /<svg/);
+  assert.doesNotMatch(html({ href: "/x/", showIcon: false }), /<svg/);
 });

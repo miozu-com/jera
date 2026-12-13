@@ -3223,7 +3223,7 @@
       "name": "Link",
       "category": "primitives",
       "path": "src/components/primitives/Link.svelte",
-      "description": "Polymorphic link/button with arrow icon that shifts on hover",
+      "description": "Polymorphic link/button; its default trailing icon follows its props: external up-right arrow, in-app href right arrow, onclick only (or mailto/tel) none",
       "props": {
         "size": {"type": "'md'|'sm'|'inherit'", "default": "'md'", "description": "sm: 12px/500, 12px icon, tighter gap (opt-in). inherit: the surrounding text's font size, weight and line height, underlined (offset 0.12em), 1em icon — a link inside a headline (opt-in)"},
         "tone": {"type": "'link'|'meta'", "default": "'link'", "description": "meta: quiet text (--link-meta-color, else base04), darkens on hover (opt-in)"},
@@ -3236,7 +3236,7 @@
         "external": {
           "type": "boolean",
           "default": "false",
-          "description": "Open in new tab"
+          "description": "Open in new tab; the default icon is the up-right arrow (leaves the app)"
         },
         "showIcon": {
           "type": "boolean",
@@ -3247,8 +3247,8 @@
       "snippets": ["children", "icon"],
       "events": ["onclick"],
       "stage": "beta",
-      "revision": 7,
-      "lastReviewed": "2026-12-12",
+      "revision": 8,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -3302,9 +3302,14 @@
           "description": "A quiet word before the arrow"
         },
         "arrow": {
-          "type": "boolean",
+          "type": "boolean|'go'|'fill'",
           "default": "true",
-          "description": "The trailing arrow, drawn at rest (--action-row-arrow, hover --action-row-arrow-hover)"
+          "description": "The trailing arrow says what the press does: 'go' (or true) right arrow, another view or a panel; 'fill' up-left arrow, puts the row's text into the box above; false none, acts in place. Drawn at rest (--action-row-arrow, hover --action-row-arrow-hover)"
+        },
+        "chosen": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Keeps the row marked (quiet wash, arrow in its hover ink): the fill row whose text is in the box (opt-in)"
         },
         "size": {
           "type": "'sm'|'md'",
@@ -3353,7 +3358,7 @@
         "dash"
       ],
       "stage": "beta",
-      "revision": 3,
+      "revision": 4,
       "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "none"
@@ -3788,7 +3793,7 @@
         "steps": {
           "type": "Array<{id: string, label: string, done: boolean, href?: string, onclick?: function, actionLabel?: string}>",
           "default": "[]",
-          "description": "Ordered step definitions"
+          "description": "Ordered step definitions; actionLabel carries no typed arrow (an href step draws a right arrow, an onclick step none)"
         },
         "class": {
           "type": "string",
@@ -3800,8 +3805,8 @@
       "events": [],
       "consumers": ["dash"],
       "stage": "beta",
-      "revision": 2,
-      "lastReviewed": "2026-09-05",
+      "revision": 3,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "minimal"
     },
