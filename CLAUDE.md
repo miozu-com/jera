@@ -114,6 +114,56 @@ Uses Base16 naming: `base00`-`base0F` (hex digits).
 - Consumer provides close/minimize buttons in header snippet
 - Stateless — no persistence, consumer manages state
 
+## Design System (CRITICAL)
+
+The type, ink, colour, border and spacing system every jera component follows, and through the tokens every consumer (dash, admin, the miozu.com component docs). Approved 2026-12-13. It is numeric on purpose: write the token, never the number. A component that needs a value outside this section changes a token or adds one; it does not type a literal.
+
+**Type.** The product face is Geist: `--font-sans` names `'Geist Variable'` first, then the metric-matched `'Geist Fallback'`, then the system stack. jera ships no font file; the consumer ships `geist-var-latin.woff2` and declares both faces (no `size-adjust` on the real face; fallback on Arial at 103%, ascent 94%, descent 24%). A component never names a family, and a size never travels without its line token.
+
+| Role                               | Size / line                             | Weight | Ink              |
+| ---------------------------------- | --------------------------------------- | ------ | ---------------- |
+| Page title                         | `--text-xl` / `--line-xl` (20/28)       | 600    | `--color-base06` |
+| Section title                      | `--text-base` / `--line-base` (16/24)   | 600    | `--color-base06` |
+| Card or row title                  | `--text-sm` / `--line-sm` (14/20)       | 500    | `--color-base06` |
+| Body, control text                 | `--text-sm` / `--line-sm` (14/20)       | 400    | `--color-base05` |
+| Dense body                         | `--text-dense` / `--line-dense` (13/18) | 400    | `--color-base05` |
+| Label (column header, field label) | `--text-xs` / `--line-xs` (12/18)       | 500    | `--color-base05` |
+| Meta, help                         | `--text-xs` / `--line-xs` (12/18)       | 400    | `--color-base04` |
+| Tag (caps, 2 words at most)        | `--text-2xs` / `--line-2xs` (11/16)     | 500    | per tone         |
+
+- Text that wraps (descriptions, notes, card bodies) uses `--line-read-xs|dense|sm|base`. No literal `line-height` (no `1.4`, no `1.25rem`); `1` is allowed on a tag or an icon box. Reason: whole-pixel lines on one grid make rows align, and wrapped lines need white between them.
+- Nothing read under 12 px; 11 px is the tag role only.
+- **Weight: 400 is the default.** 500 for the current or selected item (nav item, tab, chip), the one name of a row, button labels, column and field labels. 600 for page and section titles. Inactive tabs, chips, nav items, counts and badges inside controls are 400. One 500 per line. No 300, no 700. Reason: on a 1x screen a 500 stem is two pixels wide, so medium already reads as bold and has to be rare.
+- No fixed height on anything that holds text: `min-height` and padding.
+
+**Ink and paper** (light theme values; dark is tuned on its own, never mirrored).
+
+| Role                       | Token            | Light   | On white   |
+| -------------------------- | ---------------- | ------- | ---------- |
+| Title                      | `--color-base06` | #1a1d23 | 16.9:1     |
+| Body                       | `--color-base05` | #2b2e34 | 13.6:1     |
+| Secondary, meta            | `--color-base04` | #5f636c | 6.0:1      |
+| Placeholder, disabled only | `--gray-9`       | #7d8088 | 3.95:1     |
+| Page                       | `--color-base00` | #ffffff |            |
+| Raised surface             | `--color-base01` | #f6f7f9 |            |
+| Hairline, hover fill       | `--color-base02` | #e4e6ea | decorative |
+
+- Three text inks. `--color-base07` is the one strongest thing on a page or nothing. `--color-base03` is a border colour and never text.
+- Every text pair is 4.5:1 or more in both themes, measured, not assumed from lightness.
+- Coloured text uses a text role (`--action-*`, `--tone-*-text`), never a raw accent: raw `base0B` and `base09` are under 4.5:1 on white.
+
+**Action tones** (`src/tokens/colors.css`, ACTION TONES; Button `tone` above). What the action does decides its colour: `go` green, `neutral` ink grey, `danger` red, `review` orange, `link` blue. Blue (`base0D`) is links, the current or selected item, and focus; a go action is never blue. Colour is never the only cue: a coloured action has a verb, a status has a word or a StageMark. Verdict tones (`--tone-good|fair|weak|bad`, `data-verdict`) judge data and are not for buttons.
+
+**Buttons in a thread or a card.** `size="sm"` or `size="xs"` only, `plain` (a `tone`, no variant), icon and word. At most one `solid` per pane. Actions end at the right edge. A component that renders its own action row follows this by default.
+
+**Borders.** One separator per container: a hairline or a tonal fill, never both; no border inside a border; no border plus fill plus shadow. One neutral border colour, `--color-base02` at `--border-width-default`; `--color-base03` only on a control's hover; focus is `--focus-ring-shadow`. No per-component `color-mix` greys. A control that is not an input (chip, tab, plain button) has no box.
+
+**Spacing.** 4 px grid. Gaps between things use the five named tokens only: `--gap-bind` 4 (lines of one item), `--gap-row` 8 (rows, items on a line, icon to label), `--gap-block` 12 (a title to its content), `--gap-group` 20, `--gap-section` 32. The 2 px steps of `--space-N` (2, 6, 10, 14) are optical nudges inside one control. Row heights `--row-height-dense` (32) and `--row-height` (48).
+
+**Empty states.** One line saying why it is empty and the one action that fills it; no illustration larger than its text; no sample rows.
+
+**Check.** `bash /home/ng/prod/.claude/scripts/type-lint.sh <files>` flags size, weight, line-height and tracking literals and `base03` as text. Full rules with reasons: `.claude/rules/ui-design-system.md` and the `product-ui` skill (`typography.md`, `color.md`).
+
 ## Form Component Border Standard (CRITICAL)
 
 All form components (Input, Select, SearchInput, Checkbox) share identical border rendering:
@@ -323,6 +373,7 @@ export function resetFooState() {
 5. Accessibility first (ARIA, keyboard)
 6. Pure JavaScript (no TypeScript)
 7. Singleton reactive class for stateful components (see above)
+8. Follow the Design System section: tokens only, a line token with every size, 400 by default, action tones for buttons, one separator per container
 
 ## Component Lifecycle
 
