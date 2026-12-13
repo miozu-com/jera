@@ -32,6 +32,9 @@
   @example Neutral (opt-in): a job chip, chosen as ink on a light grey fill, never blue
   <FilterChip shape="pill" variant="neutral" label="Suppliers" active={open === 'suppliers'} />
 
+  @example Steady (opt-in): the label reserves its chosen (500) width, so a row of centred chips never moves on a press
+  <FilterChip shape="pill" variant="neutral" steady label="Suppliers" active={open === 'suppliers'} />
+
   @example Group of filters
   <div class="filter-group">
     {#each filters as filter}
@@ -58,6 +61,8 @@
     shape = 'default',
     /** Dashed border while inactive — an empty slot to fill (opt-in). */
     dashed = false,
+    /** Reserve the chosen (500) label width so pressing never changes the width (opt-in). */
+    steady = false,
     class: className = '',
     icon,
     onclick,
@@ -72,6 +77,7 @@
   class:filter-chip-sm={size === 'sm'}
   class:filter-chip-pill={shape === 'pill'}
   class:filter-chip-dashed={dashed}
+  class:filter-chip-steady={steady}
   class:active
   class:disabled
   {disabled}
@@ -83,7 +89,7 @@
       {@render icon()}
     </span>
   {/if}
-  <span class="chip-label">{label}</span>
+  <span class="chip-label" data-text={steady ? label : undefined}>{label}</span>
   {#if count !== null}
     <span class="chip-count">{count}</span>
   {/if}
@@ -174,6 +180,22 @@
 
   .chip-label {
     line-height: 1;
+  }
+
+  /* Steady (opt-in, 2026-12-13): an invisible copy of the label at 500 sits
+     under it at zero height, so the chip is always as wide as its chosen
+     state and a press never moves its neighbours. */
+  .filter-chip-steady .chip-label {
+    display: inline-flex;
+    flex-direction: column;
+  }
+
+  .filter-chip-steady .chip-label::after {
+    content: attr(data-text);
+    height: 0;
+    visibility: hidden;
+    overflow: hidden;
+    font-weight: var(--font-weight-medium);
   }
 
   .chip-count {

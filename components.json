@@ -3473,12 +3473,13 @@
       "path": "src/components/primitives/FilterChip.svelte",
       "description": "Toggleable filter chip with active state indicator",
       "stage": "beta",
-      "revision": 13,
+      "revision": 14,
       "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard",
       "props": {
         "dashed": { "type": "boolean", "default": "false", "description": "Dashed border while inactive: an empty slot to fill (opt-in)" },
+        "steady": { "type": "boolean", "default": "false", "description": "Reserve the chosen (500) label width so a press never changes the chip's width (opt-in, rev 14)" },
         "size": { "type": "'md'|'sm'", "default": "'md'", "description": "sm: dense-row chip, --text-dense, 24px tall (opt-in)" },
         "shape": { "type": "'default'|'pill'", "default": "'default'", "description": "pill: fully rounded (opt-in)" },
         "label": {
