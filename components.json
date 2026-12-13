@@ -4,7 +4,7 @@
   "description": "Zero-dependency, AI-first component library for Svelte 5",
   "framework": "svelte5",
   "cssSystem": "scoped-css-base16",
-  "totalComponents": 97,
+  "totalComponents": 101,
   "stageDefinitions": {
     "draft": "Under development, API may change",
     "beta": "Functional, not yet in production consumers",
@@ -1908,7 +1908,7 @@
         "accordion": {"type": "AccordionState", "default": "null", "description": "The group's state from Accordion's children(accordion) snippet; omit for a solo item (own bind:expanded)"},
         "flush": {"type": "boolean", "default": "false", "description": "No inline padding and no fill on trigger and body: keeps the container's left edge (opt-in)"},
         "tone": { "type": "'default'|'quiet'|'meta'", "default": "'default'", "description": "quiet: dense 500-weight base05 title, 12px chevron (opt-in secondary disclosure); meta: a 12px/400 note line in --accordion-meta-color (else base04) (opt-in)" },
-        "size": { "type": "'md'|'sm'|'lg'", "default": "'md'", "description": "sm: 32px transparent row, chevron first, no clipping; lg: 48px trigger with a body-size title (a step row in a numbered path)" },
+        "size": { "type": "'md'|'sm'|'lg'|'row'", "default": "'md'", "description": "sm: 32px transparent row, chevron first, no clipping; lg: 48px trigger with a body-size title (a step row in a numbered path); row (with flush): a 48px settings row between two lines, chevron first, the title a 14/20 500 row title and the summary at body size beside it (wrapping under it under 35rem)" },
         "id": {
           "type": "string",
           "default": "auto",
@@ -1940,8 +1940,8 @@
       "snippets": ["children", "leading", "trailing", "indicator", "meta", "summary"],
       "consumers": ["dash", "miozu"],
       "stage": "stable",
-      "revision": 12,
-      "lastReviewed": "2026-12-11",
+      "revision": 13,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         {
           "revision": 7,
@@ -2377,7 +2377,7 @@
       "name": "PageHeader",
       "category": "layout",
       "path": "src/components/layout/PageHeader.svelte",
-      "description": "Flexible page header with stats and action slots",
+      "description": "Flexible page header with stats and action slots; compact takes a status line under the title and a menu at the title line's end",
       "props": {
         "title": {
           "type": "string",
@@ -2404,19 +2404,63 @@
           "default": "null",
           "description": "Back link rendered above the title; label defaults to 'Back'"
         },
+        "flush": {
+          "type": "boolean",
+          "default": "false",
+          "description": "No padding, fill or bottom line, for a head inside a page with its own inset (opt-in)"
+        },
         "class": {
           "type": "string",
           "default": "''",
           "description": "Custom CSS class on the root element"
         }
       },
-      "snippets": ["icon", "actions", "search", "filters"],
+      "snippets": ["icon", "actions", "search", "filters", "status", "menu"],
       "consumers": ["admin", "dash"],
       "stage": "stable",
-      "revision": 5,
-      "lastReviewed": "2026-10-07",
+      "revision": 6,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard"
+    },
+    {
+      "name": "SectionHeader",
+      "category": "layout",
+      "path": "src/components/layout/SectionHeader.svelte",
+      "description": "A read page's section head: section title (16/24 600), a quiet count or note, actions at the end, an optional line of figures under it",
+      "props": {
+        "title": {
+          "type": "string",
+          "default": "''",
+          "description": "Section title"
+        },
+        "count": {
+          "type": "number|string|null",
+          "default": "null",
+          "description": "Quiet count beside the title (13px grey); 0 is drawn, null is not"
+        },
+        "level": {
+          "type": "'h2'|'h3'|'h4'|'h5'",
+          "default": "'h3'",
+          "description": "Heading level of the title"
+        },
+        "headingId": {
+          "type": "string",
+          "default": "undefined",
+          "description": "id on the heading, for aria-labelledby on the section"
+        },
+        "class": {
+          "type": "string",
+          "default": "''",
+          "description": "Extra class on the root"
+        }
+      },
+      "snippets": ["meta", "actions", "figures"],
+      "stage": "beta",
+      "revision": 1,
+      "lastReviewed": "2026-12-13",
+      "breaking": [],
+      "docLevel": "minimal"
     },
     {
       "name": "SettingCard",
@@ -3481,6 +3525,78 @@
       "docLevel": "standard"
     },
     {
+      "name": "FactList",
+      "category": "primitives",
+      "path": "src/components/primitives/FactList.svelte",
+      "description": "Labelled facts as a dl: grey label column and value, 14px both, 12px between rows, an optional 13px source under a value; items with no value are dropped",
+      "props": {
+        "items": {
+          "type": "Array<{label: string, value: any, tone?: 'default'|'warning'|'error'|'success'|'muted', source?: string}>",
+          "default": "[]",
+          "description": "Facts; an item whose value is null, undefined, '' or false is not drawn"
+        },
+        "labelWidth": {
+          "type": "string",
+          "default": "''",
+          "description": "CSS length of the label column (default var(--fact-label), 9rem); 7rem at most when the list is under 35rem wide"
+        },
+        "class": {
+          "type": "string",
+          "default": "''",
+          "description": "Extra class on the root"
+        }
+      },
+      "snippets": ["value"],
+      "stage": "beta",
+      "revision": 1,
+      "lastReviewed": "2026-12-13",
+      "breaking": [],
+      "docLevel": "minimal"
+    },
+    {
+      "name": "StageMark",
+      "category": "primitives",
+      "path": "src/components/primitives/StageMark.svelte",
+      "description": "The 16px status mark: a ring that fills as a pie step by step, a filled check when done. Beside its words (decorative) or alone (role=img)",
+      "props": {
+        "step": {
+          "type": "number",
+          "default": "0",
+          "description": "Steps reached; of or more draws the finished mark"
+        },
+        "of": {
+          "type": "number",
+          "default": "4",
+          "description": "Steps on the journey"
+        },
+        "tone": {
+          "type": "'default'|'needs'|'done'",
+          "default": "'default'",
+          "description": "needs: orange (the reader's step); done: the finished mark, grey; default: grey ink"
+        },
+        "label": {
+          "type": "string",
+          "default": "''",
+          "description": "Accessible name when alone (role=img); falls back to 'Step n of m' or 'Done'"
+        },
+        "decorative": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Beside its words: aria-hidden, no role"
+        },
+        "class": {
+          "type": "string",
+          "default": "''",
+          "description": "Extra class on the svg"
+        }
+      },
+      "stage": "beta",
+      "revision": 1,
+      "lastReviewed": "2026-12-13",
+      "breaking": [],
+      "docLevel": "minimal"
+    },
+    {
       "name": "MemberCard",
       "category": "primitives",
       "path": "src/components/primitives/MemberCard.svelte",
@@ -4353,6 +4469,60 @@
       "lastReviewed": "2026-03-28",
       "docLevel": "minimal",
       "breaking": []
+    },
+    {
+      "name": "CopyField",
+      "category": "forms",
+      "path": "src/components/forms/CopyField.svelte",
+      "description": "Read-only ButtonInput whose button copies the value, says Copied for two seconds and announces it; takes a promise or a function so the text can be fetched inside the click (ClipboardItem)",
+      "props": {
+        "value": {
+          "type": "string|Promise<string>|() => string|Promise<string>",
+          "default": "''",
+          "description": "The text; a function is called inside the click"
+        },
+        "label": {
+          "type": "string",
+          "default": "''",
+          "description": "The field's accessible name"
+        },
+        "variant": {
+          "type": "'outline'|'solid'",
+          "default": "'outline'",
+          "description": "solid when copying is the reader's step now"
+        },
+        "buttonLabel": {
+          "type": "string",
+          "default": "'Copy'",
+          "description": "The button's words"
+        },
+        "copiedLabel": {
+          "type": "string",
+          "default": "'Copied'",
+          "description": "The button's words and the announcement after a copy"
+        },
+        "placeholder": {
+          "type": "string",
+          "default": "''",
+          "description": "Shown while the text is not known"
+        },
+        "disabled": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Disable the button"
+        },
+        "class": {
+          "type": "string",
+          "default": "''",
+          "description": "Extra class on the root"
+        }
+      },
+      "events": ["oncopy", "onerror"],
+      "stage": "beta",
+      "revision": 1,
+      "lastReviewed": "2026-12-13",
+      "breaking": [],
+      "docLevel": "minimal"
     },
     {
       "name": "DatePicker",

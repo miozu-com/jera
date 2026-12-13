@@ -53,6 +53,28 @@
   --navbar-height: var(--space-22);  /* 44px, NavBar's inner height */
 
   /* ----------------------------------------
+   * RHYTHM (2026-12-13)
+   *
+   * Gaps named by relationship, not by size, so a screen reads the same
+   * everywhere: the lines of one item bind, rows of one list sit a row apart,
+   * a title sits a block above its content, groups and sections step up.
+   * ---------------------------------------- */
+  --gap-bind: var(--space-2);     /* 4: lines of one item */
+  --gap-row: var(--space-4);      /* 8: rows of one list, items on one line */
+  --gap-block: var(--space-6);    /* 12: a title to its content, fact rows, option rows */
+  --gap-group: var(--space-10);   /* 20: groups inside a section */
+  --gap-section: var(--space-16); /* 32: sections */
+
+  --page-inset: var(--space-12);  /* 24: reading inset on a wide pane (16 under 35rem is the consumer's) */
+  --page-measure: 60rem;          /* a read page's column */
+  --measure-form: 40rem;          /* controls, option rows, fact lists */
+  --measure-prose: 65ch;          /* running text */
+
+  --row-height-dense: 2rem;       /* 32: dense tables (hundreds of rows), chat rows */
+  --row-height: 3rem;             /* 48: list rows on a read page (64 with two lines) */
+  --fact-label: 9rem;             /* the label column of a FactList */
+
+  /* ----------------------------------------
    * BACKWARD COMPAT (consumers still on old scale)
    * Remove after full migration
    * ---------------------------------------- */

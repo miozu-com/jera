@@ -52,6 +52,14 @@
     …
   </AccordionItem>
 
+  @example Row (opt-in, with flush): a closed settings row that says what is set. A 48px row with
+  a top and bottom line, the chevron first, the title as a row title (14/20 500) and the summary at
+  body size beside it (wrapping under it in a narrow item)
+  <AccordionItem title="Settings" size="row" flush>
+    {#snippet summary()}Any photos, at least one · page in Spanish · automation off{/snippet}
+    …
+  </AccordionItem>
+
   @example Meta (interactive content right of the title, outside the trigger button) + small
   <AccordionItem title="Competition" size="sm">
     {#snippet meta()}<Badge onremove={clear}>≤ 20 sellers</Badge>{/snippet}
@@ -166,6 +174,7 @@
   class:accordion-item-disabled={disabled}
   class:accordion-item-sm={size === 'sm'}
   class:accordion-item-lg={size === 'lg'}
+  class:accordion-item-row={size === 'row'}
   class:accordion-item-quiet={tone === 'quiet' || tone === 'meta'}
   class:accordion-item-meta={tone === 'meta'}
   class:accordion-item-flush={flush}
@@ -273,6 +282,97 @@
     height: 3rem;
     gap: var(--space-5, 0.625rem);
     font-size: var(--text-sm);
+  }
+
+  /*
+    Row (opt-in, meant with flush): a settings row on a read page, R6 of the
+    sourcing workboard spec. 48px (--row-height), a line above and below
+    (the lower one hides while open, the body follows), the chevron first
+    and pointing right while closed, the title a row title (14/20, 500,
+    base06), the summary at body size (14/20, base04) on the same line,
+    cut with an ellipsis; under 35rem of the item's own width it wraps
+    under the title, aligned with it. The item is its own size container.
+  */
+  .accordion-item-row {
+    container-type: inline-size;
+  }
+
+  .accordion-item-row .accordion-trigger,
+  .accordion-item-row .accordion-trigger-summary {
+    height: auto;
+    min-height: var(--row-height, 3rem);
+    padding-block: var(--space-2, 0.25rem);
+    gap: var(--gap-row, 0.5rem);
+    font-size: var(--text-sm);
+    line-height: var(--line-sm, 1.25rem);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-base06);
+    border-top: var(--border-width-thin, 1px) solid var(--color-base02);
+    border-bottom: var(--border-width-thin, 1px) solid var(--color-base02);
+  }
+
+  .accordion-item-row .accordion-trigger-open {
+    border-bottom-color: transparent;
+  }
+
+  .accordion-item-row .accordion-indicator {
+    order: -1;
+    color: var(--color-base04);
+    transform: rotate(-90deg);
+  }
+
+  .accordion-item-row .accordion-trigger:hover:not(:disabled) .accordion-indicator {
+    color: var(--color-base06);
+    transform: rotate(-90deg);
+  }
+
+  .accordion-item-row .accordion-indicator-open,
+  .accordion-item-row .accordion-trigger:hover:not(:disabled) .accordion-indicator-open {
+    transform: none;
+  }
+
+  .accordion-item-row .accordion-heading {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--gap-row, 0.5rem);
+  }
+
+  .accordion-item-row .accordion-title-line {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .accordion-item-row .accordion-summary {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-left: var(--gap-row, 0.5rem);
+    font-size: var(--text-sm);
+    line-height: var(--line-sm, 1.25rem);
+  }
+
+  @container (max-width: 35rem) {
+    .accordion-item-row .accordion-heading {
+      flex-wrap: wrap;
+      row-gap: 0;
+    }
+
+    .accordion-item-row .accordion-summary {
+      flex-basis: 100%;
+      margin-left: 0;
+      white-space: normal;
+    }
+
+    .accordion-item-row .accordion-trigger,
+    .accordion-item-row .accordion-trigger-summary {
+      padding-block: var(--gap-row, 0.5rem);
+    }
+  }
+
+  /* Three classes: wins over the flush body's padding, declared later. */
+  .accordion-item-row .accordion-content .accordion-body {
+    padding: var(--gap-block, 0.75rem) 0 0;
+    font-size: var(--text-sm);
+    line-height: var(--line-sm, 1.25rem);
   }
 
   /* Quiet tone (opt-in): a secondary disclosure that never outweighs a card title. */

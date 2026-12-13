@@ -54,6 +54,20 @@
   --leading-relaxed: 1.625;
   --leading-loose: 2;
 
+  /* One line height per size, as a length (2026-12-13): a size and its line
+     travel together, `font-size: var(--text-sm); line-height: var(--line-sm);`,
+     so a row of 14 px text is 20 px tall wherever it sits. --line-prose is a
+     ratio for running text over two lines (chat, notes). */
+  --line-2xs: 1rem;       /* 11 on 16 */
+  --line-xs: 1.125rem;    /* 12 on 18 */
+  --line-dense: 1.125rem; /* 13 on 18 */
+  --line-sm: 1.25rem;     /* 14 on 20 */
+  --line-base: 1.5rem;    /* 16 on 24 */
+  --line-lg: 1.5rem;      /* 18 on 24 */
+  --line-xl: 1.75rem;     /* 20 on 28 */
+  --line-2xl: 2rem;       /* 24 on 32 */
+  --line-prose: 1.6;
+
   /* ========================================
    * FONT WEIGHTS
    * ======================================== */
@@ -84,4 +98,5 @@
   --tracking-wide: 0.025em;
   --tracking-wider: 0.05em;
   --tracking-widest: 0.1em;
+  --tracking-title: -0.01em; /* page and figure titles, 20 px and up */
 }

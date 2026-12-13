@@ -41,6 +41,17 @@
     back={{href: '/workspace/acme/sourcing/', label: 'Lines'}}
   />
 
+  @example Compact with a status line and a menu (a detail tab's head)
+  <PageHeader size="compact" flush title="Ponchos December">
+    {#snippet menu()}<Button variant="ghost" iconOnly aria-label="Shipment menu">⋯</Button>{/snippet}
+    {#snippet status()}<StageMark step={1} tone="needs" decorative /> Photos to review · Asked Dec 13{/snippet}
+  </PageHeader>
+
+  `menu` sits on the title's line at its end (the title is cut with an
+  ellipsis before it); `status` is one line under the title at body size
+  (14/20, grey). `flush` drops the header's padding, fill and bottom line, for
+  a head inside a page that has its own inset.
+
   @example With actions and search
   <PageHeader title="Products">
     {#snippet actions()}
@@ -58,17 +69,23 @@
     stats = [],
     back = null,
     size = 'default',
+    /** No padding, no fill, no bottom line: the page around it has its own inset (opt-in). */
+    flush = false,
     class: className = '',
     icon,
     actions,
     search,
-    filters
+    filters,
+    /** Snippet: one status line under the title (meant with size="compact"). */
+    status,
+    /** Snippet: a menu button at the end of the title's line (meant with size="compact"). */
+    menu
   } = $props();
 
   const TONES = ['success', 'warning', 'info', 'error'];
 </script>
 
-<header class="page-header page-header-{size} {className}">
+<header class="page-header page-header-{size} {className}" class:page-header-flush={flush} class:page-header-detail={!!(status || menu)}>
   {#if back?.href}
     <a class="header-back" href={back.href}>
       <svg
@@ -97,7 +114,17 @@
         </div>
       {/if}
       <div class="title-text">
-        <h1 class="page-title">{title}</h1>
+        {#if menu}
+          <div class="title-line">
+            <h1 class="page-title">{title}</h1>
+            <div class="title-menu">{@render menu()}</div>
+          </div>
+        {:else}
+          <h1 class="page-title">{title}</h1>
+        {/if}
+        {#if status}
+          <div class="page-status">{@render status()}</div>
+        {/if}
         {#if description}
           <p class="page-description">{description}</p>
         {/if}
@@ -159,6 +186,12 @@
   .page-header-compact {
     padding: var(--space-8);
     gap: var(--space-6);
+  }
+
+  .page-header-flush {
+    padding: 0;
+    background: transparent;
+    border-bottom: none;
   }
 
   .page-header-large {
@@ -236,6 +269,50 @@
 
   .page-header-compact .page-title {
     font-size: var(--text-xl);
+  }
+
+  /* The compact head of a detail tab (a status or a menu given): 20/28, 600,
+     the title tracking, 4px to the status. Headers without them keep their
+     old 1.2 line. */
+  .page-header-compact.page-header-detail .page-title {
+    line-height: var(--line-xl, 1.75rem);
+    letter-spacing: var(--tracking-title, -0.01em);
+  }
+
+  .page-header-compact.page-header-detail .title-text {
+    gap: var(--gap-bind, 0.25rem);
+  }
+
+  .title-line {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-row, 0.5rem);
+    min-width: 0;
+  }
+
+  .title-line .page-title {
+    min-width: 0;
+    margin-right: auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .title-menu {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .page-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--gap-bind, 0.25rem) var(--space-3, 0.375rem);
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: var(--line-sm, 1.25rem);
+    color: var(--color-base04);
   }
 
   .page-header-large .page-title {

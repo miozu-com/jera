@@ -42,6 +42,8 @@ export { default as MetricCard } from "./components/primitives/MetricCard.svelte
 export { default as ChecklistCard } from "./components/primitives/ChecklistCard.svelte";
 export { default as FilterChip } from "./components/primitives/FilterChip.svelte";
 export { default as StatusLine } from "./components/primitives/StatusLine.svelte";
+export { default as StageMark } from "./components/primitives/StageMark.svelte";
+export { default as FactList } from "./components/primitives/FactList.svelte";
 export { default as Tooltip } from "./components/primitives/Tooltip.svelte";
 export { default as MemberCard } from "./components/primitives/MemberCard.svelte";
 export { default as DashCard } from "./components/primitives/DashCard.svelte";
@@ -72,6 +74,7 @@ export { default as PinInput } from "./components/forms/PinInput.svelte";
 export { default as Dropzone } from "./components/forms/Dropzone.svelte";
 export { default as ImageDropzone } from "./components/forms/ImageDropzone.svelte";
 export { default as ButtonInput } from "./components/forms/ButtonInput.svelte";
+export { default as CopyField } from "./components/forms/CopyField.svelte";
 export { default as DatePicker } from "./components/forms/DatePicker.svelte";
 export { default as TagInput } from "./components/forms/TagInput.svelte";
 export { default as OptionCard } from "./components/forms/OptionCard.svelte";
@@ -137,6 +140,7 @@ export { default as DropdownContainer } from "./components/navigation/DropdownCo
 // --------------------------------------------
 
 export { default as PageHeader } from "./components/layout/PageHeader.svelte";
+export { default as SectionHeader } from "./components/layout/SectionHeader.svelte";
 export { default as SettingCard } from "./components/layout/SettingCard.svelte";
 export { default as SettingItem } from "./components/layout/SettingItem.svelte";
 export { default as BottomPanel } from "./components/layout/BottomPanel.svelte";

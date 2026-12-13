@@ -7,6 +7,27 @@ This project is pre-1.0: breaking changes bump the **minor** version.
 
 ## [Unreleased]
 
+### Added: read-page type tokens and four parts (2026-12-13)
+
+Tokens (nothing existing moves): `--line-2xs` to `--line-2xl` (one line
+height per text size, as a length), `--line-prose` 1.6, `--tracking-title`
+-0.01em; `--gap-bind|row|block|group|section` (4, 8, 12, 20, 32 px over
+`--space-*`), `--page-inset` 24, `--page-measure` 60rem, `--measure-form`
+40rem, `--measure-prose` 65ch, `--row-height-dense` 2rem, `--row-height` 3rem,
+`--fact-label` 9rem.
+
+New at beta: `SectionHeader` (section title, quiet count or note, actions,
+figures), `FactList` (a `dl` of labelled facts; no value, no row),
+`StageMark` (the 16 px status mark, decorative or `role="img"`), `CopyField`
+(read-only ButtonInput that copies, says Copied for 2 s and announces it;
+takes a promise or a function so a fetched value is written inside the click
+through `ClipboardItem`).
+
+Opt-in on existing parts: `AccordionItem size="row"` (with `flush`: a 48 px
+settings row, chevron first, the summary at body size beside the title);
+`PageHeader` snippets `status` and `menu` for the compact detail head, and
+`flush`.
+
 ### Added: Sheet `modal={false}`
 
 `Sheet` takes `modal` (default `true`: markup and behaviour unchanged).
@@ -231,23 +252,23 @@ A component of your own that rendered LeftBar children and read
 
 ```js
 // before
-import { createToastContext, getToastContext } from '@miozu/jera';
+import { createToastContext, getToastContext } from "@miozu/jera";
 const toast = createToastContext(); // or getToastContext()
 // after
-import { getToastState } from '@miozu/jera/components/feedback/Toast';
+import { getToastState } from "@miozu/jera/components/feedback/Toast";
 const toast = getToastState();
 ```
 
 **Sidebar → LeftBar** (archived family)
 
-| 0.10 | 0.11 |
-| --- | --- |
-| `Sidebar` | `LeftBar` |
-| `SidebarSection` | `LeftBarSection {bar}` |
-| `SidebarItem` | `LeftBarItem {bar}` |
-| `SidebarGroup` | `LeftBarGroup {bar}` |
-| `SidebarToggle` | `LeftBarToggle {bar}` |
-| `SidebarPopover` | rendered by LeftBar from `popoverMap` |
+| 0.10                   | 0.11                                                     |
+| ---------------------- | -------------------------------------------------------- |
+| `Sidebar`              | `LeftBar`                                                |
+| `SidebarSection`       | `LeftBarSection {bar}`                                   |
+| `SidebarItem`          | `LeftBarItem {bar}`                                      |
+| `SidebarGroup`         | `LeftBarGroup {bar}`                                     |
+| `SidebarToggle`        | `LeftBarToggle {bar}`                                    |
+| `SidebarPopover`       | rendered by LeftBar from `popoverMap`                    |
 | `createSidebarState()` | `new LeftBarState({ collapsed, persistKey, cookieKey })` |
 
 **NavigationContainer / WorkspaceMenu / DropdownContainer** (inside a LeftBar)

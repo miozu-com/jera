@@ -90,6 +90,15 @@ Uses Base16 naming: `base00`-`base0F` (hex digits).
 
 **SettingItem:** `label`, `description`, `stacked`, snippets `leading` (icon → 2.25rem accent tile, centred on label+description), `badge` (after the label: "Early alpha"), `action`. Reference look and rhythm: `knowledge/curated/guides/settings-panel-styleguide-guide.md`.
 
+**Read-page parts (beta, 2026-12-13):** type and rhythm tokens `--line-*` (one line height per `--text-*`: write `font-size: var(--text-sm); line-height: var(--line-sm);`), `--line-prose`, `--tracking-title`, `--gap-bind|row|block|group|section` (4/8/12/20/32), `--page-inset`, `--page-measure`, `--measure-form`, `--measure-prose`, `--row-height` (48), `--row-height-dense` (32), `--fact-label`.
+
+- **SectionHeader**: `title`, `count`, `level` (h2 to h5, default h3), `headingId`; snippets `meta`, `actions`, `figures`. 16/24 600 title, 13px grey note.
+- **FactList**: `items=[{label, value, tone?, source?}]`, `labelWidth`, snippet `value(item)`. A `dl`; an item with no value is dropped; 7rem label column under 35rem of its own width.
+- **StageMark**: `step`, `of` (4), `tone` (default|needs|done), `label`, `decorative`. The one drawing of a status, beside its words (`decorative`); never a Badge for a status.
+- **CopyField**: `value` (string, promise, or function called inside the click), `label`, `variant` (outline|solid), `buttonLabel`, `copiedLabel`, `placeholder`, `oncopy`, `onerror`. Read-only ButtonInput; "Copied" for 2s, announced; `ClipboardItem` keeps a fetched value inside the gesture. `{...rest}` goes to the input.
+- **AccordionItem `size="row"` + `flush`**: a 48px settings row, chevron first, row title with its `summary` at body size beside it.
+- **PageHeader `size="compact"`**: snippets `status` (line under the title) and `menu` (end of the title line); `flush` drops padding, fill and bottom line.
+
 **ScrollStrip:** horizontal overflow row for tabs/chips — no scrollbar (no height jump), edge fades only where content continues, mouse drag-to-scroll, wheel scrolls sideways, `activeSelector` + `activeKey` keep the active item in view.
 
 **Avatar:** `src`, `seed` (generated avatar, stable per id), `name` (initials fallback), `size` (xs|sm|md|lg|xl), `radius`. Use `seed={entity.id}` for agents/items without an image.
