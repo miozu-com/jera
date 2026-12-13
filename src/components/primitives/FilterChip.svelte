@@ -185,9 +185,13 @@
   /* Steady (opt-in, 2026-12-13): an invisible copy of the label at 500 sits
      under it at zero height, so the chip is always as wide as its chosen
      state and a press never moves its neighbours. */
+  /* Both layers centred: the visible 400 text sits in the middle of the 500
+     width it reserves, so a press does not shift it sideways (rev 15). */
   .filter-chip-steady .chip-label {
     display: inline-flex;
     flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .filter-chip-steady .chip-label::after {

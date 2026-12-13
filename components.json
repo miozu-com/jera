@@ -3473,7 +3473,7 @@
       "path": "src/components/primitives/FilterChip.svelte",
       "description": "Toggleable filter chip with active state indicator",
       "stage": "beta",
-      "revision": 14,
+      "revision": 15,
       "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard",
