@@ -1940,7 +1940,7 @@
       "snippets": ["children", "leading", "trailing", "indicator", "meta", "summary"],
       "consumers": ["dash", "miozu"],
       "stage": "stable",
-      "revision": 13,
+      "revision": 14,
       "lastReviewed": "2026-12-13",
       "breaking": [
         {
@@ -2409,6 +2409,11 @@
           "default": "false",
           "description": "No padding, fill or bottom line, for a head inside a page with its own inset (opt-in)"
         },
+        "level": {
+          "type": "1|2|3|4",
+          "default": "1",
+          "description": "The title's heading element; 2 to 4 for a tab or pane head inside a page that has its h1. The look does not change"
+        },
         "class": {
           "type": "string",
           "default": "''",
@@ -2418,7 +2423,7 @@
       "snippets": ["icon", "actions", "search", "filters", "status", "menu"],
       "consumers": ["admin", "dash"],
       "stage": "stable",
-      "revision": 6,
+      "revision": 7,
       "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard"
@@ -3548,7 +3553,7 @@
       },
       "snippets": ["value"],
       "stage": "beta",
-      "revision": 1,
+      "revision": 2,
       "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "minimal"
@@ -4501,6 +4506,16 @@
           "default": "'Copied'",
           "description": "The button's words and the announcement after a copy"
         },
+        "failedLabel": {
+          "type": "string",
+          "default": "'Could not copy'",
+          "description": "The button's words and the announcement after a failed copy"
+        },
+        "pendingLabel": {
+          "type": "string",
+          "default": "'Copying'",
+          "description": "The button's words while a fetched value is on its way (the button stays enabled)"
+        },
         "placeholder": {
           "type": "string",
           "default": "''",
@@ -4519,7 +4534,7 @@
       },
       "events": ["oncopy", "onerror"],
       "stage": "beta",
-      "revision": 1,
+      "revision": 2,
       "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "minimal"

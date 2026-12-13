@@ -95,9 +95,9 @@ Uses Base16 naming: `base00`-`base0F` (hex digits).
 - **SectionHeader**: `title`, `count`, `level` (h2 to h5, default h3), `headingId`; snippets `meta`, `actions`, `figures`. 16/24 600 title, 13px grey note.
 - **FactList**: `items=[{label, value, tone?, source?}]`, `labelWidth`, snippet `value(item)`. A `dl`; an item with no value is dropped; 7rem label column under 35rem of its own width.
 - **StageMark**: `step`, `of` (4), `tone` (default|needs|done), `label`, `decorative`. The one drawing of a status, beside its words (`decorative`); never a Badge for a status.
-- **CopyField**: `value` (string, promise, or function called inside the click), `label`, `variant` (outline|solid), `buttonLabel`, `copiedLabel`, `placeholder`, `oncopy`, `onerror`. Read-only ButtonInput; "Copied" for 2s, announced; `ClipboardItem` keeps a fetched value inside the gesture. `{...rest}` goes to the input.
+- **CopyField**: `value` (string, promise, or function called inside the click), `label`, `variant` (outline|solid), `buttonLabel`, `copiedLabel`, `failedLabel`, `pendingLabel`, `placeholder`, `oncopy`, `onerror`. Read-only ButtonInput; "Copied" or "Could not copy" for 2s, announced (again on a repeat); 40px controls under 35rem of its own width (container) or on touch; `ClipboardItem` keeps a fetched value inside the gesture. `{...rest}` goes to the input.
 - **AccordionItem `size="row"` + `flush`**: a 48px settings row, chevron first, row title with its `summary` at body size beside it.
-- **PageHeader `size="compact"`**: snippets `status` (line under the title) and `menu` (end of the title line); `flush` drops padding, fill and bottom line.
+- **PageHeader `size="compact"`**: snippets `status` (line under the title) and `menu` (end of the title line); `flush` drops padding, fill and bottom line; `level` (1 to 4) sets the title's heading element for a tab head inside a page.
 
 **ScrollStrip:** horizontal overflow row for tabs/chips — no scrollbar (no height jump), edge fades only where content continues, mouse drag-to-scroll, wheel scrolls sideways, `activeSelector` + `activeKey` keep the active item in view.
 

@@ -2,8 +2,11 @@
   @component CopyField
 
   A read-only field (a link, a code) with a button joined at its edge that
-  copies it. The button says "Copied" for two seconds, and a polite live
-  region announces it. Built on ButtonInput.
+  copies it. The button says "Copied" (or "Could not copy") for two seconds,
+  and a polite live region announces it, again on a repeat copy. While a
+  fetched value is on its way the button says "Copying" (it stays enabled, so
+  focus stays on it; clicks meanwhile are ignored). Built on
+  ButtonInput.
 
   `value` is the text, a promise of it, or a function returning either: a
   function is called inside the click, so a row can fetch the address only
@@ -20,6 +23,7 @@
   <CopyField value={() => fetchLink(id)} label="Supplier link" placeholder="Link hidden until copied" />
 -->
 <script>
+  import { tick } from 'svelte';
   import ButtonInput from './ButtonInput.svelte';
   import { copyToClipboard, COPIED_MS } from './copyField.js';
 
@@ -34,6 +38,10 @@
     buttonLabel = 'Copy',
     /** The button's words (and the announcement) after a copy. */
     copiedLabel = 'Copied',
+    /** The button's words (and the announcement) after a failed copy. */
+    failedLabel = 'Could not copy',
+    /** The button's words while a fetched value is on its way. */
+    pendingLabel = 'Copying',
     /** Shown in the field while the text is not known (a pending promise, a function). */
     placeholder = '',
     disabled = false,
@@ -47,6 +55,7 @@
 
   let resolved = $state('');
   let copied = $state(false);
+  let failed = $state(false);
   let busy = $state(false);
   let announcement = $state('');
   let timer = null;
@@ -70,27 +79,51 @@
     }
   });
 
+  /* A fetched value takes a moment: the button says so. It is not disabled
+     (that would drop keyboard focus); `busy` ignores clicks meanwhile. */
+  const pending = $derived(busy && typeof value !== 'string' && typeof value !== 'number');
+
   const shown = $derived(
     typeof value === 'string' || typeof value === 'number' ? String(value) : resolved
   );
 
   $effect(() => () => clearTimeout(timer));
 
+  /* Says `words` in the live region. Cleared first and set on the next tick,
+     so a second copy inside the two seconds is announced again. */
+  async function announce(words) {
+    announcement = '';
+    await tick();
+    announcement = words;
+  }
+
+  /* The button shows the outcome for two seconds, then says its words again. */
+  function settle() {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      copied = false;
+      failed = false;
+      announcement = '';
+    }, COPIED_MS);
+  }
+
   async function copy() {
     if (busy || disabled) return;
     busy = true;
+    copied = false;
+    failed = false;
+    clearTimeout(timer);
     try {
       const text = await copyToClipboard(value);
       if (typeof value === 'function') resolved = text;
       copied = true;
-      announcement = copiedLabel;
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        copied = false;
-        announcement = '';
-      }, COPIED_MS);
+      announce(copiedLabel);
+      settle();
       oncopy?.(text);
     } catch (error) {
+      failed = true;
+      announce(failedLabel);
+      settle();
       onerror?.(error);
     } finally {
       busy = false;
@@ -102,7 +135,11 @@
   }
 </script>
 
-<div class="jera-copy-field {className}" data-variant={variant === 'solid' ? 'solid' : 'outline'}>
+<div
+  class="jera-copy-field {className}"
+  data-variant={variant === 'solid' ? 'solid' : 'outline'}
+  aria-busy={pending || undefined}
+>
   <ButtonInput
     value={shown}
     readonly
@@ -133,6 +170,10 @@
         <path d="M20 6 9 17l-5-5" />
       </svg>
       {copiedLabel}
+    {:else if failed}
+      {failedLabel}
+    {:else if pending}
+      {pendingLabel}
     {:else}
       <svg
         class="glyph"
@@ -156,8 +197,13 @@
 </div>
 
 <style>
+  /* Its own size container, so the narrow-pane size follows the width the
+     field has (the pane), never the window. Containment takes no width from
+     content: it fills its parent. */
   .jera-copy-field {
+    container-type: inline-size;
     display: flex;
+    width: 100%;
     min-width: 0;
   }
 
@@ -187,8 +233,16 @@
     flex-shrink: 0;
   }
 
-  /* Every control 40 px tall in a narrow pane (R8). */
-  @media (max-width: 35rem), (pointer: coarse) {
+  /* Every control 40 px tall in a narrow pane (R8), and on touch. */
+  @container (max-width: 35rem) {
+    .jera-copy-field :global(.copy-input),
+    .jera-copy-field :global(.attached-btn) {
+      height: 2.5rem;
+      min-height: 2.5rem;
+    }
+  }
+
+  @media (pointer: coarse) {
     .jera-copy-field :global(.copy-input),
     .jera-copy-field :global(.attached-btn) {
       height: 2.5rem;

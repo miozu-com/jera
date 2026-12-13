@@ -33,3 +33,10 @@ test("flush adds its class; its CSS drops padding, fill and the bottom line", ()
   assert.match(src, /\.page-header-flush \{\s*padding: 0;\s*background: transparent;\s*border-bottom: none;/);
   assert.match(src, /\.page-header-compact\.page-header-detail \.page-title \{\s*line-height: var\(--line-xl/);
 });
+
+test("level sets the heading element (h1 default, 2 to 4; anything else is h1)", () => {
+  assert.match(html({ detail: true, level: 3 }), /<div class="title-line"><h3 class="page-title">Ponchos December<\/h3>/);
+  assert.match(html({ detail: true, level: 2 }), /<h2 class="page-title">/);
+  assert.match(html({ detail: true, level: 9 }), /<h1 class="page-title">/);
+  assert.match(html({ detail: true }), /<h1 class="page-title">/);
+});

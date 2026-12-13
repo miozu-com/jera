@@ -42,7 +42,7 @@
   />
 
   @example Compact with a status line and a menu (a detail tab's head)
-  <PageHeader size="compact" flush title="Ponchos December">
+  <PageHeader size="compact" flush level={2} title="Ponchos December">
     {#snippet menu()}<Button variant="ghost" iconOnly aria-label="Shipment menu">⋯</Button>{/snippet}
     {#snippet status()}<StageMark step={1} tone="needs" decorative /> Photos to review · Asked Dec 13{/snippet}
   </PageHeader>
@@ -50,7 +50,9 @@
   `menu` sits on the title's line at its end (the title is cut with an
   ellipsis before it); `status` is one line under the title at body size
   (14/20, grey). `flush` drops the header's padding, fill and bottom line, for
-  a head inside a page that has its own inset.
+  a head inside a page that has its own inset. `level` (1 to 4, default 1)
+  sets the title's heading element: a detail tab inside a page that already
+  has its h1 takes 2 or 3. The look does not change with the level.
 
   @example With actions and search
   <PageHeader title="Products">
@@ -71,6 +73,8 @@
     size = 'default',
     /** No padding, no fill, no bottom line: the page around it has its own inset (opt-in). */
     flush = false,
+    /** The title's heading level, 1 to 4: 1 for the page, 2 to 4 for the head of a tab or pane inside a page that has its h1. */
+    level = 1,
     class: className = '',
     icon,
     actions,
@@ -83,6 +87,7 @@
   } = $props();
 
   const TONES = ['success', 'warning', 'info', 'error'];
+  const tag = $derived(`h${[1, 2, 3, 4].includes(Number(level)) ? Number(level) : 1}`);
 </script>
 
 <header class="page-header page-header-{size} {className}" class:page-header-flush={flush} class:page-header-detail={!!(status || menu)}>
@@ -116,11 +121,11 @@
       <div class="title-text">
         {#if menu}
           <div class="title-line">
-            <h1 class="page-title">{title}</h1>
+            <svelte:element this={tag} class="page-title">{title}</svelte:element>
             <div class="title-menu">{@render menu()}</div>
           </div>
         {:else}
-          <h1 class="page-title">{title}</h1>
+          <svelte:element this={tag} class="page-title">{title}</svelte:element>
         {/if}
         {#if status}
           <div class="page-status">{@render status()}</div>

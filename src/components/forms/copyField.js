@@ -7,8 +7,9 @@
  * on demand. When the text is not known yet (a promise), the write must still
  * start inside the user's gesture or Safari refuses it: the promise goes into
  * a `ClipboardItem`, which the browser resolves itself. Where `ClipboardItem`
- * or `clipboard.write` is missing, the text is awaited and written with
- * `writeText` (Chromium and Firefox keep the gesture across one await).
+ * or `clipboard.write` is missing or refuses the item, the text is awaited and
+ * written with `writeText` (Chromium and Firefox keep the gesture across one
+ * await).
  *
  * Resolves to the text written; rejects when there is no clipboard, the text
  * is empty, or the browser refuses.
@@ -41,8 +42,17 @@ export async function copyToClipboard(source, env = {}) {
     });
     if (Item && typeof clipboard.write === "function") {
       const blob = text.then((out) => new Blob([out], { type: "text/plain" }));
-      await clipboard.write([new Item({ "text/plain": blob })]);
-      return text;
+      try {
+        await clipboard.write([new Item({ "text/plain": blob })]);
+        return await text;
+      } catch {
+        /* A browser can have `write` and still refuse a promised item. When
+           the text itself failed (empty, fetch refused), that error stands:
+           `await text` rethrows it. Otherwise fall back to writeText. */
+        const out = await text;
+        await clipboard.writeText(out);
+        return out;
+      }
     }
     const out = await text;
     await clipboard.writeText(out);

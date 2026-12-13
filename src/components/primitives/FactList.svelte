@@ -9,6 +9,11 @@
   The label column is `labelWidth` (default `--fact-label`, 9rem) and 7rem when
   the list's own width is under 35rem: it never stacks.
 
+  The list is a size container (inline-size), so it takes its width from its
+  parent, not its content: put it in block or stretch layout (it sets
+  `width: 100%`). In a flex row or an `auto` grid column, give it a basis or
+  a column of its own.
+
   @example
   <FactList
     items={[
@@ -73,6 +78,11 @@
      list's own width (a pane), never the window. */
   .jera-fact-list {
     container-type: inline-size;
+    /* Containment takes no width from content, so fill the parent (a block
+       or stretch layout; in a flex row or an auto grid column give it a
+       basis or a column of its own). */
+    width: 100%;
+    min-width: 0;
     max-width: var(--measure-form, 40rem);
   }
 

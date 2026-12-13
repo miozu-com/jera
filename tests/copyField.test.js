@@ -9,6 +9,7 @@ import "./helpers/svelte-server.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { render } from "svelte/server";
+import { readFileSync } from "node:fs";
 
 const { copyToClipboard, COPIED_MS } = await import("../src/components/forms/copyField.js");
 const { default: CopyField } = await import("../src/components/forms/CopyField.svelte");
@@ -111,4 +112,47 @@ test("render: a function value shows the placeholder, not the function", () => {
   const input = body.match(/<input[^>]*>/)[0];
   assert.match(input, /placeholder="Link hidden until copied"/);
   assert.doesNotMatch(input, /value="\(\) =>/);
+});
+
+test("a refused ClipboardItem falls back to writeText", async () => {
+  const calls = [];
+  const clipboard = {
+    write: async () => {
+      throw new Error("NotAllowedError");
+    },
+    writeText: async (text) => calls.push(["writeText", text]),
+  };
+  class Item {
+    constructor(parts) {
+      this.parts = parts;
+    }
+  }
+  assert.equal(await copyToClipboard(() => Promise.resolve("fallback"), { clipboard, ClipboardItem: Item }), "fallback");
+  assert.deepEqual(calls, [["writeText", "fallback"]]);
+});
+
+test("a failed fetch is not hidden by the fallback", async () => {
+  const calls = [];
+  const clipboard = {
+    write: async (items) => {
+      await items[0].parts["text/plain"];
+    },
+    writeText: async (text) => calls.push(["writeText", text]),
+  };
+  class Item {
+    constructor(parts) {
+      this.parts = parts;
+    }
+  }
+  await assert.rejects(copyToClipboard(() => Promise.reject(new Error("link_unrecoverable")), { clipboard, ClipboardItem: Item }), /link_unrecoverable/);
+  await assert.rejects(copyToClipboard(Promise.resolve(""), { clipboard, ClipboardItem: Item }), /empty_value/);
+  assert.deepEqual(calls, []);
+});
+
+test("CSS: 40 px controls follow the field's own width (container), and touch", () => {
+  const src = readFileSync(new URL("../src/components/forms/CopyField.svelte", import.meta.url), "utf8");
+  assert.match(src, /\.jera-copy-field \{\s*container-type: inline-size;/);
+  assert.match(src, /@container \(max-width: 35rem\) \{\s*\.jera-copy-field :global\(\.copy-input\)/);
+  assert.match(src, /@media \(pointer: coarse\)/);
+  assert.doesNotMatch(src, /@media \(max-width: 35rem\)/);
 });

@@ -2,7 +2,7 @@
  * AccordionItem size="row" (with flush): the closed settings row of a read
  * page. The class is set, the summary renders beside the title inside the
  * trigger as its description, and the CSS gives the row its 48 px height,
- * the two lines, the chevron first and the summary at body size.
+ * one line between stacked rows, the chevron first and the summary at body size.
  */
 
 import "./helpers/svelte-server.js";
@@ -45,7 +45,8 @@ test("CSS: 48 px row between two lines, chevron first, title 14/20 500, summary 
   assert.match(trig, /line-height: var\(--line-sm/);
   assert.match(trig, /font-weight: var\(--font-weight-medium\)/);
   assert.match(trig, /border-top: .*var\(--color-base02\)/);
-  assert.match(trig, /border-bottom: .*var\(--color-base02\)/);
+  assert.doesNotMatch(trig, /border-bottom/, "stacked rows share one line");
+  assert.match(block(".accordion-item.accordion-item-row:not(:has(+ .accordion-item-row))"), /border-bottom: .*var\(--color-base02\)/);
   assert.match(block(".accordion-item-row .accordion-indicator"), /order: -1/);
   assert.match(block(".accordion-item-row .accordion-heading"), /flex-direction: row/);
   const sum = block(".accordion-item-row .accordion-summary");

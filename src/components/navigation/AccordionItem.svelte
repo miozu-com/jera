@@ -286,8 +286,8 @@
 
   /*
     Row (opt-in, meant with flush): a settings row on a read page, R6 of the
-    sourcing workboard spec. 48px (--row-height), a line above and below
-    (the lower one hides while open, the body follows), the chevron first
+    sourcing workboard spec. 48px (--row-height), a line above and one
+    closing a run of rows (stacked rows share one line), the chevron first
     and pointing right while closed, the title a row title (14/20, 500,
     base06), the summary at body size (14/20, base04) on the same line,
     cut with an ellipsis; under 35rem of the item's own width it wraps
@@ -295,6 +295,10 @@
   */
   .accordion-item-row {
     container-type: inline-size;
+    /* Inline-size containment takes no width from content: fill the parent
+       (the parent must be block or stretch layout). */
+    width: 100%;
+    min-width: 0;
   }
 
   .accordion-item-row .accordion-trigger,
@@ -308,11 +312,13 @@
     font-weight: var(--font-weight-medium);
     color: var(--color-base06);
     border-top: var(--border-width-thin, 1px) solid var(--color-base02);
-    border-bottom: var(--border-width-thin, 1px) solid var(--color-base02);
   }
 
-  .accordion-item-row .accordion-trigger-open {
-    border-bottom-color: transparent;
+  /* One line between stacked rows: each row draws its top line, and the
+     last row of a run closes it below (under its body when open). Three
+     classes so it wins over flush and :last-child. */
+  .accordion-item.accordion-item-row:not(:has(+ .accordion-item-row)) {
+    border-bottom: var(--border-width-thin, 1px) solid var(--color-base02);
   }
 
   .accordion-item-row .accordion-indicator {
