@@ -186,6 +186,20 @@ The type, ink, colour, border and spacing system every jera component follows, a
 
 **Check.** `bash /home/ng/prod/.claude/scripts/type-lint.sh <files>` flags size, weight, line-height and tracking literals and `base03` as text. Full rules with reasons: `.claude/rules/ui-design-system.md` and the `product-ui` skill (`typography.md`, `color.md`).
 
+## Edit in place, dialogs for confirmations (CRITICAL)
+
+Owner 2026-12-13: **Edit in place; dialogs only for confirmations, destructive
+or irreversible steps, and focused flows (upload, media).** `Modal` and `Sheet`
+are never the way to edit a field, a section or a row: the consumer turns the
+section into jera form controls where it stands (`FactList` layout, labels
+left, Cancel and Save as small plain buttons at the section's right, Escape
+cancels, Enter in a one-line field saves, optimistic save with a per-section
+pending and error state). `ConfirmDialog` is for a destructive or irreversible
+step; `Modal` for a focused flow (file upload, media viewer, OAuth, checkout).
+dash's implementation: `src/lib/components/workboard/InlineSection.svelte`
+(`InlineEdit`, `InlineFields`), a candidate for jera once a second consumer
+needs it (ask first, per the lifecycle rule).
+
 ## Form Component Border Standard (CRITICAL)
 
 All form components (Input, Select, SearchInput, Checkbox) share identical border rendering:
