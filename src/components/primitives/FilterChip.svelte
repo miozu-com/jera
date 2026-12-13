@@ -29,6 +29,9 @@
   @example Dashed (opt-in): an unanswered gap, not a fact
   <FilterChip size="sm" shape="pill" dashed label="Real size?" />
 
+  @example Neutral (opt-in): a job chip, chosen as ink on a light grey fill, never blue
+  <FilterChip shape="pill" variant="neutral" label="Suppliers" active={open === 'suppliers'} />
+
   @example Group of filters
   <div class="filter-group">
     {#each filters as filter}
@@ -147,11 +150,20 @@
   .filter-chip-info.active    { --chip-accent: var(--color-base0C); --chip-ink: color-mix(in oklab, var(--color-base0C) 80%, var(--color-base05)); }
   .filter-chip-accent.active  { --chip-accent: var(--color-base0E); --chip-ink: color-mix(in oklab, var(--color-base0E) 80%, var(--color-base05)); }
 
+  .filter-chip-neutral.active { --chip-accent: var(--color-base04); --chip-ink: var(--color-base06); }
+
   .filter-chip.active {
     background: color-mix(in srgb, var(--chip-accent) 10%, transparent);
     border-color: color-mix(in srgb, var(--chip-accent) 40%, transparent);
     color: var(--chip-ink, var(--chip-accent));
     font-weight: var(--font-weight-medium);
+  }
+
+  /* Neutral (opt-in, 2026-12-13): a chip is an option, not a link, so the
+     chosen one is ink on a light grey fill and keeps the row's hairline;
+     blue stays for links, selection focus and the focus ring. */
+  .filter-chip-neutral.active {
+    border-color: var(--color-base02);
   }
 
   .chip-icon {

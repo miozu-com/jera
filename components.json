@@ -2039,8 +2039,8 @@
       },
       "snippets": ["renderIcon", "panelHeader", "panelFooter"],
       "stage": "beta",
-      "revision": 9,
-      "lastReviewed": "2026-11-26",
+      "revision": 10,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "none"
     },
@@ -2231,7 +2231,7 @@
         "miozu"
       ],
       "stage": "stable",
-      "revision": 18,
+      "revision": 19,
       "lastReviewed": "2026-12-13",
       "breaking": [
         {
@@ -3473,7 +3473,7 @@
       "path": "src/components/primitives/FilterChip.svelte",
       "description": "Toggleable filter chip with active state indicator",
       "stage": "beta",
-      "revision": 12,
+      "revision": 13,
       "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard",
@@ -3497,9 +3497,9 @@
           "description": "Optional count badge"
         },
         "variant": {
-          "type": "'default'|'error'|'warning'|'success'|'info'|'accent'",
+          "type": "'default'|'error'|'warning'|'success'|'info'|'accent'|'neutral'",
           "default": "'default'",
-          "description": "Active state color variant"
+          "description": "Active state color variant. neutral (opt-in, rev 13): the chosen chip is ink on a light grey fill with the row's hairline, never blue (job chips, options)"
         },
         "disabled": {
           "type": "boolean",
