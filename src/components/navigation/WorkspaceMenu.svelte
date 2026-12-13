@@ -320,7 +320,7 @@
     min-width: 280px;
     max-width: 320px;
     background-color: var(--color-surface, var(--color-base01));
-    border: var(--border-width-default) solid var(--color-border, color-mix(in srgb, var(--color-base03) 40%, transparent));
+    border: var(--border-width-default) solid var(--color-border, var(--color-base02));
     border-radius: 0.75rem;
     box-shadow:
       0 20px 25px -5px rgba(0, 0, 0, 0.3),
@@ -365,7 +365,7 @@
     align-items: center;
     gap: 0.75rem;
     padding: 1rem;
-    border-bottom: 1px solid var(--color-border, color-mix(in srgb, var(--color-base03) 30%, transparent));
+    border-bottom: 1px solid var(--color-border, var(--color-base02));
     background-color: color-mix(in srgb, var(--color-surface-alt, var(--color-base02)) 50%, transparent);
   }
 

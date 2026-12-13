@@ -284,7 +284,8 @@
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
     font-size: var(--text-xs);
-    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-xs);
+    font-weight: var(--font-weight-medium);
     color: var(--color-base04);
     cursor: pointer;
     transition: color var(--duration-base) ease;
@@ -422,7 +423,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
   }
 
   .item-chevron {
@@ -439,7 +440,7 @@
   .item-subroutes {
     margin-left: 2.5rem;
     padding-left: 0.5rem;
-    border-left: 2px solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border-left: 2px solid var(--color-base02);
     display: flex;
     flex-direction: column;
     gap: 0.125rem;

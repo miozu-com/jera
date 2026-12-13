@@ -144,7 +144,7 @@
     display: flex;
     flex-direction: column;
     background-color: var(--color-surface, var(--color-base01));
-    border-right: 1px solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border-right: 1px solid var(--color-base02);
     height: 100vh;
     height: 100dvh;
     position: fixed;

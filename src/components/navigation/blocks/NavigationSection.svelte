@@ -153,7 +153,8 @@
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
     font-size: var(--text-xs);
-    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-xs);
+    font-weight: var(--font-weight-medium);
     color: var(--color-text-muted, var(--color-base04));
     border: none;
     background: transparent;
@@ -197,7 +198,7 @@
 
   .section-divider {
     margin: 0.5rem 0.75rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border-bottom: 1px solid var(--color-base02);
     height: 1px;
   }
 

@@ -52,9 +52,11 @@
     padding: 0.25rem 0.75rem;
     margin-bottom: 0.25rem;
     font-size: var(--text-xs);
-    line-height: 1rem;
-    font-weight: var(--font-weight-semibold);
-    color: var(--color-base05);
+    line-height: var(--line-xs);
+    /* A quiet label over its rows: 500 in the secondary ink, not a third
+       heading weight (typography audit 2026-12-13). */
+    font-weight: var(--font-weight-medium);
+    color: var(--color-base04);
     text-align: left;
     white-space: nowrap;
     overflow: hidden;

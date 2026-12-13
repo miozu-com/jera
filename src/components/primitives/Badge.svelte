@@ -293,7 +293,7 @@
   .jera-badge-tone-solid.jera-badge-secondary {
     background: color-mix(in srgb, var(--color-base00) 80%, transparent);
     color: var(--color-base05);
-    border-color: color-mix(in srgb, var(--color-base03) 50%, transparent);
+    border-color: var(--color-base02);
     backdrop-filter: blur(4px);
   }
 

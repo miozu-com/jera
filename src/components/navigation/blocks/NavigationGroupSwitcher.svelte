@@ -198,7 +198,7 @@
 
   .section-divider {
     margin: 0.5rem 0.75rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border-bottom: 1px solid var(--color-base02);
     height: 1px;
   }
 
@@ -259,7 +259,7 @@
     cursor: pointer;
     border-radius: var(--nav-item-border-radius);
     transition: all var(--nav-transition-duration) var(--nav-transition-easing);
-    border: var(--border-width-default) solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border: var(--border-width-default) solid var(--color-base02);
     background: transparent;
     font-family: inherit;
   }

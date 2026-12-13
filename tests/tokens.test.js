@@ -63,3 +63,29 @@ test("spacing: gaps by relationship, page measures, row heights, fact label", ()
   );
   assert.equal(s["--space-6"], "12px");
 });
+
+test("typography 2026-12-13: Geist first, reading lines", () => {
+  const t = defs(read("typography.css"));
+  assert.match(t["--font-sans"], /^"Geist Variable", "Geist", "Geist Fallback", ui-sans-serif/);
+  assert.deepEqual(
+    [t["--line-read-xs"], t["--line-read-dense"], t["--line-read-sm"], t["--line-read-base"]],
+    ["1.125rem", "1.25rem", "1.375rem", "1.5rem"]
+  );
+});
+
+test("colors 2026-12-13: white page, three inks, action tones in both themes", () => {
+  const css = read("colors.css");
+  const light = css.slice(css.indexOf('[data-theme="miozu-light"] {'));
+  const l = {};
+  for (const m of light.matchAll(/(--[a-z0-9-]+):\s*([^;]+);/g)) if (!(m[1] in l)) l[m[1]] = m[2].trim();
+  assert.equal(l["--gray-1"], "oklch(1 0 0)");
+  assert.equal(l["--gray-11"], "oklch(0.500 0.014 265)");
+  assert.equal(l["--gray-12"], "oklch(0.300 0.012 265)");
+  assert.equal(l["--base06"], "oklch(0.230 0.012 265)");
+  for (const t of ["go", "neutral", "danger", "review", "link"]) {
+    assert.ok(css.includes(`--action-${t}:`), `--action-${t}`);
+    assert.ok(css.includes(`--action-${t}-fill:`), `--action-${t}-fill`);
+  }
+  // Dark ink never reaches pure white.
+  assert.doesNotMatch(css.slice(0, css.indexOf('[data-theme="miozu-light"]')), /--base07:\s*oklch\(0\.99/);
+});

@@ -48,18 +48,20 @@
   --gray-8:  oklch(0.490 0.014 265);  /* Strong border / focus */
   --gray-9:  oklch(0.560 0.014 265);  /* Solid bg (buttons) */
   --gray-10: oklch(0.630 0.012 265);  /* Hovered solid */
-  --gray-11: oklch(0.745 0.010 265);  /* Secondary text */
-  --gray-12: oklch(0.920 0.006 265);  /* Primary text */
+  --gray-11: oklch(0.780 0.010 265);  /* Secondary text — 9.8:1, APCA Lc 60 (was 0.745, Lc 57) */
+  --gray-12: oklch(0.920 0.006 265);  /* Body text — 15.4:1 */
 
-  /* Base16 grayscale — mapped to 12-step for backward compat */
+  /* Base16 grayscale — mapped to 12-step for backward compat.
+     Dark is tuned on its own, not mirrored (2026-12-13): light text on a
+     dark page blooms, so the title and strongest inks stay off white. */
   --base00: var(--gray-1);   /* App background */
   --base01: var(--gray-2);   /* Surface */
   --base02: var(--gray-4);   /* Selection / highlights */
   --base03: var(--gray-7);   /* Borders / subtle text */
   --base04: var(--gray-11);  /* Muted foreground */
   --base05: var(--gray-12);  /* Default foreground */
-  --base06: oklch(0.960 0.004 265);  /* Light foreground */
-  --base07: oklch(0.995 0.002 265);  /* Brightest */
+  --base06: oklch(0.950 0.005 265);  /* Titles — #edeef2 (was 0.960) */
+  --base07: oklch(0.970 0.003 265);  /* Strongest — #f4f5f7, never pure white (was 0.995) */
 
   /* Accents — dark mode: L 0.68-0.82 for contrast on deep bg */
   --base08: oklch(0.68 0.20  25);   /* Red — errors, destructive */
@@ -116,19 +118,23 @@
 [data-theme="miozu-light"] {
   color-scheme: light;
 
-  /* 12-step gray scale — inverted lightness */
-  --gray-1:  oklch(0.990 0.005 265);  /* App background */
-  --gray-2:  oklch(0.970 0.005 265);  /* Card / surface */
-  --gray-3:  oklch(0.940 0.006 265);  /* Component bg */
-  --gray-4:  oklch(0.910 0.007 265);  /* Hover state */
-  --gray-5:  oklch(0.880 0.008 265);  /* Active / selected */
-  --gray-6:  oklch(0.830 0.010 265);  /* Subtle border */
-  --gray-7:  oklch(0.760 0.012 265);  /* UI border */
-  --gray-8:  oklch(0.660 0.014 265);  /* Strong border / focus */
-  --gray-9:  oklch(0.550 0.014 265);  /* Solid bg (buttons) */
-  --gray-10: oklch(0.490 0.012 265);  /* Hovered solid */
-  --gray-11: oklch(0.390 0.010 265);  /* Secondary text */
-  --gray-12: oklch(0.200 0.008 265);  /* Primary text */
+  /* 12-step gray scale — inverted lightness.
+     Paper and ink of 2026-12-13 (typography audit, After B, owner-approved):
+     a white page, three text inks a clear step apart (title 16.9:1, body
+     13.6:1, secondary 6.0:1 on white) instead of four near-blacks, and
+     greys with less blue (chroma 0.003 to 0.014). */
+  --gray-1:  oklch(1 0 0);            /* App background — #ffffff */
+  --gray-2:  oklch(0.975 0.003 265);  /* Card / surface — #f6f7f9 */
+  --gray-3:  oklch(0.955 0.004 265);  /* Component bg — #eff0f3 */
+  --gray-4:  oklch(0.925 0.005 265);  /* Hairline / hover — #e4e6ea */
+  --gray-5:  oklch(0.895 0.006 265);  /* Active / selected — #dadce0 */
+  --gray-6:  oklch(0.850 0.008 265);  /* Subtle border — #cbced3 */
+  --gray-7:  oklch(0.780 0.010 265);  /* UI border — #b4b7be */
+  --gray-8:  oklch(0.680 0.012 265);  /* Strong border / focus — #9598a0 */
+  --gray-9:  oklch(0.600 0.012 265);  /* Placeholder, disabled — #7d8088, 3.95:1 */
+  --gray-10: oklch(0.540 0.012 265);  /* Tertiary text — #6b6f76, 5.06:1 */
+  --gray-11: oklch(0.500 0.014 265);  /* Secondary text — #5f636c, 6.0:1 */
+  --gray-12: oklch(0.300 0.012 265);  /* Body text — #2b2e34, 13.6:1 */
 
   /* Base16 grayscale — light mode mapping */
   --base00: var(--gray-1);
@@ -137,8 +143,8 @@
   --base03: var(--gray-7);
   --base04: var(--gray-11);
   --base05: var(--gray-12);
-  --base06: oklch(0.145 0.008 265);  /* Emphasized text */
-  --base07: oklch(0.050 0.005 265);  /* Darkest */
+  --base06: oklch(0.230 0.012 265);  /* Titles — #1a1d23, 16.9:1 */
+  --base07: oklch(0.170 0.010 265);  /* Strongest, rare — #0d0f14 */
 
   /* Accents — light mode: L 0.52-0.62 for contrast on white */
   --base08: oklch(0.55 0.20  25);   /* Red */
@@ -244,4 +250,49 @@
 [data-verdict="none"] {
   --tone: var(--tone-none);
   --tone-text: var(--tone-none-text);
+}
+
+
+/* ========================================
+ * ACTION TONES — what a button does decides its colour
+ * ========================================
+ * Owner decision 2026-12-13 (typography audit, research note C12 to C14):
+ *   go      starts, runs, approves, sends, tries   green
+ *   neutral steps aside: cancel, back, not now   ink grey
+ *   danger  deletes, rejects, discards           red
+ *   review  needs a look: review, fix, resolve   orange
+ *   link    goes somewhere, explains             blue (blue is also selection
+ *           and focus, never a go action)
+ *
+ * - `--action-<tone>` is the text and icon colour of a plain or tinted
+ *   button. Light uses a darker step of the hue than the raw accent, so 12
+ *   to 14 px text clears 4.5:1 on white (raw base0B is 4.3:1). Measured on
+ *   #ffffff: go 6.0, neutral 6.0, danger 6.6, review 5.8, link 5.7.
+ * - `--action-<tone>-fill` is the fill of the one solid commit of a pane,
+ *   with `--color-on-accent` text: go 5.5, danger 6.6, review 5.8, link 5.7
+ *   (the same fills in both themes, so white text passes in dark too).
+ *   Neutral fills with the body ink and takes the page colour as text
+ *   (`--action-neutral-on`).
+ * - Hover and press tints are `color-mix(in srgb, <tone> 10% | 16%,
+ *   transparent)`, the same ladder in every hue.
+ */
+:root {
+  --action-go: var(--color-base0B);              /* 9.7:1 on the dark page */
+  --action-neutral: var(--color-base04);
+  --action-danger: var(--color-base08);          /* 6.2:1 */
+  --action-review: var(--color-base09);          /* 8.4:1 */
+  --action-link: var(--color-base0D);            /* 6.7:1 */
+
+  --action-go-fill: oklch(0.50 0.15 152);        /* #007a34 */
+  --action-neutral-fill: var(--color-base05);
+  --action-neutral-on: var(--color-base00);      /* ink fill takes page text */
+  --action-danger-fill: oklch(0.50 0.19 25);     /* #b71824 */
+  --action-review-fill: oklch(0.52 0.15 52);     /* #a94800 */
+  --action-link-fill: oklch(0.52 0.20 260);      /* #105fd9 */
+}
+
+[data-theme="miozu-light"] {
+  --action-go: oklch(0.48 0.14 152);             /* #007332, 6.0:1 */
+  --action-danger: oklch(0.50 0.19 25);          /* #b71824, 6.6:1 */
+  --action-review: oklch(0.52 0.15 52);          /* #a94800, 5.8:1 */
 }

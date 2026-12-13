@@ -80,8 +80,8 @@
     border-radius: var(--radius-md);
     background: transparent;
     font-family: inherit;
-    font-weight: var(--font-weight-medium);
-    line-height: 1.2;
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-sm);
     letter-spacing: var(--tracking-normal);
     color: var(--color-base04);
     text-decoration: none;
@@ -97,6 +97,7 @@
   }
 
   .chip.active {
+    font-weight: var(--font-weight-medium);
     color: var(--color-base0D);
     background-color: color-mix(in srgb, var(--color-base0D) 15%, transparent);
   }
@@ -104,6 +105,7 @@
   /* Sizes */
   .chip-nav-sm .chip {
     font-size: var(--text-xs);
+    line-height: var(--line-xs);
     padding: 0.1875rem var(--space-4);
   }
 

@@ -93,7 +93,9 @@
     gap: var(--space-4);
     padding: var(--space-2) var(--space-6);
     font-size: var(--text-sm);
-    font-weight: var(--font-weight-medium);
+    /* A chip is an option, not an action: 400 at rest, 500 when selected
+       (typography audit 2026-12-13). */
+    font-weight: var(--font-weight-normal);
     background: transparent;
     border: var(--border-width-default) solid var(--color-base02);
     border-radius: var(--radius-lg);
@@ -146,6 +148,7 @@
     background: color-mix(in srgb, var(--chip-accent) 10%, transparent);
     border-color: color-mix(in srgb, var(--chip-accent) 40%, transparent);
     color: var(--chip-accent);
+    font-weight: var(--font-weight-medium);
   }
 
   .chip-icon {
@@ -166,7 +169,8 @@
     height: 1.25rem;
     padding: 0 var(--space-2);
     font-size: var(--text-xs);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-normal);
+    font-variant-numeric: tabular-nums;
     background: var(--color-base02);
     color: var(--color-base05);
     border-radius: var(--radius-default);

@@ -174,8 +174,7 @@
     display: flex;
     flex-direction: column;
     background: var(--color-base00);
-    border-top: var(--border-width-thin) solid
-      color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border-top: var(--border-width-thin) solid var(--color-base02);
     position: fixed;
     bottom: 0;
     left: 0;
@@ -280,8 +279,7 @@
   .bottom-panel-sidebar {
     display: flex;
     flex-direction: column;
-    border-right: var(--border-width-thin) solid
-      color-mix(in srgb, var(--color-base03) 20%, transparent);
+    border-right: var(--border-width-thin) solid var(--color-base02);
     background: var(--color-base00);
     flex-shrink: 0;
     overflow: hidden;

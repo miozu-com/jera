@@ -133,7 +133,7 @@
     border: none;
     color: var(--color-base04);
     font-size: var(--text-sm);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     cursor: pointer;
     transition: var(--transition-colors);
   }
@@ -144,6 +144,7 @@
   }
 
   .tab-nav-default .tab-item.active {
+    font-weight: var(--font-weight-medium);
     background: var(--color-base00);
     color: var(--color-base06);
     box-shadow: var(--shadow-xs);
@@ -161,7 +162,7 @@
     border: var(--border-width-default) solid transparent;
     color: var(--color-base04);
     font-size: var(--text-sm);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     cursor: pointer;
     transition: var(--transition-colors);
   }
@@ -172,6 +173,7 @@
   }
 
   .tab-nav-pills .tab-item.active {
+    font-weight: var(--font-weight-medium);
     background: var(--color-base02);
     border-color: var(--color-base03);
     color: var(--color-base06);
@@ -180,7 +182,7 @@
   /* Underline variant */
   .tab-nav-underline {
     gap: 0;
-    border-bottom: 1px solid var(--color-base02);
+    border-bottom: var(--border-width-thin) solid var(--color-base02);
   }
 
   .tab-nav-underline .tab-item {
@@ -191,7 +193,7 @@
     margin-bottom: -1px;
     color: var(--color-base04);
     font-size: var(--text-sm);
-    font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-normal);
     cursor: pointer;
     transition: var(--transition-colors);
   }
@@ -202,6 +204,7 @@
   }
 
   .tab-nav-underline .tab-item.active {
+    font-weight: var(--font-weight-medium);
     color: var(--color-base06);
     border-bottom-color: var(--tabs-accent);
   }

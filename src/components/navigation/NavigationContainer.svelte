@@ -181,7 +181,7 @@
 
     /* CSS Custom Properties for theming */
     --nav-container-bg: var(--color-surface, var(--color-base01));
-    --nav-container-border: var(--color-border, color-mix(in srgb, var(--color-base03) 30%, transparent));
+    --nav-container-border: var(--color-border, var(--color-base02));
     --nav-container-text: var(--color-text, var(--color-base06));
 
     /* Spacing */
@@ -246,7 +246,7 @@
     --nav-search-indicator-offset: 0.25rem;
 
     /* Children/nesting */
-    --nav-children-border: var(--border-width-thin) solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    --nav-children-border: var(--border-width-thin) solid var(--color-base02);
     --nav-children-margin-left: calc(var(--nav-icon-container-size) / 2);
     --nav-children-padding-left: 0.5rem;
 
@@ -256,7 +256,9 @@
     --nav-item-collapsed-margin-offset: 0.5rem;
 
     /* Depth-based styling */
-    --nav-depth-0-weight: 500;
+    /* Item labels read at 400; only the current item is 500
+       (--nav-item-active-weight), typography audit 2026-12-13. */
+    --nav-depth-0-weight: 400;
     --nav-depth-1-size: 0.8125rem;
     --nav-depth-2-size: 0.75rem;
     --nav-depth-2-opacity: 0.9;

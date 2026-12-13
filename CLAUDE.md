@@ -34,7 +34,11 @@ Uses Base16 naming: `base00`-`base0F` (hex digits).
 
 ## Component API Quick Reference
 
-**Button:** `variant` (primary|secondary|ghost|outline|danger|success|warning|info|accent), `size` (xs|sm|md|lg), `disabled`, `loading`, `href`, `fullWidth`
+**Button:** `variant` (primary|secondary|ghost|outline|plain|tint|solid|danger|success|warning|info|accent), `tone` (go|neutral|danger|review|link), `size` (xs|sm|md|lg), `disabled`, `loading`, `href`, `fullWidth`, `iconOnly`, `shape`
+
+- **tone** (2026-12-13) — what the action does, separate from fill and size: `go` (try, run, approve, send: green), `neutral` (cancel, back, not now: ink grey), `danger` (delete, reject, discard: red), `review` (review, fix: orange), `link` (open, view: blue). Blue is for links, selection and focus, never a go action. A tone with no `variant` gives **plain**. `plain`, `solid`, `tint`, `outline`, `ghost` read the tone; the colour variants ignore it. Colours: `--action-<tone>` (text, 4.5:1+ in both themes) and `--action-<tone>-fill` (solid, `--color-on-accent` text).
+- **plain** — no border, no fill: icon and word in the tone colour, 10% tint on hover. The chat and card button: `<Button tone="go" size="sm">Try it</Button>`, `<Button tone="neutral" size="xs">Not now</Button>`. At most one `<Button variant="solid" tone="go">` per pane. In chat and cards only `sm` or `xs`.
+- Heights: xs 26, sm 32, md 40, lg 48. Inside a container named `pane` under 35rem, xs and sm grow to 40 only on a coarse pointer or a viewport under 40rem; a desktop pane keeps 32.
 
 - **primary** — Tinted blue (10% bg), main CTAs (Create, Save, Publish)
 - **secondary** — Tinted gray, neutral actions
@@ -90,7 +94,7 @@ Uses Base16 naming: `base00`-`base0F` (hex digits).
 
 **SettingItem:** `label`, `description`, `stacked`, snippets `leading` (icon → 2.25rem accent tile, centred on label+description), `badge` (after the label: "Early alpha"), `action`. Reference look and rhythm: `knowledge/curated/guides/settings-panel-styleguide-guide.md`.
 
-**Read-page parts (beta, 2026-12-13):** type and rhythm tokens `--line-*` (one line height per `--text-*`: write `font-size: var(--text-sm); line-height: var(--line-sm);`), `--line-prose`, `--tracking-title`, `--gap-bind|row|block|group|section` (4/8/12/20/32), `--page-inset`, `--page-measure`, `--measure-form`, `--measure-prose`, `--row-height` (48), `--row-height-dense` (32), `--fact-label`.
+**Read-page parts (beta, 2026-12-13):** type and rhythm tokens `--line-*` (one line height per `--text-*`: write `font-size: var(--text-sm); line-height: var(--line-sm);`), `--line-read-xs|dense|sm|base` (12/18, 13/20, 14/22, 16/24: text that wraps), `--line-prose`, `--tracking-title`, `--gap-bind|row|block|group|section` (4/8/12/20/32), `--page-inset`, `--page-measure`, `--measure-form`, `--measure-prose`, `--row-height` (48), `--row-height-dense` (32), `--fact-label`.
 
 - **SectionHeader**: `title`, `count`, `level` (h2 to h5, default h3), `headingId`; snippets `meta`, `actions`, `figures`. 16/24 600 title, 13px grey note.
 - **FactList**: `items=[{label, value, tone?, source?}]`, `labelWidth`, snippet `value(item)`. A `dl`; an item with no value is dropped; 7rem label column under 35rem of its own width.

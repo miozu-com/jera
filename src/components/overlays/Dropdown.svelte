@@ -270,7 +270,7 @@
     min-width: 8rem;
     padding: var(--space-2);
     background: var(--color-base01);
-    border: var(--border-width-thin) solid color-mix(in srgb, var(--color-base03) 50%, transparent);
+    border: var(--border-width-thin) solid var(--color-base02);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     opacity: 1;

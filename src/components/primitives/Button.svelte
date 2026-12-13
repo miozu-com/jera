@@ -1,18 +1,30 @@
-<!-- file-size: justified -- one button, eleven colour variants (primary through
-     accent, solid, tint) each needing base/hover/active rules plus four size
-     classes, the round shape and the loading/icon-only states; the length is
-     per-variant CSS repetition, not a second concern to split out. -->
+<!-- file-size: justified -- one button: twelve fill/colour variants (primary
+     through accent, solid, tint, plain) each needing base/hover/active rules,
+     the five action tones, four size classes, the round shape and the
+     loading/icon-only states; the length is per-variant CSS repetition, not a
+     second concern to split out. -->
 <!--
   @component Button
 
   A polymorphic button component with variants, sizes, and loading states.
-  Styled with transparent backgrounds and colored borders (Miozu design language).
+  Fill (`variant`), meaning (`tone`) and size are separate props.
 
   @example Basic
   <Button>Click me</Button>
   <Button variant="secondary" size="lg">Large Secondary</Button>
   <Button variant="solid">Search</Button> (the one filled call to action)
   <Button variant="tint">Choose plan</Button> (a quiet accent-tinted action beside a solid one)
+
+  @example Action tone (2026-12-13): the colour says what the button does
+  <Button tone="go" size="sm">Try it</Button>               (plain: no border, no fill, green word)
+  <Button tone="neutral" size="xs">Not now</Button>          (plain, ink grey)
+  <Button tone="danger" size="xs">Discard</Button>           (plain, red)
+  <Button tone="review" size="xs">Review photos</Button>     (plain, orange)
+  <Button variant="solid" tone="go" size="sm">Run search</Button> (the one filled commit of a pane)
+  `tone` is go | neutral | danger | review | link. With a tone and no
+  `variant` the button is `plain`. `plain`, `solid`, `tint`, `outline` and
+  `ghost` take the tone; the colour variants (primary, secondary, success,
+  danger, warning, info, accent) keep their own colour and ignore it.
 
   @example Round (opt-in)
   <Button iconOnly shape="round" variant="secondary" aria-label="Remove a seat">−</Button>
@@ -36,7 +48,13 @@
 <script>
   let {
     children,
-    variant = 'primary',
+    /** Fill style: primary | secondary | outline | ghost | plain | tint | solid,
+        or a colour variant (success | danger | warning | info | accent).
+        Defaults to `plain` when a `tone` is given, else `primary`. */
+    variant,
+    /** What the action does, separate from fill and size:
+        go | neutral | danger | review | link (null = the variant's own colour). */
+    tone = null,
     size = 'md',
     disabled = false,
     loading = false,
@@ -61,6 +79,13 @@
     ref = $bindable(null),
     ...restProps
   } = $props();
+
+  const TONES = ['go', 'neutral', 'danger', 'review', 'link'];
+  const toneName = $derived(TONES.includes(tone) ? tone : null);
+  const fill = $derived(variant ?? (toneName ? 'plain' : 'primary'));
+  const classes = $derived(
+    `jera-btn ${fill} ${size}${toneName ? ` tone tone-${toneName}` : ''}${fullWidth ? ' full-width' : ''}${iconOnly ? ' icon-only' : ''}${shape === 'round' ? ' round' : ''}${className ? ` ${className}` : ''}`
+  );
 
   const isLink = $derived(!!href);
   const isLoaderActive = $derived(loader?.active ?? false);
@@ -121,7 +146,7 @@
   <a
     bind:this={ref}
     {href}
-    class="jera-btn {variant} {size} {fullWidth ? 'full-width' : ''} {iconOnly ? 'icon-only' : ''}{shape === 'round' ? ' round' : ''} {className}"
+    class={classes}
     aria-disabled={isDisabled || undefined}
     {...restProps}
   >
@@ -131,7 +156,7 @@
   <button
     bind:this={ref}
     {type}
-    class="jera-btn {variant} {size} {fullWidth ? 'full-width' : ''} {iconOnly ? 'icon-only' : ''}{shape === 'round' ? ' round' : ''} {className}"
+    class={classes}
     disabled={isDisabled}
     aria-busy={loading || isLoaderActive || undefined}
     {onclick}
@@ -147,8 +172,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.625rem;            /* gap-2.5 */
+    gap: var(--gap-row);      /* 8: the one icon-to-label gap (2026-12-13, was 10) */
     padding: 0.5rem 1rem;     /* py-2 px-4 default */
+    /* A <button> does not inherit the page face by default; it must, so a
+       label is set in --font-sans like the words around it. */
+    font-family: inherit;
     font-size: var(--text-sm);      /* text-sm default */
     font-weight: var(--font-weight-medium);
     cursor: pointer;
@@ -242,21 +270,108 @@
     transform: scale(0.98);
   }
 
+  /* Plain (2026-12-13) - no border, no fill: an icon and a word in the
+     action's colour, the button of chat and cards. A 10% tint of the same
+     colour shows on hover, 16% on press. Without a tone it is neutral ink
+     grey that darkens to body ink on hover. */
+  .plain {
+    background-color: transparent;
+    color: var(--btn-tone, var(--action-neutral, var(--color-base04)));
+    border: var(--border-width-thin) solid transparent;
+  }
+
+  .plain:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--btn-tone, var(--color-base04)) 10%, transparent);
+  }
+
+  .plain:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--btn-tone, var(--color-base04)) 16%, transparent);
+    transform: scale(0.98);
+  }
+
+  .plain:not(.tone):hover:not(:disabled),
+  .plain.tone-neutral:hover:not(:disabled) {
+    color: var(--color-base05);
+  }
+
+  /* Tones - one variable pair per action; the fill styles read it.
+     `--btn-tone` is the text/icon colour, `--btn-tone-fill` the solid fill,
+     `--btn-tone-on` the text on that fill. */
+  .tone-go {
+    --btn-tone: var(--action-go);
+    --btn-tone-fill: var(--action-go-fill);
+  }
+
+  .tone-neutral {
+    --btn-tone: var(--action-neutral);
+    --btn-tone-fill: var(--action-neutral-fill);
+    --btn-tone-on: var(--action-neutral-on);
+  }
+
+  .tone-danger {
+    --btn-tone: var(--action-danger);
+    --btn-tone-fill: var(--action-danger-fill);
+  }
+
+  .tone-review {
+    --btn-tone: var(--action-review);
+    --btn-tone-fill: var(--action-review-fill);
+  }
+
+  .tone-link {
+    --btn-tone: var(--action-link);
+    --btn-tone-fill: var(--action-link-fill);
+  }
+
+  .solid.tone {
+    background-color: var(--btn-tone-fill);
+    border-color: var(--btn-tone-fill);
+    color: var(--btn-tone-on, var(--color-on-accent));
+  }
+
+  .solid.tone:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--btn-tone-fill) 88%, var(--color-base07));
+  }
+
+  .solid.tone:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--btn-tone-fill) 80%, var(--color-base07));
+  }
+
+  .tint.tone {
+    background-color: color-mix(in srgb, var(--btn-tone) 10%, transparent);
+    color: var(--btn-tone);
+  }
+
+  .tint.tone:hover:not(:disabled) {
+    background-color: color-mix(in srgb, var(--btn-tone) 16%, transparent);
+  }
+
+  .tint.tone:active:not(:disabled) {
+    background-color: color-mix(in srgb, var(--btn-tone) 22%, transparent);
+  }
+
+  .outline.tone,
+  .ghost.tone,
+  .ghost.tone:hover:not(:disabled),
+  .ghost.tone:active:not(:disabled) {
+    color: var(--btn-tone);
+  }
+
   /* Secondary - Light tinted, mirrors primary pattern */
   .secondary {
     background-color: color-mix(in srgb, var(--color-base03) 10%, transparent);
     color: var(--color-base05);
-    border: var(--border-width-thin) solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border: var(--border-width-thin) solid var(--color-base02);
   }
 
   .secondary:hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--color-base03) 20%, transparent);
-    border-color: color-mix(in srgb, var(--color-base03) 50%, transparent);
+    border-color: var(--color-base03);
   }
 
   .secondary:active:not(:disabled) {
     background-color: color-mix(in srgb, var(--color-base03) 30%, transparent);
-    border-color: color-mix(in srgb, var(--color-base04) 60%, transparent);
+    border-color: var(--color-base03);
     transform: scale(0.98);
   }
 
@@ -264,12 +379,14 @@
   .outline {
     background-color: transparent;
     color: var(--color-base05);
-    border: var(--border-width-thin) solid color-mix(in srgb, var(--color-base03) 50%, transparent);
+    /* The neutral border pair of the form standard: base02 at rest, base03
+       on hover (2026-12-13, was two base03 mixes). */
+    border: var(--border-width-thin) solid var(--color-base02);
   }
 
   .outline:hover:not(:disabled) {
     background-color: color-mix(in srgb, var(--color-base03) 15%, transparent);
-    border-color: color-mix(in srgb, var(--color-base03) 70%, transparent);
+    border-color: var(--color-base03);
   }
 
   .outline:active:not(:disabled) {
@@ -400,6 +517,7 @@
   .xs {
     padding: 0 0.5rem;
     font-size: var(--text-xs);        /* text-xs */
+    line-height: var(--line-xs);
     min-height: 1.625rem;
   }
 
@@ -415,34 +533,41 @@
   .sm {
     padding: 0 0.75rem;
     font-size: var(--text-sm);       /* text-sm */
+    line-height: var(--line-sm);
     min-height: 2rem;
   }
 
   .md {
     padding: 0 1rem;
     font-size: var(--text-base);           /* text-base */
+    line-height: var(--line-base);
     min-height: 2.5rem;
   }
 
   .lg {
     padding: 0 1.25rem;
     font-size: var(--text-lg);       /* text-lg */
+    line-height: var(--line-lg);
     min-height: 3rem;
   }
 
-  /* In a narrow pane every control is 40 px tall (a phone's pane, or a pane
-     squeezed beside chat): `xs` and `sm` take the `md` height inside a
-     container named `pane` under 35rem. Opt-in by name, so a small card with
-     its own containment keeps compact buttons. */
-  @container pane (max-width: 35rem) {
-    .xs,
-    .sm {
-      min-height: 2.5rem;
-    }
+  /* In a narrow pane on a phone or a touch screen every control is 40 px
+     tall: `xs` and `sm` take the `md` height inside a container named `pane`
+     under 35rem. Opt-in by name, so a small card with its own containment
+     keeps compact buttons. With a mouse on a desktop a narrow pane (the
+     600 px workboard beside chat) keeps `sm` at 32 px (owner 2026-12-13,
+     undoing rev 17's desktop half). */
+  @media (pointer: coarse), (max-width: 40rem) {
+    @container pane (max-width: 35rem) {
+      .xs,
+      .sm {
+        min-height: 2.5rem;
+      }
 
-    .xs.icon-only,
-    .sm.icon-only {
-      min-width: 2.5rem;
+      .xs.icon-only,
+      .sm.icon-only {
+        min-width: 2.5rem;
+      }
     }
   }
 

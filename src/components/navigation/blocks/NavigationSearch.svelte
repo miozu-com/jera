@@ -198,7 +198,7 @@
 <style>
   .nav-search-block {
     padding: var(--nav-search-block-padding, 0.5rem);
-    border-bottom: var(--nav-search-border, 1px solid color-mix(in srgb, var(--color-base03) 30%, transparent));
+    border-bottom: var(--nav-search-border, 1px solid var(--color-base02));
   }
 
   .search-toggle {
@@ -248,7 +248,7 @@
     width: 100%;
     padding: 0.5rem 2.25rem 0.5rem 2.25rem;
     background: var(--color-surface-alt, var(--color-base02));
-    border: var(--border-width-default) solid color-mix(in srgb, var(--color-base03) 40%, transparent);
+    border: var(--border-width-default) solid var(--color-base02);
     border-radius: var(--nav-item-border-radius);
     font-size: var(--text-sm);
     color: var(--nav-item-color);

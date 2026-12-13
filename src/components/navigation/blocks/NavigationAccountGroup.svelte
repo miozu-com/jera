@@ -340,7 +340,7 @@
   .account-subroutes {
     margin-left: 2.5rem;
     padding-left: 0.5rem;
-    border-left: 2px solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border-left: 2px solid var(--color-base02);
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
@@ -377,7 +377,7 @@
     color: var(--color-text-muted);
     cursor: pointer;
     border-radius: var(--nav-item-border-radius);
-    border: var(--border-width-default) solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border: var(--border-width-default) solid var(--color-base02);
     background: transparent;
     font-family: inherit;
     transition: all var(--nav-transition-duration) var(--nav-transition-easing);

@@ -342,7 +342,14 @@
 
   /* Depth-based styling */
   .nav-item-recursive.depth-0 {
-    font-weight: var(--nav-depth-0-weight, 500);
+    font-weight: var(--nav-depth-0-weight, 400);
+  }
+
+  /* The current item is the one 500 in the list: it outranks the depth
+     weight above, and reaches the label, which sets its own 400. */
+  .nav-item-recursive.depth-0.active,
+  .nav-item-recursive.active .nav-label {
+    font-weight: var(--nav-item-active-weight, 500);
   }
 
   .nav-item-recursive.depth-1 {
@@ -448,7 +455,7 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    border-left: var(--nav-children-border, 1px solid color-mix(in srgb, var(--color-base03) 30%, transparent));
+    border-left: var(--nav-children-border, 1px solid var(--color-base02));
     margin-left: var(--nav-children-margin-left, calc(var(--nav-icon-container-size, 1.5rem) / 2));
     padding-left: var(--nav-children-padding-left, 0.5rem);
   }

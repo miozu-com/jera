@@ -458,7 +458,7 @@
     margin-top: 0.5rem;
     width: 18rem;
     background-color: var(--color-base00);
-    border: var(--border-width-default) solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border: var(--border-width-default) solid var(--color-base02);
     border-radius: 0.5rem;
     box-shadow: var(--shadow-xl);
     overflow-y: auto;

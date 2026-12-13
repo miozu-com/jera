@@ -109,7 +109,7 @@
     align-items: center;
     padding: 0.5rem 1rem;
     background: var(--color-base00);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-base03) 30%, transparent);
+    border-bottom: 1px solid var(--color-base02);
     font-size: var(--text-xs);
   }
 

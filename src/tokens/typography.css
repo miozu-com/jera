@@ -14,9 +14,17 @@
    * FONT FAMILIES
    * ======================================== */
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* Geist is the product face (owner decision 2026-12-13, After B of the
+     typography audit): one family for the landing, sign-in and the app. The
+     consumer ships the file and declares the faces: `'Geist Variable'`
+     (geist-var-latin.woff2, weights 100 to 900, no size-adjust) and a
+     metric-matched `'Geist Fallback'` on Arial (size-adjust 103%,
+     ascent-override 94%, descent-override 24%). Without them the stack falls
+     through to the system face, as before. */
+  --font-sans: "Geist Variable", "Geist", "Geist Fallback", ui-sans-serif,
+    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
 
@@ -68,6 +76,16 @@
   --line-2xl: 2rem;       /* 24 on 32 */
   --line-prose: 1.6;
 
+  /* Reading lines (2026-12-13): text that wraps (card bodies, hints, notes,
+     bubbles, chat prose) gets more air than a single-line row, so the eye
+     finds the start of the next line. The `--line-*` pairs above stay for
+     rows, labels and buttons. Pick by whether the text wraps, never a
+     literal line-height. */
+  --line-read-xs: 1.125rem;    /* 12 on 18 */
+  --line-read-dense: 1.25rem;  /* 13 on 20 */
+  --line-read-sm: 1.375rem;    /* 14 on 22 */
+  --line-read-base: 1.5rem;    /* 16 on 24 */
+
   /* ========================================
    * FONT WEIGHTS
    * ======================================== */
@@ -82,8 +100,11 @@
   --font-extrabold: 800;
   --font-black: 900;
 
-  /* The product type system uses three weights (typography.md): read 400,
-     label 500, title/key number 600. Components use these names. */
+  /* The product type system uses three weights: 400 is the default voice
+     (labels, chips, inactive tabs, sidebar items, figures); 500 marks the
+     one current or selected item and button labels; 600 is for titles and
+     the one key number of a card. Fewer heavy runs, not a thinner bold
+     (typography audit 2026-12-13). Components use these names. */
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;

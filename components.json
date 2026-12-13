@@ -25,9 +25,14 @@
       "description": "Primary action trigger, polymorphic (a/button)",
       "props": {
         "variant": {
-          "type": "'primary'|'secondary'|'outline'|'ghost'|'success'|'danger'|'warning'|'info'|'accent'|'solid'|'tint'",
-          "default": "'primary'",
-          "description": "Visual style variant. tint (opt-in): 10% accent tint, body-text colour (base06), no border — the quiet companion of one solid"
+          "type": "'primary'|'secondary'|'outline'|'ghost'|'plain'|'success'|'danger'|'warning'|'info'|'accent'|'solid'|'tint'",
+          "default": "'primary' ('plain' when tone is set)",
+          "description": "Fill style. plain (2026-12-13): no border, no fill, label and icon in the tone colour, 10% tint on hover (chat and card buttons). tint: 10% accent tint, body-text colour, no border. solid: the one filled commit of a pane. plain, solid, tint, outline and ghost take tone; the colour variants keep their own colour."
+        },
+        "tone": {
+          "type": "'go'|'neutral'|'danger'|'review'|'link'|null",
+          "default": "null",
+          "description": "What the action does, separate from fill and size: go (try, run, approve, send) green; neutral (cancel, back, not now) ink grey; danger (delete, reject, discard) red; review (review, fix) orange; link (open, view) blue. Colours from --action-<tone> and --action-<tone>-fill."
         },
         "size": {
           "type": "'xs'|'sm'|'md'|'lg'",
@@ -90,13 +95,18 @@
       "events": ["onclick"],
       "consumers": ["dash", "admin", "miozu"],
       "stage": "stable",
-      "revision": 17,
+      "revision": 18,
       "lastReviewed": "2026-12-13",
       "breaking": [
         {
           "revision": 10,
           "date": "2026-09-27",
           "change": "Text buttons render at exactly the size scale height (xs 26px, sm 32px, md 40px, lg 48px), matching Input/Select and icon-only buttons; sm text buttons were ~35px, md ~42px."
+        },
+        {
+          "revision": 18,
+          "date": "2026-12-13",
+          "change": "Inside a container named pane under 35rem, xs and sm take the 40px md height only on a coarse pointer or a viewport under 40rem; with a mouse on a desktop they stay 26/32px (undoes rev 17's desktop half). Icon-to-label gap is 8px (was 10px); outline and secondary borders use base02 (hover base03) instead of base03 mixes; the label inherits the page font-family."
         }
       ],
       "docLevel": "standard"
@@ -169,8 +179,8 @@
         "miozu"
       ],
       "stage": "stable",
-      "revision": 17,
-      "lastReviewed": "2026-12-09",
+      "revision": 18,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         "v2: Removed iconLeft/iconRight snippets, clickable prop. Changed from pill (9999px) to 4px radius with 1px border.",
         "v3: Changed border-radius from 4px (radius-default) to 2px (radius-sm)."
@@ -1849,8 +1859,8 @@
       "events": ["onchange"],
       "consumers": ["dash", "admin", "miozu"],
       "stage": "stable",
-      "revision": 12,
-      "lastReviewed": "2026-12-12",
+      "revision": 13,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         "v3: Segment variant \u2014 removed box-shadow, simplified to base00 bg with base02 border. Added 2px inset padding around thumb.",
         "v5: the tablist now renders inside a scroll wrapper div while `scrollable` (default true) \u2014 consumer CSS using a direct-child selector against .tabs must be updated; pass scrollable={false} for the previous flat markup.",
@@ -2084,8 +2094,8 @@
         "miozu"
       ],
       "stage": "stable",
-      "revision": 9,
-      "lastReviewed": "2026-11-26",
+      "revision": 10,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         {
           "revision": 6,
@@ -2121,8 +2131,8 @@
         "miozu"
       ],
       "stage": "stable",
-      "revision": 4,
-      "lastReviewed": "2026-10-21",
+      "revision": 5,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         {
           "revision": 4,
@@ -2221,8 +2231,8 @@
         "miozu"
       ],
       "stage": "stable",
-      "revision": 16,
-      "lastReviewed": "2026-10-21",
+      "revision": 17,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         {
           "revision": 5,
@@ -2283,8 +2293,8 @@
         "dash"
       ],
       "stage": "stable",
-      "revision": 5,
-      "lastReviewed": "2026-10-21",
+      "revision": 6,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         {
           "revision": 5,
@@ -2362,8 +2372,8 @@
         "admin"
       ],
       "stage": "stable",
-      "revision": 6,
-      "lastReviewed": "2026-10-21",
+      "revision": 7,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         {
           "revision": 6,
@@ -2566,8 +2576,8 @@
       "events": ["onresize"],
       "consumers": ["dash", "admin"],
       "stage": "stable",
-      "revision": 3,
-      "lastReviewed": "2026-05-27",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -2714,8 +2724,8 @@
       },
       "consumers": ["admin", "miozu"],
       "stage": "stable",
-      "revision": 3,
-      "lastReviewed": "2026-10-07",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -3458,8 +3468,8 @@
       "path": "src/components/primitives/FilterChip.svelte",
       "description": "Toggleable filter chip with active state indicator",
       "stage": "beta",
-      "revision": 10,
-      "lastReviewed": "2026-10-10",
+      "revision": 11,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "standard",
       "props": {
@@ -3809,8 +3819,8 @@
       },
       "snippets": ["trigger", "children"],
       "stage": "beta",
-      "revision": 11,
-      "lastReviewed": "2026-10-26",
+      "revision": 12,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         "v2: Content portaled to body via fixed positioning instead of relative. Consumers using :global(.dropdown-content) position overrides should remove them."
       ],
@@ -3900,8 +3910,8 @@
       },
       "snippets": ["icon", "label", "meta", "children"],
       "stage": "beta",
-      "revision": 1,
-      "lastReviewed": "2026-10-17",
+      "revision": 2,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "minimal"
     },
@@ -4008,8 +4018,8 @@
       "path": "src/components/navigation/NavigationContainer.svelte",
       "description": "Legacy enterprise nav — unused",
       "stage": "deprecated",
-      "revision": 5,
-      "lastReviewed": "2026-12-09",
+      "revision": 6,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         {
           "revision": 4,
@@ -4037,8 +4047,8 @@
       "description": "Legacy tab nav \u2014 use Tabs instead",
       "replacedBy": "Tabs",
       "stage": "deprecated",
-      "revision": 4,
-      "lastReviewed": "2026-10-07",
+      "revision": 5,
+      "lastReviewed": "2026-12-13",
       "breaking": [],
       "docLevel": "none"
     },
@@ -4059,8 +4069,8 @@
       "path": "src/components/navigation/WorkspaceMenu.svelte",
       "description": "Legacy workspace switcher \u2014 unused",
       "stage": "deprecated",
-      "revision": 3,
-      "lastReviewed": "2026-10-21",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "breaking": [
         {
           "revision": 3,
@@ -4083,8 +4093,8 @@
       "path": "src/components/navigation/blocks/NavigationItem.svelte",
       "description": "Recursive item of the NavigationSection block (was SidebarNavigationItem) — internal",
       "stage": "deprecated",
-      "revision": 3,
-      "lastReviewed": "2026-12-09",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "docLevel": "none",
       "breaking": [
         {
@@ -4135,8 +4145,8 @@
       "path": "src/components/navigation/ChipNav.svelte",
       "description": "Internal chip navigation \u2014 used inside NavBar",
       "stage": "deprecated",
-      "revision": 3,
-      "lastReviewed": "2026-10-07",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "docLevel": "none",
       "breaking": []
     },
@@ -4146,8 +4156,8 @@
       "path": "src/components/navigation/blocks/NavigationSearch.svelte",
       "description": "Legacy enterprise nav search block \u2014 unused",
       "stage": "deprecated",
-      "revision": 3,
-      "lastReviewed": "2026-10-21",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "docLevel": "none",
       "breaking": [
         {
@@ -4174,8 +4184,8 @@
       "path": "src/components/navigation/blocks/NavigationSection.svelte",
       "description": "Legacy enterprise nav section block \u2014 unused",
       "stage": "deprecated",
-      "revision": 3,
-      "lastReviewed": "2026-10-21",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "docLevel": "none",
       "breaking": [
         {
@@ -4202,8 +4212,8 @@
       "path": "src/components/navigation/blocks/NavigationAccountGroup.svelte",
       "description": "Legacy enterprise nav account block \u2014 unused",
       "stage": "deprecated",
-      "revision": 3,
-      "lastReviewed": "2026-10-21",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "docLevel": "none",
       "breaking": [
         {
@@ -4230,8 +4240,8 @@
       "path": "src/components/navigation/blocks/NavigationGroupSwitcher.svelte",
       "description": "Legacy enterprise nav group switcher \u2014 unused",
       "stage": "deprecated",
-      "revision": 3,
-      "lastReviewed": "2026-10-21",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "docLevel": "none",
       "breaking": [
         {
@@ -4258,8 +4268,8 @@
       "path": "src/components/navigation/blocks/NavigationCustomBlock.svelte",
       "description": "Legacy enterprise nav custom block \u2014 unused",
       "stage": "deprecated",
-      "revision": 3,
-      "lastReviewed": "2026-10-21",
+      "revision": 4,
+      "lastReviewed": "2026-12-13",
       "docLevel": "none",
       "breaking": [
         {

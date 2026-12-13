@@ -352,9 +352,11 @@
     /* font-size and line-height MUST come after font-family to not be overwritten */
     font-family: inherit;
     font-size: var(--text-sm);
-    line-height: 1.25rem;
-    font-weight: var(--font-weight-medium);
-    color: var(--color-base06);
+    line-height: var(--line-sm);
+    /* Labels read at 400 in body ink; only the current item is 500
+       (.active below), typography audit 2026-12-13. */
+    font-weight: var(--font-weight-normal);
+    color: var(--color-base05);
     cursor: pointer;
     border-radius: var(--radius-default);
     margin-left: 0.5rem;
@@ -591,7 +593,7 @@
     gap: 0.5rem;
     padding: 0.25rem 0.5rem;
     font-size: var(--text-sm);
-    line-height: 1.25rem;
+    line-height: var(--line-sm);
     color: var(--color-base05);
     transition: all var(--duration-fast);
     width: 100%;

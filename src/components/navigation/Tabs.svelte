@@ -405,7 +405,9 @@
     border: none;
     border-radius: var(--radius-sm);
     font-size: var(--text-sm);
-    font-weight: var(--font-weight-medium);
+    line-height: var(--line-sm);
+    /* 400 at rest; only the selected tab is 500 (typography audit 2026-12-13) */
+    font-weight: var(--font-weight-normal);
     color: var(--color-base04);
     cursor: pointer;
     transition: color var(--duration-fast) var(--ease-out);
@@ -416,11 +418,13 @@
   .tabs-sm .tab {
     padding: var(--space-2) var(--space-4);
     font-size: var(--text-xs);
+    line-height: var(--line-xs);
   }
 
   .tabs-lg .tab {
     padding: var(--space-4) var(--space-8);
     font-size: var(--text-base);
+    line-height: var(--line-base);
   }
 
   .tab:hover:not(.tab-disabled) {
@@ -430,6 +434,7 @@
   .tab-active,
   .tab-active:hover {
     color: var(--color-base06);
+    font-weight: var(--font-weight-medium);
   }
 
   .tab:focus-visible {
@@ -449,7 +454,7 @@
 
   .tab-badge {
     font-size: var(--text-xs);
-    font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-normal);
     color: var(--color-base04);
   }
 
@@ -503,8 +508,7 @@
     background: transparent;
     padding: 0;
     gap: 0;
-    border-bottom: var(--border-width-thin) solid
-      color-mix(in srgb, var(--color-base03) 60%, transparent);
+    border-bottom: var(--border-width-thin) solid var(--color-base02);
   }
 
   .tabs-underline .tab {
@@ -512,7 +516,6 @@
     margin-bottom: -1px;
     padding-block: var(--space-3);
     padding-inline: var(--space-4);
-    font-weight: var(--font-weight-medium);
     transition:
       color var(--duration-fast) var(--ease-out),
       border-color var(--duration-fast) var(--ease-out);
