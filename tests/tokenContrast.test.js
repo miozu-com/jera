@@ -84,6 +84,7 @@ const ratio = (x, y) => {
 };
 
 const ACTIONS = ["go", "neutral", "danger", "review", "link"];
+const STATUSES = ["needs", "waiting", "done", "off"];
 
 for (const theme of ["dark", "light"]) {
   const map = themeMap(theme);
@@ -113,6 +114,10 @@ for (const theme of ["dark", "light"]) {
         `${theme} ${ink} on its press tint over gray-3 is ${r.toFixed(2)}:1`,
       );
     }
+  });
+
+  test(`${theme}: status tones clear 4.5:1 on gray-1 to gray-5`, () => {
+    for (const tone of STATUSES) check(`--status-${tone}`, 5);
   });
 
   test(`${theme}: white text clears 4.5:1 on every solid action fill`, () => {

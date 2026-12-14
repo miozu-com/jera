@@ -39,8 +39,9 @@ test("step at or past of, or tone done, draws the filled check", () => {
   }
 });
 
-test("tones: needs and done are named on the svg; anything else is default", () => {
+test("tones: needs, waiting and done are named on the svg; anything else is default", () => {
   assert.equal(attr(svg(html({ tone: "needs" })), "data-tone"), "needs");
+  assert.equal(attr(svg(html({ tone: "waiting" })), "data-tone"), "waiting");
   assert.equal(attr(svg(html({ tone: "done" })), "data-tone"), "done");
   assert.equal(attr(svg(html({ tone: "loud" })), "data-tone"), "default");
 });
@@ -67,4 +68,10 @@ test("rest is forwarded and no animation is declared", async () => {
   const src = readFileSync(new URL("../src/components/primitives/StageMark.svelte", import.meta.url), "utf8");
   const style = src.slice(src.indexOf("<style>"));
   assert.doesNotMatch(style, /animation|@keyframes|transition/);
+});
+
+test("each tone reads its status token, so words beside the mark can share it", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../src/components/primitives/StageMark.svelte", import.meta.url), "utf8");
+  for (const tone of ["needs", "waiting", "done", "off"]) assert.match(src, new RegExp(`--status-${tone}`));
 });

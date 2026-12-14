@@ -230,3 +230,40 @@ test("share is announced: Shared after the sheet, Opened WhatsApp or Email after
   assert.match(menu, /announce\(how === 'whatsapp' \? 'Opened WhatsApp' : 'Opened Email'\)/);
   assert.match(src, /sharedLabel = 'Shared'/);
 });
+
+test("render extra: the address in the same raised block above the message, one action row Copy link · Copy message · Share", () => {
+  const url = "https://x.test/i/a/";
+  const body = clean(
+    render(CopyField, {
+      props: {
+        value: `Hola ${url}`,
+        multiline: true,
+        share: true,
+        buttonLabel: "Copy message",
+        label: "Message to send",
+        extra: [{ value: url, label: "Link", buttonLabel: "Copy link", mono: true, testid: "the-link" }],
+      },
+    }).body,
+  );
+  const blocks = body.match(/<div[^>]*role="textbox"[^>]*>/g);
+  assert.equal(blocks.length, 2, "two blocks, no input");
+  assert.doesNotMatch(body, /<input/);
+  assert.match(blocks[0], /class="copy-text[^"]*mono/);
+  assert.match(blocks[0], /aria-label="Link"/);
+  assert.match(blocks[0], /data-testid="the-link"/);
+  assert.match(blocks[1], /aria-label="Message to send"/);
+  const link = body.indexOf("Copy link");
+  const message = body.indexOf("Copy message");
+  const share = body.indexOf("data-copy-share");
+  assert.ok(link > 0 && link < message && message < share, "Copy link, Copy message, Share in order");
+  for (const b of body.match(/<button[^>]*data-copy-button=[^>]*>/g)) assert.match(b, /plain sm tone tone-neutral/);
+});
+
+test("render extra: a fetched address shows its placeholder until copied", () => {
+  const body = clean(
+    render(CopyField, {
+      props: { value: "Hola", multiline: true, extra: [{ value: () => "x", placeholder: "Reading the link", buttonLabel: "Copy link" }] },
+    }).body,
+  );
+  assert.match(body, /copy-placeholder">Reading the link/);
+});

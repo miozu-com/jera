@@ -3596,9 +3596,9 @@
           "description": "Steps on the journey"
         },
         "tone": {
-          "type": "'default'|'needs'|'done'",
+          "type": "'default'|'needs'|'waiting'|'done'",
           "default": "'default'",
-          "description": "needs: orange (the reader's step); done: the finished mark, grey; default: grey ink"
+          "description": "By who acts next (--status-* tokens): needs orange (the reader's step), waiting teal (a supplier or carrier acts), done the finished mark in muted green, default grey (off or stopped)"
         },
         "label": {
           "type": "string",
@@ -3617,8 +3617,8 @@
         }
       },
       "stage": "beta",
-      "revision": 1,
-      "lastReviewed": "2026-12-13",
+      "revision": 2,
+      "lastReviewed": "2026-12-14",
       "breaking": [],
       "docLevel": "minimal"
     },
@@ -4547,6 +4547,16 @@
           "default": "false",
           "description": "Disable the button"
         },
+        "mono": {
+          "type": "boolean",
+          "default": "false",
+          "description": "The block in the mono face (an address)"
+        },
+        "extra": {
+          "type": "Array<{value, label, buttonLabel, mono?, placeholder?, copiedLabel?, failedLabel?, oncopy?, onerror?, testid?}>",
+          "default": "[]",
+          "description": "Multiline: other texts sent with the main one, each the same raised block above it, its Copy in the one action row before the main Copy and Share (Copy link, Copy message, Share)"
+        },
         "multiline": {
           "type": "boolean",
           "default": "false",
@@ -4605,7 +4615,7 @@
       },
       "events": ["oncopy", "onerror", "onshare"],
       "stage": "beta",
-      "revision": 5,
+      "revision": 6,
       "lastReviewed": "2026-12-14",
       "breaking": [],
       "docLevel": "minimal"

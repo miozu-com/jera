@@ -38,8 +38,20 @@
   @example Fetched on click (the field shows the placeholder until it is known)
   <CopyField value={() => fetchLink(id)} label="Supplier link" placeholder="Link hidden until copied" />
 
+  `extra` (rev 6, owner 2026-12-14 "copy link and copy message feel like
+  different styles"): other texts sent with the main one (the address a
+  message carries), each `{value, label, buttonLabel, mono, oncopy, onerror,
+  testid}`. Multiline only. Each is drawn as the same raised read-only block,
+  above the main text, and its Copy joins the one action row at the right, in
+  order, before the main Copy and Share: `Copy link · Copy message · Share`.
+  No button sits inside a block. `mono` draws a block in the mono face (an
+  address); `value` may be a function read inside its click, like `value`.
+
   @example A message to send, readable, with Share
   <CopyField multiline share value={message} label="Message to send" buttonLabel="Copy message" lang="es" onshare={markSent} />
+
+  @example The address and the message, one action row
+  <CopyField multiline share value={message} buttonLabel="Copy message" extra={[{ value: url, label: 'Link', buttonLabel: 'Copy link', mono: true }]} />
 -->
 <script>
   import { tick } from 'svelte';
@@ -76,6 +88,10 @@
     disabled = false,
     /** The whole text in a readable block instead of a one-line field. */
     multiline = false,
+    /** The block in the mono face (an address, a code). */
+    mono = false,
+    /** Other texts to copy, each its own block above the main one, its Copy in the one action row (multiline). */
+    extra = [],
     /** Lines the block shows before Show all. */
     lines = 4,
     /** Show all's words, and its words once open. */
@@ -103,9 +119,12 @@
   } = $props();
 
   let resolved = $state('');
-  let copied = $state(false);
-  let failed = $state(false);
-  let busy = $state(false);
+  /* Which Copy shows its outcome: 'main', or an `extra` index. */
+  let copied = $state(null);
+  let failed = $state(null);
+  let busy = $state(null);
+  /* What a fetched `extra` value resolved to, by index. */
+  let extraResolved = $state.raw([]);
   let announcement = $state('');
   let expanded = $state(false);
   let shareOpen = $state(false);
@@ -136,7 +155,38 @@
 
   /* A fetched value takes a moment: the button says so. It is not disabled
      (that would drop keyboard focus); `busy` ignores clicks meanwhile. */
-  const pending = $derived(busy && typeof value !== 'string' && typeof value !== 'number');
+  const isText = (v) => typeof v === 'string' || typeof v === 'number';
+  const pending = $derived(busy === 'main' && !isText(value));
+
+  const extras = $derived(
+    multiline && Array.isArray(extra) ? extra.filter((e) => e && typeof e === 'object') : []
+  );
+
+  /* An extra block's text: its string, or what its fetch resolved to. */
+  const extraShown = (e, i) => (isText(e.value) ? String(e.value) : (extraResolved[i] ?? ''));
+
+  /* Extra promises resolve into their blocks, like `value`. */
+  $effect(() => {
+    const list = extras;
+    extraResolved = [];
+    let live = true;
+    list.forEach((e, i) => {
+      if (e.value && typeof e.value.then === 'function') {
+        Promise.resolve(e.value).then(
+          (text) => {
+            if (!live) return;
+            const next = [...extraResolved];
+            next[i] = text == null ? '' : String(text);
+            extraResolved = next;
+          },
+          () => {}
+        );
+      }
+    });
+    return () => {
+      live = false;
+    };
+  });
 
   const shown = $derived(
     typeof value === 'string' || typeof value === 'number' ? String(value) : resolved
@@ -161,32 +211,42 @@
   function settle() {
     clearTimeout(timer);
     timer = setTimeout(() => {
-      copied = false;
-      failed = false;
+      copied = null;
+      failed = null;
       announcement = '';
     }, COPIED_MS);
   }
 
-  async function copy() {
-    if (busy || disabled) return;
-    busy = true;
-    copied = false;
-    failed = false;
+  /** @param {'main' | number} key - the main text, or an `extra` index */
+  async function copy(key = 'main') {
+    if (busy !== null || disabled) return;
+    const item = key === 'main' ? null : extras[key];
+    if (key !== 'main' && !item) return;
+    const source = item ? item.value : value;
+    busy = key;
+    copied = null;
+    failed = null;
     clearTimeout(timer);
     try {
-      const text = await copyToClipboard(value);
-      if (typeof value === 'function') resolved = text;
-      copied = true;
-      announce(copiedLabel);
+      const text = await copyToClipboard(source);
+      if (typeof source === 'function') {
+        if (item) {
+          const next = [...extraResolved];
+          next[key] = text;
+          extraResolved = next;
+        } else resolved = text;
+      }
+      copied = key;
+      announce(item?.copiedLabel ?? copiedLabel);
       settle();
-      oncopy?.(text);
+      (item ? item.oncopy : oncopy)?.(text);
     } catch (error) {
-      failed = true;
-      announce(failedLabel);
+      failed = key;
+      announce(item?.failedLabel ?? failedLabel);
       settle();
-      onerror?.(error);
+      (item ? item.onerror : onerror)?.(error);
     } finally {
-      busy = false;
+      busy = null;
     }
   }
 
@@ -234,12 +294,12 @@
 
   function copyFromMenu() {
     shareOpen = false;
-    copy();
+    copy('main');
   }
 </script>
 
-{#snippet copyWords()}
-  {#if copied}
+{#snippet copyWords(key = 'main', words = buttonLabel, item = null)}
+  {#if copied === key}
     <svg
       class="glyph"
       width="14"
@@ -254,10 +314,10 @@
     >
       <path d="M20 6 9 17l-5-5" />
     </svg>
-    {copiedLabel}
-  {:else if failed}
-    {failedLabel}
-  {:else if pending}
+    {item?.copiedLabel ?? copiedLabel}
+  {:else if failed === key}
+    {item?.failedLabel ?? failedLabel}
+  {:else if busy === key && !isText(item ? item.value : value)}
     {pendingLabel}
   {:else}
     <svg
@@ -275,7 +335,7 @@
       <rect x="9" y="9" width="13" height="13" rx="2" />
       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
     </svg>
-    {buttonLabel}
+    {words}
   {/if}
 {/snippet}
 
@@ -319,11 +379,28 @@
   <div
     class="jera-copy-field jera-copy-block {className}"
     data-mode="block"
-    aria-busy={pending || undefined}
+    aria-busy={busy !== null || undefined}
   >
+    {#each extras as e, i (i)}
+      {@const text = extraShown(e, i)}
+      <div
+        class="copy-text"
+        class:mono={e.mono}
+        role="textbox"
+        aria-readonly="true"
+        aria-label={e.label || undefined}
+        tabindex="0"
+        onfocus={selectBlock}
+        data-testid={e.testid || undefined}
+        data-copy-extra={i}
+      ><span class="copy-body"
+          >{#if text}{text}{:else}<span class="copy-placeholder">{e.placeholder ?? ''}</span>{/if}</span
+        ></div>
+    {/each}
     <div
       id={blockId}
       class="copy-text"
+      class:mono
       role="textbox"
       aria-readonly="true"
       aria-multiline="true"
@@ -362,7 +439,18 @@
         </Button>
       {/if}
       <span class="copy-end">
-        <Button tone="neutral" size={buttonSize} {disabled} onclick={copy} data-copy-button="">
+        {#each extras as e, i (i)}
+          <Button
+            tone="neutral"
+            size={buttonSize}
+            {disabled}
+            onclick={() => copy(i)}
+            data-copy-button={i}
+          >
+            {@render copyWords(i, e.buttonLabel || 'Copy', e)}
+          </Button>
+        {/each}
+        <Button tone="neutral" size={buttonSize} {disabled} onclick={() => copy('main')} data-copy-button="">
           {@render copyWords()}
         </Button>
         {#if share}{@render shareButton()}{/if}
@@ -385,7 +473,7 @@
       buttonVariant={variant === 'solid' ? 'solid' : 'outline'}
       buttonSize="sm"
       buttonDisabled={disabled}
-      onsubmit={copy}
+      onsubmit={() => copy('main')}
       onfocus={selectAll}
       class="copy-input"
       {...rest}
@@ -462,6 +550,14 @@
     overflow-wrap: anywhere;
     cursor: text;
     user-select: text;
+  }
+
+  /* An address: the mono face at the dense size, so the block reads as the
+     link it is; it still wraps (never cut). */
+  .copy-text.mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-dense);
+    line-height: var(--line-read-dense);
   }
 
   .copy-text:focus-visible {

@@ -6,15 +6,21 @@
   end. It is the one drawing of a status (a shipment, an order): put the
   status words beside it, never a Badge, never colour alone.
 
-  Tones: `needs` (the step is the reader's now: orange), `default` (someone
-  else's step: grey ink), `done` (the journey ended: the full mark, grey).
-  No animation.
+  Tones, by who acts next (owner 2026-12-14; tokens `--status-*`):
+  `needs` (the reader's step now: orange), `waiting` (someone else is acting,
+  a supplier or a carrier: calm teal), `done` (the journey ended: the full
+  mark, muted green), `default` (stopped or off: secondary grey). Colour the
+  words beside it with the same token (`var(--status-waiting)`); colour is
+  never the only cue. No animation.
 
   @example Beside its words (the usual case): the mark is decorative
   <span class="status"><StageMark step={1} tone="needs" decorative />Photos to review</span>
 
   @example Alone: the mark is an image with a name
   <StageMark step={2} of={4} label="Accepted, step 2 of 4" />
+
+  @example Waiting on the supplier
+  <span class="status"><StageMark step={2} tone="waiting" decorative />Waiting for the supplier</span>
 
   @example Done
   <StageMark tone="done" decorative />
@@ -25,7 +31,7 @@
     step = 0,
     /** Steps on the journey. */
     of = 4,
-    /** 'default' | 'needs' | 'done' */
+    /** 'default' | 'needs' | 'waiting' | 'done' */
     tone = 'default',
     /** The accessible name when the mark stands alone (role="img"); pass the status words. Falls back to "Step n of m" / "Done". */
     label = '',
@@ -37,6 +43,7 @@
 
   /* The pie is a circle of radius r stroked twice as wide as r, so its dash
      length is the share of the circumference that is filled. */
+  const TONES = new Set(['needs', 'waiting', 'done']);
   const PIE_R = 2.125;
   const CIRC = 2 * Math.PI * PIE_R;
 
@@ -44,7 +51,7 @@
   const reached = $derived(Math.min(total, Math.max(0, Number(step) || 0)));
   const full = $derived(tone === 'done' || reached >= total);
   const dash = $derived(((reached / total) * CIRC).toFixed(3));
-  const toneName = $derived(tone === 'needs' || tone === 'done' ? tone : 'default');
+  const toneName = $derived(TONES.has(tone) ? tone : 'default');
 </script>
 
 <svg
@@ -93,11 +100,19 @@
     width: 1rem;
     height: 1rem;
     vertical-align: -0.1875rem;
-    color: var(--stage-mark-color, var(--color-base04));
+    color: var(--stage-mark-color, var(--status-off, var(--color-base04)));
   }
 
   .jera-stage-mark[data-tone='needs'] {
-    color: var(--stage-mark-needs-color, var(--color-base09));
+    color: var(--stage-mark-needs-color, var(--status-needs, var(--color-base09)));
+  }
+
+  .jera-stage-mark[data-tone='waiting'] {
+    color: var(--stage-mark-waiting-color, var(--status-waiting, var(--color-base0C)));
+  }
+
+  .jera-stage-mark[data-tone='done'] {
+    color: var(--stage-mark-done-color, var(--status-done, var(--color-base04)));
   }
 
   .check {

@@ -7,6 +7,24 @@ This project is pre-1.0: breaking changes bump the **minor** version.
 
 ## [Unreleased]
 
+### Added: status tones and StageMark `waiting` (2026-12-14, StageMark rev 2)
+
+Tokens `--status-needs|waiting|done|off` (colors.css, STATUS TONES): a status
+is coloured by who acts next. `needs` orange (the reader's step), `waiting`
+calm teal (a supplier or a carrier acts; not the link blue, not a verdict),
+`done` muted green, `off` secondary grey. Each is a text role (4.5:1 on gray-1
+to gray-5 in both themes, `tokenContrast.test.js`), so the words beside the
+mark take the same token. StageMark gains `tone="waiting"`; `done` is now
+muted green (was grey), `default` reads `--status-off`.
+
+### Added: CopyField `extra` and `mono` (2026-12-14, rev 6)
+
+Opt-in, multiline only: `extra` draws other texts sent with the main one (the
+address a message carries) as the same raised read-only block above it, and
+their Copy buttons join the one action row at the right, before the main Copy
+and Share (`Copy link · Copy message · Share`). No button inside a block.
+`mono` sets a block in the mono face.
+
 ### Fixed: CopyField multiline fold (2026-12-14, rev 5)
 
 A folded block no longer shows half of the next line in its bottom padding:
