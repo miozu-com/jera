@@ -120,6 +120,33 @@ for (const theme of ["dark", "light"]) {
     for (const tone of STATUSES) check(`--status-${tone}`, 5);
   });
 
+  test(`${theme}: status hues read apart: needs orange, waiting amber, only done green`, () => {
+    // Owner 2026-12-14: "isn't green the done state?" Hue in OKLCH degrees.
+    const hue = (tone) => {
+      const v = resolve(map, `--status-${tone}`);
+      const m = v.match(/^oklch\(\s*[\d.]+\s+[\d.]+\s+([\d.]+)\s*\)$/);
+      assert.ok(m, `--status-${tone} is not an oklch literal: ${v}`);
+      return Number(m[1]);
+    };
+    const [needs, waiting, done] = ["needs", "waiting", "done"].map(hue);
+    assert.ok(
+      needs >= 30 && needs <= 55,
+      `${theme} needs hue ${needs} is not orange`,
+    );
+    assert.ok(
+      waiting >= 65 && waiting <= 95,
+      `${theme} waiting hue ${waiting} is not amber`,
+    );
+    assert.ok(
+      waiting - needs >= 25,
+      `${theme} needs and waiting are only ${waiting - needs} degrees apart`,
+    );
+    assert.ok(
+      done >= 125 && done <= 170,
+      `${theme} done hue ${done} is not green`,
+    );
+  });
+
   test(`${theme}: white text clears 4.5:1 on every solid action fill`, () => {
     const white = oklchToLinear(resolve(map, "--color-on-accent"));
     for (const tone of ["go", "danger", "review", "link"]) {

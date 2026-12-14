@@ -3598,7 +3598,7 @@
         "tone": {
           "type": "'default'|'needs'|'waiting'|'done'",
           "default": "'default'",
-          "description": "By who acts next (--status-* tokens): needs orange (the reader's step), waiting teal (a supplier or carrier acts), done the finished mark in muted green, default grey (off or stopped)"
+          "description": "By who acts next (--status-* tokens): needs strong orange (the reader's step), waiting amber (a supplier or carrier acts; never green, green means done only), done the finished mark in muted green, default grey (off or stopped)"
         },
         "label": {
           "type": "string",
@@ -3617,7 +3617,7 @@
         }
       },
       "stage": "beta",
-      "revision": 2,
+      "revision": 3,
       "lastReviewed": "2026-12-14",
       "breaking": [],
       "docLevel": "minimal"

@@ -318,31 +318,35 @@
  * STATUS TONES: who acts next decides a status colour
  * ========================================
  * Owner decision 2026-12-14 ("Waiting for the supplier could have a colour,
- * like a status"). One map for StageMark and the words beside it, in every
- * list row, tab row, head, chat card and reply row:
- *   needs    the reader's step now                     orange (review)
- *   waiting  someone else is acting (supplier, carrier) calm teal: not the
- *            link blue (hue 260), not a verdict green or red
- *   done     the journey ended                          muted green
+ * like a status"; then "isn't green the done state?"). One map for StageMark
+ * and the words beside it, in every list row, tab row, head, chat card and
+ * reply row:
+ *   needs    the reader's step now                     strong orange (hue 40-45)
+ *   waiting  someone else is acting (supplier, carrier) amber (hue 75-80), the
+ *            universal "pending" colour. Never teal or green: green means done
+ *            only. Not the link blue (hue 260), not a verdict.
+ *   done     the journey ended                          muted green (the only green)
  *   off      stopped, cancelled, nothing moving         secondary grey
  *
- * Text roles: each clears 4.5:1 on gray-1 to gray-5 in both themes, so the
- * words beside the mark can take the same colour. Light, white / gray-5:
- * waiting 6.5 / 4.8, done 6.6 / 4.8. Dark, page / gray-5: waiting 8.8 / 6.2,
- * done 8.8 / 6.2. Locked by tests/tokenContrast.test.js. Colour is never the
- * only cue: the status always has its words and the mark's fill.
+ * needs and waiting sit 35 degrees of hue apart and differ in lightness too,
+ * so they read apart side by side. Text roles: each clears 4.5:1 on gray-1 to
+ * gray-5 in both themes, so the words beside the mark take the same colour.
+ * Dark, page / gray-5: needs 7.4 / 5.3, waiting 11.1 / 7.8, done 8.8 / 6.2.
+ * Light, white / gray-5: needs 6.4 / 4.7, waiting 6.4 / 4.7, done 6.6 / 4.8.
+ * Locked by tests/tokenContrast.test.js. Colour is never the only cue: the
+ * status always has its words and the mark's fill.
  */
 :root,
 [data-theme] {
-  --status-needs: var(--action-review);
-  --status-waiting: oklch(0.74 0.10 215);
-  --status-done: oklch(0.74 0.09 152);
+  --status-needs: oklch(0.72 0.17 45);    /* #f97c3d */
+  --status-waiting: oklch(0.82 0.14 80);  /* #f3b94c */
+  --status-done: oklch(0.74 0.09 152);    /* #7fbc8f */
   --status-off: var(--color-base04);
 }
 
 [data-theme="miozu-light"] {
-  --status-needs: var(--action-review);
-  --status-waiting: oklch(0.47 0.09 215);
-  --status-done: oklch(0.47 0.08 152);
+  --status-needs: oklch(0.50 0.15 40);    /* #a63c0c */
+  --status-waiting: oklch(0.49 0.10 75);  /* #815709 */
+  --status-done: oklch(0.47 0.08 152);    /* #356844 */
   --status-off: var(--color-base04);
 }

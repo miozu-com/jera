@@ -7,9 +7,9 @@
   status words beside it, never a Badge, never colour alone.
 
   Tones, by who acts next (owner 2026-12-14; tokens `--status-*`):
-  `needs` (the reader's step now: orange), `waiting` (someone else is acting,
-  a supplier or a carrier: calm teal), `done` (the journey ended: the full
-  mark, muted green), `default` (stopped or off: secondary grey). Colour the
+  `needs` (the reader's step now: strong orange), `waiting` (someone else is
+  acting, a supplier or a carrier: amber, never green, since green means
+  done), `done` (the journey ended: the full mark, muted green), `default` (stopped or off: secondary grey). Colour the
   words beside it with the same token (`var(--status-waiting)`); colour is
   never the only cue. No animation.
 
@@ -108,7 +108,7 @@
   }
 
   .jera-stage-mark[data-tone='waiting'] {
-    color: var(--stage-mark-waiting-color, var(--status-waiting, var(--color-base0C)));
+    color: var(--stage-mark-waiting-color, var(--status-waiting, var(--color-base0A)));
   }
 
   .jera-stage-mark[data-tone='done'] {
