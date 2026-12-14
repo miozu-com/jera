@@ -3603,7 +3603,7 @@
         "label": {
           "type": "string",
           "default": "''",
-          "description": "Accessible name when alone (role=img); falls back to 'Step n of m' or 'Done'"
+          "description": "Accessible name and hover text (svg title) when not decorative (role=img); falls back to 'Step n of m' or 'Done'"
         },
         "decorative": {
           "type": "boolean",
@@ -3617,7 +3617,7 @@
         }
       },
       "stage": "beta",
-      "revision": 3,
+      "revision": 4,
       "lastReviewed": "2026-12-14",
       "breaking": [],
       "docLevel": "minimal"

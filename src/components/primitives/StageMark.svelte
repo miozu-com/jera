@@ -16,8 +16,11 @@
   @example Beside its words (the usual case): the mark is decorative
   <span class="status"><StageMark step={1} tone="needs" decorative />Photos to review</span>
 
-  @example Alone: the mark is an image with a name
+  @example Alone: the mark is an image with a name (also its hover text)
   <StageMark step={2} of={4} label="Accepted, step 2 of 4" />
+
+  @example Beside its words, saying what the ring means: name it, no `decorative`
+  <span class="status"><StageMark step={2} tone="waiting" label="Step 2 of 4: photos reviewed" />Waiting for the supplier</span>
 
   @example Waiting on the supplier
   <span class="status"><StageMark step={2} tone="waiting" decorative />Waiting for the supplier</span>
@@ -66,6 +69,8 @@
   aria-label={decorative ? undefined : label || (full ? 'Done' : `Step ${reached} of ${total}`)}
   {...rest}
 >
+  <!-- A named mark says its step on hover too: an svg ignores a title attribute. -->
+  {#if !decorative && label}<title>{label}</title>{/if}
   {#if full}
     <circle cx="8" cy="8" r="7.25" fill="currentColor" />
     <path

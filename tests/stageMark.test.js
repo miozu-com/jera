@@ -75,3 +75,9 @@ test("each tone reads its status token, so words beside the mark can share it", 
   const src = readFileSync(new URL("../src/components/primitives/StageMark.svelte", import.meta.url), "utf8");
   for (const tone of ["needs", "waiting", "done", "off"]) assert.match(src, new RegExp(`--status-${tone}`));
 });
+
+test("a label is the hover text too: an svg <title>, never on a decorative mark", () => {
+  assert.match(html({ step: 2, label: "Step 2 of 4: photos reviewed" }), /<title>Step 2 of 4: photos reviewed<\/title>/);
+  assert.doesNotMatch(html({ step: 2, decorative: true, label: "x" }), /<title>/);
+  assert.doesNotMatch(html({ step: 2 }), /<title>/);
+});
