@@ -412,8 +412,14 @@
 
   /* Responsive */
   @media (max-width: 768px) {
+    /* One column, one line: a wrapping column container sizes its line to the
+       widest item's max-content, so a long title with a `menu` (its title
+       nowrap) pushed the head past a phone's pane (dash Supplier tab, 27 px
+       at 390). Not wrapping, the line is the header's width and the title
+       ends in its ellipsis. */
     .header-main {
       flex-direction: column;
+      flex-wrap: nowrap;
       align-items: stretch;
     }
 

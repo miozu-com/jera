@@ -2439,8 +2439,8 @@
       "snippets": ["icon", "actions", "search", "filters", "status", "menu"],
       "consumers": ["admin", "dash"],
       "stage": "stable",
-      "revision": 8,
-      "lastReviewed": "2026-12-13",
+      "revision": 9,
+      "lastReviewed": "2026-12-19",
       "breaking": [],
       "docLevel": "standard"
     },
