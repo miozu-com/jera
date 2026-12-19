@@ -58,3 +58,13 @@ test("the default icon follows the props: external up-right, href right, onclick
   assert.doesNotMatch(html({ href: "mailto:a@b.c" }), /<svg/);
   assert.doesNotMatch(html({ href: "/x/", showIcon: false }), /<svg/);
 });
+
+test("one link ink: --action-link under the opt-in --link-color, on rest and hover", () => {
+  const src = readFileSync(
+    new URL("../src/components/primitives/Link.svelte", import.meta.url),
+    "utf8",
+  );
+  const ink = "var(--link-color, var(--action-link, var(--color-base0D)))";
+  assert.match(src, new RegExp(`\\.link \\{[^}]*color: ${ink.replace(/[()]/g, "\\$&")};`));
+  assert.match(src, /\.link:hover \{[^}]*var\(--link-color, var\(--action-link,/);
+});

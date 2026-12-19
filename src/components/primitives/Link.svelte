@@ -132,9 +132,11 @@
     gap: 0.375rem;
     font-size: var(--text-xs);
     font-weight: var(--font-weight-medium);
-    /* `--link-color` (opt-in): a surface whose link role is a mixed tone
-       (the console's `--ct-link`, legible at 12px in dark). Unset: base0D. */
-    color: var(--link-color, var(--color-base0D));
+    /* One link ink everywhere: the action tones' `--action-link` (darker in
+       light, 4.5:1 on the page), else base0D. `--link-color` (opt-in): a
+       surface whose link role is a mixed tone (the console's `--ct-link`,
+       legible at 12px in dark). */
+    color: var(--link-color, var(--action-link, var(--color-base0D)));
     text-decoration: none;
     background: transparent;
     border: none;
@@ -144,7 +146,11 @@
   }
 
   .link:hover {
-    color: color-mix(in srgb, var(--color-base0D) 80%, transparent);
+    color: color-mix(
+      in srgb,
+      var(--link-color, var(--action-link, var(--color-base0D))) 80%,
+      transparent
+    );
   }
 
   /* Small + meta (opt-in): a quiet trailing link in a dense row. */

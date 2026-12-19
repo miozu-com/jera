@@ -3232,7 +3232,7 @@
       "description": "Polymorphic link/button; its default trailing icon follows its props: external up-right arrow, in-app href right arrow, onclick only (or mailto/tel) none",
       "props": {
         "size": {"type": "'md'|'sm'|'inherit'", "default": "'md'", "description": "sm: 12px/500, 12px icon, tighter gap (opt-in). inherit: the surrounding text's font size, weight and line height, underlined (offset 0.12em), 1em icon — a link inside a headline (opt-in)"},
-        "tone": {"type": "'link'|'meta'", "default": "'link'", "description": "meta: quiet text (--link-meta-color, else base04), darkens on hover (opt-in)"},
+        "tone": {"type": "'link'|'meta'", "default": "'link'", "description": "link (default): --link-color, else --action-link, else base0D (one link ink). meta: quiet text (--link-meta-color, else base04), darkens on hover (opt-in)"},
         "underline": {"type": "boolean", "default": "false", "description": "Underlined at rest, the line a lighter mix of the link colour, full on hover: a link not told apart by colour alone (opt-in)"},
         "href": {
           "type": "string|null",
@@ -3253,8 +3253,8 @@
       "snippets": ["children", "icon"],
       "events": ["onclick"],
       "stage": "beta",
-      "revision": 8,
-      "lastReviewed": "2026-12-13",
+      "revision": 9,
+      "lastReviewed": "2026-12-19",
       "breaking": [],
       "docLevel": "standard"
     },
