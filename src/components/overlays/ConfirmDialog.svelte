@@ -103,31 +103,23 @@
   const matches = $derived(!phrase || typed.trim().toLowerCase() === phrase.toLowerCase());
   const canConfirm = $derived(matches && !loading);
 
-  const variantConfig = $derived({
-    danger: {
-      iconColor: 'var(--color-base08)',
-      iconBg: 'color-mix(in srgb, var(--color-base08) 10%, transparent)',
-      buttonVariant: 'danger'
-    },
-    warning: {
-      iconColor: 'var(--color-base0A)',
-      iconBg: 'color-mix(in srgb, var(--color-base0A) 10%, transparent)',
-      buttonVariant: 'primary'
-    },
-    success: {
-      iconColor: 'var(--color-base0B)',
-      iconBg: 'color-mix(in srgb, var(--color-base0B) 10%, transparent)',
-      buttonVariant: 'success'
-    },
-    info: {
-      iconColor: 'var(--color-base0D)',
-      iconBg: 'color-mix(in srgb, var(--color-base0D) 10%, transparent)',
-      buttonVariant: 'primary'
-    }
-  }[variant] || {
-    iconColor: 'var(--color-base0D)',
-    iconBg: 'color-mix(in srgb, var(--color-base0D) 10%, transparent)',
-    buttonVariant: 'primary'
+  // The confirm button's colour says what confirming does (2026-12-19): a
+  // destructive step is red, a caution orange, everything else go green.
+  // Never the blue primary: blue reads as a link, not a commit.
+  const VARIANTS = {
+    danger: { color: 'var(--color-base08)', tone: 'danger' },
+    warning: { color: 'var(--color-base0A)', tone: 'review' },
+    success: { color: 'var(--color-base0B)', tone: 'go' },
+    info: { color: 'var(--color-base0D)', tone: 'go' }
+  };
+
+  const variantConfig = $derived.by(() => {
+    const v = VARIANTS[variant] ?? VARIANTS.info;
+    return {
+      iconColor: v.color,
+      iconBg: `color-mix(in srgb, ${v.color} 10%, transparent)`,
+      buttonTone: v.tone
+    };
   });
 
   // Sync open state with native dialog; a fresh open starts with an empty
@@ -282,7 +274,8 @@
         </Button>
       {/if}
       <Button
-        variant={variantConfig.buttonVariant}
+        variant="solid"
+        tone={variantConfig.buttonTone}
         size="sm"
         onclick={handleConfirm}
         disabled={!matches}

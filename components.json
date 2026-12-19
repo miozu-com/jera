@@ -1776,16 +1776,22 @@
         "variant": {
           "type": "'danger'|'warning'|'success'|'info'",
           "default": "'danger'",
-          "description": "Color variant"
+          "description": "Meaning of the confirmation; sets the icon colour and the confirm button tone: danger solid red (tone danger), warning solid orange (tone review), info/success/other solid green (tone go)"
         }
       },
       "events": ["onconfirm", "oncancel", "onalt"],
       "snippets": ["icon", "children"],
       "consumers": ["dash", "admin"],
       "stage": "stable",
-      "revision": 7,
-      "lastReviewed": "2026-12-08",
-      "breaking": [],
+      "revision": 8,
+      "lastReviewed": "2026-12-19",
+      "breaking": [
+        {
+          "revision": 8,
+          "date": "2026-12-19",
+          "change": "The confirm button is Button variant solid with a tone by meaning: danger tone danger, warning tone review (orange, was blue primary), info/success/unknown tone go (green; info and unknown were blue primary, success was the success variant). The prop API is unchanged."
+        }
+      ],
       "docLevel": "standard"
     },
     {
