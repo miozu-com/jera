@@ -251,18 +251,21 @@
     background: transparent;
   }
 
+  /* The disclosure chevron (ChevronDown) first: down while closed, turned
+     up when open, never pointing right, which is the drill-in shape
+     (ui-design-system Arrows, X18 2026-12-19). */
   .accordion-item-sm .accordion-indicator {
     order: -1;
-    transform: rotate(-90deg);
+    transform: none;
   }
 
   .accordion-item-sm .accordion-trigger:hover:not(:disabled) .accordion-indicator {
-    transform: rotate(-90deg);
+    transform: none;
   }
 
   .accordion-item-sm .accordion-indicator-open,
   .accordion-item-sm .accordion-trigger:hover:not(:disabled) .accordion-indicator-open {
-    transform: none;
+    transform: rotate(180deg);
   }
 
   .accordion-item-sm > .accordion-content {
@@ -288,7 +291,7 @@
     Row (opt-in, meant with flush): a settings row on a read page, R6 of the
     sourcing workboard spec. 48px (--row-height), a line above and one
     closing a run of rows (stacked rows share one line), the chevron first
-    and pointing right while closed, the title a row title (14/20, 500,
+    (down while closed, up when open), the title a row title (14/20, 500,
     base06), the summary at body size (14/20, base04) on the same line,
     cut with an ellipsis; under 35rem of the item's own width it wraps
     under the title, aligned with it. The item is its own size container.
@@ -321,20 +324,23 @@
     border-bottom: var(--border-width-thin, 1px) solid var(--color-base02);
   }
 
+  /* The disclosure chevron (ChevronDown) first: down while closed, turned
+     up when open, never pointing right, which is the drill-in shape
+     (ui-design-system Arrows, X18 2026-12-19). */
   .accordion-item-row .accordion-indicator {
     order: -1;
     color: var(--color-base04);
-    transform: rotate(-90deg);
+    transform: none;
   }
 
   .accordion-item-row .accordion-trigger:hover:not(:disabled) .accordion-indicator {
     color: var(--color-base06);
-    transform: rotate(-90deg);
+    transform: none;
   }
 
   .accordion-item-row .accordion-indicator-open,
   .accordion-item-row .accordion-trigger:hover:not(:disabled) .accordion-indicator-open {
-    transform: none;
+    transform: rotate(180deg);
   }
 
   .accordion-item-row .accordion-heading {

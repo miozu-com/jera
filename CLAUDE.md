@@ -38,7 +38,7 @@ Uses Base16 naming: `base00`-`base0F` (hex digits).
 
 - **tone** (2026-12-13) — what the action does, separate from fill and size: `go` (try, run, approve, send: green), `neutral` (cancel, back, not now: ink grey), `danger` (delete, reject, discard: red), `review` (review, fix: orange), `link` (open, view: blue). Blue is for links, selection and focus, never a go action. A tone with no `variant` gives **plain**. `plain`, `solid`, `tint`, `outline`, `ghost` read the tone; the colour variants ignore it. Colours: `--action-<tone>` (text, 4.5:1+ in both themes) and `--action-<tone>-fill` (solid, `--color-on-accent` text).
 - **plain** — no border, no fill: icon and word in the tone colour, 10% tint on hover. The chat and card button: `<Button tone="go" size="sm">Try it</Button>`, `<Button tone="neutral" size="xs">Not now</Button>`. At most one `<Button variant="solid" tone="go">` per pane. In chat and cards only `sm` or `xs`.
-- Heights: xs 26, sm 32, md 40, lg 48. Inside a container named `pane` under 35rem, xs and sm grow to 40 only on a coarse pointer or a viewport under 40rem; a desktop pane keeps 32.
+- Heights: xs 26, sm 32, md 40, lg 48. Inside a container named `pane`, xs and sm grow to 40 only on a coarse pointer or a viewport under 40rem, whatever the pane's own width; with a mouse a desktop pane of any width keeps 32 (X15, 2026-12-19).
 
 - **primary** — Tinted blue (10% bg), main CTAs (Create, Save, Publish)
 - **secondary** — Tinted gray, neutral actions

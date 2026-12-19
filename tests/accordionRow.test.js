@@ -53,3 +53,15 @@ test("CSS: 48 px row between two lines, chevron first, title 14/20 500, summary 
   assert.match(sum, /font-size: var\(--text-sm\)/);
   assert.match(src, /@container \(max-width: 35rem\)/);
 });
+
+test("CSS: the row and sm chevrons are the disclosure shape: down while closed, up when open, never right (X18)", () => {
+  const src = readFileSync(new URL("../src/components/navigation/AccordionItem.svelte", import.meta.url), "utf8");
+  for (const k of ["row", "sm"]) {
+    const i = src.indexOf(`.accordion-item-${k} .accordion-indicator {`);
+    assert.ok(i >= 0, k);
+    assert.match(src.slice(i, src.indexOf("}", i)), /transform: none/, `${k} closed`);
+    const o = src.indexOf(`.accordion-item-${k} .accordion-indicator-open,`);
+    assert.match(src.slice(o, src.indexOf("}", o)), /transform: rotate\(180deg\)/, `${k} open`);
+  }
+  assert.doesNotMatch(src, /rotate\(-90deg\)/, "no chevron turned to point right");
+});

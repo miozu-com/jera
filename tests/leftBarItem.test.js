@@ -126,3 +126,17 @@ test("subroutes without the new fields render as before (label only)", () => {
   assert.doesNotMatch(body, /subnav-icon|subnav-badge|data-variant="warning"|\bdivided\b/);
   assert.match(body, /<span class="subnav-label[^"]*">Needs fixing<\/span>/);
 });
+
+test("CSS: warning words in the fair text role, the icon in raw base0A (T07, 4.5:1)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../src/components/navigation/LeftBarItem.svelte", import.meta.url), "utf8");
+  const block = (sel) => {
+    const i = src.indexOf(`${sel} {`);
+    assert.ok(i >= 0, `missing ${sel}`);
+    return src.slice(i, src.indexOf("}", i));
+  };
+  assert.match(block('.nav-item[data-variant="warning"]'), /color: var\(--tone-fair-text/);
+  assert.match(block('.nav-item[data-variant="warning"]:hover'), /color: var\(--tone-fair-text/);
+  assert.match(block('.nav-item[data-variant="warning"] :global(svg)'), /color: var\(--color-base0A\)/);
+  assert.match(block('.subnav-item[data-variant="warning"],\n  .subnav-item[data-variant="warning"] .subnav-badge'), /--tone-fair-text/);
+});

@@ -95,8 +95,8 @@
       "events": ["onclick"],
       "consumers": ["dash", "admin", "miozu"],
       "stage": "stable",
-      "revision": 18,
-      "lastReviewed": "2026-12-13",
+      "revision": 19,
+      "lastReviewed": "2026-12-19",
       "breaking": [
         {
           "revision": 10,
@@ -1956,8 +1956,8 @@
       "snippets": ["children", "leading", "trailing", "indicator", "meta", "summary"],
       "consumers": ["dash", "miozu"],
       "stage": "stable",
-      "revision": 14,
-      "lastReviewed": "2026-12-13",
+      "revision": 15,
+      "lastReviewed": "2026-12-19",
       "breaking": [
         {
           "revision": 7,
@@ -2237,8 +2237,8 @@
         "miozu"
       ],
       "stage": "stable",
-      "revision": 19,
-      "lastReviewed": "2026-12-13",
+      "revision": 20,
+      "lastReviewed": "2026-12-19",
       "breaking": [
         {
           "revision": 5,

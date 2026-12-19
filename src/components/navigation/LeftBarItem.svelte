@@ -650,8 +650,14 @@
   }
 
   /* Sub-route variants: the item variants' colours, icon and count included. */
+  /* Warning words in the fair text role (a darker gold, 4.5:1 or more on
+     the bar's paper in both themes, T07 2026-12-19); the icon keeps the raw
+     base0A, which an icon may (WCAG 1.4.11 asks 3:1 of it). */
   .subnav-item[data-variant="warning"],
-  .subnav-item[data-variant="warning"] .subnav-badge,
+  .subnav-item[data-variant="warning"] .subnav-badge {
+    color: var(--tone-fair-text, var(--color-base0A));
+  }
+
   .subnav-item[data-variant="warning"] :global(svg.subnav-icon) {
     color: var(--color-base0A);
   }
@@ -684,12 +690,14 @@
   }
 
   /* Variants */
+  /* The words in the fair text role (Report Issue was 3.44:1 in raw
+     base0A on the bar, T07); the icon below keeps base0A. */
   .nav-item[data-variant="warning"] {
-    color: var(--color-base0A);
+    color: var(--tone-fair-text, var(--color-base0A));
   }
 
   .nav-item[data-variant="warning"]:hover {
-    color: var(--color-base0A);
+    color: var(--tone-fair-text, var(--color-base0A));
     background-color: color-mix(in srgb, var(--color-base0A) 10%, transparent);
   }
 

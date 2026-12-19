@@ -551,14 +551,15 @@
     min-height: 3rem;
   }
 
-  /* In a narrow pane on a phone or a touch screen every control is 40 px
-     tall: `xs` and `sm` take the `md` height inside a container named `pane`
-     under 35rem. Opt-in by name, so a small card with its own containment
-     keeps compact buttons. With a mouse on a desktop a narrow pane (the
-     600 px workboard beside chat) keeps `sm` at 32 px (owner 2026-12-13,
-     undoing rev 17's desktop half). */
+  /* On a touch screen or a phone-wide viewport (under 40rem) every control
+     inside a container named `pane` is 40 px tall: `xs` and `sm` take the
+     `md` height. Opt-in by name, so a small card with its own containment
+     keeps compact buttons. The pane's own width plays no part: with a mouse
+     on a desktop a narrow pane (the 500 px workboard beside chat) keeps `sm`
+     at 32 px, and every tab of one window grows or keeps together (owner
+     2026-12-19, X15; rev 17's desktop half undone 2026-12-13). */
   @media (pointer: coarse), (max-width: 40rem) {
-    @container pane (max-width: 35rem) {
+    @container pane (min-width: 0) {
       .xs,
       .sm {
         min-height: 2.5rem;
