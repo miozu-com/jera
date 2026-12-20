@@ -23,15 +23,21 @@
   consumer the panel is a desktop/tablet surface.
 
   Props:
-    brand        - {icon, label, badge?, badgeColor?, description?,
+    brand        - {icon, label, ariaLabel?, title?, leading?, badge?, badgeColor?, description?,
                     breadcrumbs?: [{label, href?, icon?}],
                     info?: [{label, value, href?, tone?: 'default'|'warning'|'success'}],
                     links?: [{id, label, href, icon?, active?, badge?, badgeLabel?}],
                     linksLabel?: string (default 'In this area'),
                     actions?: [{id, label, href?, onclick?, icon?, variant?: 'primary'|'ghost'}]}
                    badge/badgeColor render a status chip after the label.
+                   ariaLabel names the trigger (start it with the visible label);
+                   title is a pointer hint (e.g. a long label's full text);
+                   leading is the data handed to the `leading` snippet.
     onBrandClick - Optional: called on tap/click instead of opening the panel
     renderIcon   - Snippet: (name, size) => renders an icon component
+    leading      - Snippet: (brand.leading) => a mark drawn in place of the icon
+                   (e.g. an avatar), only when brand.leading is set. Centred on
+                   the label's line box, so the trigger keeps its height.
     panelHeader  - Snippet: custom content at the top of the panel
     panelFooter  - Snippet: custom content at the bottom of the panel
     open         - Bindable: whether the context panel is showing
@@ -47,6 +53,7 @@
     brand = { label: 'Home', description: '', breadcrumbs: [] },
     onBrandClick = null,
     renderIcon,
+    leading,
     panelHeader,
     panelFooter,
     open = $bindable(false),
@@ -170,7 +177,9 @@
 </script>
 
 {#snippet inner()}
-  {#if renderIcon && brand.icon}
+  {#if leading && brand.leading}
+    <span class="brand-leading">{@render leading(brand.leading)}</span>
+  {:else if renderIcon && brand.icon}
     {@render renderIcon(brand.icon, 16)}
   {/if}
   <span class="brand-label">{brand.label}</span>
@@ -202,6 +211,8 @@
       class:open
       onclick={handleClick}
       onkeydown={handleTriggerKeydown}
+      aria-label={brand.ariaLabel || undefined}
+      title={brand.title || undefined}
       aria-expanded={onBrandClick ? undefined : open}
       aria-controls={onBrandClick || !showPanel ? undefined : panelId}
     >
@@ -331,6 +342,9 @@
     line-height: var(--line-sm);
     color: var(--color-base05);
     white-space: nowrap;
+    /* The height it has with a 16px icon: a taller leading mark (an avatar)
+       must not grow the bar. */
+    min-block-size: calc(var(--line-sm) + var(--space-3) * 2);
     cursor: default;
     /* Reset native button chrome: the brand is styled entirely by the rules
        above whether it renders as a <button> or a <span>. */
@@ -346,6 +360,30 @@
 
   button.navbar-brand {
     cursor: pointer;
+  }
+
+  /* One line at every width: a long label (an agent's name) is cut with an
+     ellipsis at --navbar-brand-label-max instead of pushing the bar. */
+  .brand-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-inline-size: var(--navbar-brand-label-max, 16rem);
+  }
+
+  .brand-chevron {
+    flex-shrink: 0;
+  }
+
+  /* The leading mark sits on the label's line box and overflows it into the
+     padding, centred, so a 1.5rem avatar leaves the trigger's height as the
+     16px icon had it. */
+  .brand-leading {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    block-size: var(--line-sm);
   }
 
   button.navbar-brand:focus-visible {
@@ -368,8 +406,8 @@
     }
   }
 
-  /* Phone: a long label (an agent's name) truncates instead of pushing the
-     bar's actions off screen. */
+  /* Phone: the wrap and the trigger may shrink too, so the label truncates
+     inside a squeezed bar instead of pushing its actions off screen. */
   @media (max-width: 640px) {
     .navbar-brand-wrap {
       min-width: 0;
@@ -381,16 +419,6 @@
     .navbar-brand {
       min-width: 0;
       max-width: min(11rem, 100%);
-    }
-
-    .brand-label {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-chevron {
-      flex-shrink: 0;
     }
   }
 

@@ -12,6 +12,8 @@
     brand     - Current page context: {label, icon, badge?, description?,
                 breadcrumbs?, info?, links?, linksLabel?, actions?} (see NavBarBrand)
     brandPanelHeader / brandPanelFooter - Snippets forwarded to the brand panel
+    brandLeading - Snippet forwarded to NavBarBrand as `leading`: (brand.leading)
+                => a mark (an avatar) drawn in place of the brand icon
     onBrandClick - Optional: called on brand tap/click instead of opening the
                    context panel. Receives no args.
     sections  - Dropdown menu sections: {id, label, items: [{title, href, icon?,
@@ -76,7 +78,8 @@
     phoneSections = 'inline',
     phoneSubnavMax = 3,
     brandPanelHeader,
-    brandPanelFooter
+    brandPanelFooter,
+    brandLeading
   } = $props();
 
   let activeDropdown = $state(null);
@@ -199,6 +202,7 @@
     <NavBarBrand
       {brand}
       {renderIcon}
+      leading={brandLeading}
       {onBrandClick}
       panelHeader={brandPanelHeader}
       panelFooter={brandPanelFooter}

@@ -1975,7 +1975,7 @@
         "brand": {
           "type": "object",
           "default": "{label:'Home'}",
-          "description": "Brand config forwarded to NavBarBrand: {icon, label, badge?, description?, breadcrumbs?, info?, links?, linksLabel?, actions?}"
+          "description": "Brand config forwarded to NavBarBrand: {icon, label, ariaLabel?, title?, leading?, badge?, description?, breadcrumbs?, info?, links?, linksLabel?, actions?}"
         },
         "sections": {
           "type": "array",
@@ -2008,11 +2008,11 @@
           "description": "Most subnav tabs kept in the bar at <= 640px; with more, and every tab also in the sections menu, they give way to the grid toggle"
         }
       },
-      "snippets": ["actions", "center", "subnav", "renderIcon", "brandPanelHeader", "brandPanelFooter"],
+      "snippets": ["actions", "center", "subnav", "renderIcon", "brandPanelHeader", "brandPanelFooter", "brandLeading"],
       "consumers": ["dash", "admin"],
       "stage": "stable",
-      "revision": 12,
-      "lastReviewed": "2026-11-26",
+      "revision": 13,
+      "lastReviewed": "2026-12-20",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -2025,7 +2025,7 @@
         "brand": {
           "type": "object",
           "default": "{label:'Home'}",
-          "description": "Brand config: {icon, label, badge?, badgeColor?, description?, breadcrumbs?: [{label, href?}], info?: [{label, value, href?, tone?}], links?: [{id, label, href, icon?, active?, badge?, badgeLabel?, badgeVariant?}], linksLabel?, actions?: [{id, label, href?, onclick?, icon?, variant?}] (max 3)}. Every section optional; badge renders a status chip after the label (blue|green|yellow|purple|red, yellow default)"
+          "description": "Brand config: {icon, label, ariaLabel? (the trigger's aria-label; start it with the visible label), title? (pointer hint, e.g. a long label's full text), leading? (data for the leading snippet, drawn in place of the icon), badge?, badgeColor?, description?, breadcrumbs?: [{label, href?}], info?: [{label, value, href?, tone?}], links?: [{id, label, href, icon?, active?, badge?, badgeLabel?, badgeVariant?}], linksLabel?, actions?: [{id, label, href?, onclick?, icon?, variant?}] (max 3)}. Every section optional; badge renders a status chip after the label (blue|green|yellow|purple|red, yellow default)"
         },
         "onBrandClick": {
           "type": "function",
@@ -2043,10 +2043,10 @@
           "description": "Called when the panel opens so the parent can close its own menus"
         }
       },
-      "snippets": ["renderIcon", "panelHeader", "panelFooter"],
+      "snippets": ["renderIcon", "leading", "panelHeader", "panelFooter"],
       "stage": "beta",
-      "revision": 10,
-      "lastReviewed": "2026-12-13",
+      "revision": 11,
+      "lastReviewed": "2026-12-20",
       "breaking": [],
       "docLevel": "none"
     },
