@@ -14,6 +14,9 @@
 
   @example Custom color
   <ProgressBar value={80} variant="success" />
+
+  @example Neutral (opt-in): a length with no judgement in its colour (the figure beside it carries the tone)
+  <ProgressBar value={3} max={5} size="xs" variant="neutral" />
 -->
 <script>
   let {
@@ -34,7 +37,8 @@
     success: 'var(--color-base0B)',
     warning: 'var(--color-base0A)',
     error: 'var(--color-base08)',
-    info: 'var(--color-base0D)'
+    info: 'var(--color-base0D)',
+    neutral: 'var(--color-base04)'
   };
 
   const barColor = $derived(variantColors[variant] || variantColors.primary);

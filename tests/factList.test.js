@@ -68,3 +68,24 @@ test("CSS: 14 px rows on --line-sm, 12 px apart, label grey, 7rem column under 3
   assert.match(src, /@container \(max-width: 35rem\)[\s\S]*7rem/);
   assert.match(src, /\.label \{[^}]*color: var\(--color-base04\)/);
 });
+
+test("showEmpty (opt-in): every label is drawn, the empty value cell is the snippet's", () => {
+  const items = [
+    { label: "Min order", value: "" },
+    { label: "Lead time", value: "30 days" },
+    { label: "Payment", value: null },
+  ];
+  const body = clean(html({ items, showEmpty: true }));
+  assert.deepEqual([...body.matchAll(/<dt class="label">([^<]*)<\/dt>/g)].map((m) => m[1]), ["Min order", "Lead time", "Payment"]);
+  assert.match(body, /<span class="value-text">30 days<\/span>/);
+  const empty = clean(render(ValueFixture, { props: { items, showEmpty: true } }).body);
+  assert.equal((empty.match(/<dt/g) ?? []).length, 3);
+  // A list of only empty values still draws, so a section keeps its shape.
+  assert.match(clean(html({ items: [{ label: "Name", value: "" }], showEmpty: true })), /<dl class="facts">/);
+});
+
+test("without showEmpty the markup is what it was: empty values dropped", () => {
+  const items = [{ label: "Min order", value: "" }, { label: "Lead time", value: "30 days" }];
+  assert.equal(html({ items }), html({ items, showEmpty: false }));
+  assert.deepEqual([...clean(html({ items })).matchAll(/<dt class="label">([^<]*)<\/dt>/g)].map((m) => m[1]), ["Lead time"]);
+});

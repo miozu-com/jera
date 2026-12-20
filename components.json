@@ -1328,9 +1328,9 @@
           "description": "Track height (xs 2px, sm 4px, md 8px, lg 12px)"
         },
         "variant": {
-          "type": "'primary'|'success'|'warning'|'error'|'info'",
+          "type": "'primary'|'success'|'warning'|'error'|'info'|'neutral'",
           "default": "'primary'",
-          "description": "Color variant"
+          "description": "Color variant. neutral (opt-in, rev 7): base04, a length with no judgement in its colour"
         },
         "showLabel": {
           "type": "boolean",
@@ -1355,8 +1355,8 @@
       },
       "consumers": ["dash", "miozu"],
       "stage": "stable",
-      "revision": 6,
-      "lastReviewed": "2026-10-10",
+      "revision": 7,
+      "lastReviewed": "2026-12-20",
       "breaking": [],
       "docLevel": "standard"
     },
@@ -3484,11 +3484,12 @@
       "path": "src/components/primitives/FilterChip.svelte",
       "description": "Toggleable filter chip with active state indicator",
       "stage": "beta",
-      "revision": 15,
-      "lastReviewed": "2026-12-13",
+      "revision": 16,
+      "lastReviewed": "2026-12-20",
       "breaking": [],
       "docLevel": "standard",
       "props": {
+        "countTone": { "type": "'default'|'quiet'", "default": "'default'", "description": "quiet: the count as a plain tabular figure in base04, no pill and no fill, chosen or not (opt-in, rev 16)" },
         "dashed": { "type": "boolean", "default": "false", "description": "Dashed border while inactive: an empty slot to fill (opt-in)" },
         "steady": { "type": "boolean", "default": "false", "description": "Reserve the chosen (500) label width so a press never changes the chip's width (opt-in, rev 14)" },
         "size": { "type": "'md'|'sm'", "default": "'md'", "description": "sm: dense-row chip, --text-dense, 24px tall (opt-in)" },
@@ -3572,6 +3573,11 @@
           "default": "''",
           "description": "CSS length of the label column (default var(--fact-label), 9rem); 7rem at most when the list is under 35rem wide"
         },
+        "showEmpty": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Draw an item whose value is empty too: its label stays and the value cell is the value snippet's, else empty (opt-in, rev 3)"
+        },
         "class": {
           "type": "string",
           "default": "''",
@@ -3580,8 +3586,8 @@
       },
       "snippets": ["value"],
       "stage": "beta",
-      "revision": 2,
-      "lastReviewed": "2026-12-13",
+      "revision": 3,
+      "lastReviewed": "2026-12-20",
       "breaking": [],
       "docLevel": "minimal"
     },

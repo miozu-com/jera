@@ -22,6 +22,13 @@
     ]}
   />
 
+  @example Every label, filled or not (opt-in): an empty value still draws its row, the `value` snippet decides what an empty one shows
+  <FactList items={terms} showEmpty>
+    {#snippet value(item)}
+      {#if item.value}{item.value}{:else}<Button size="xs" tone="neutral">Add</Button>{/if}
+    {/snippet}
+  </FactList>
+
   @example Custom value (a link, a mark)
   <FactList items={facts}>
     {#snippet value(item)}
@@ -37,6 +44,8 @@
     labelWidth = '',
     /** Snippet (item, index): renders the value in place of its text. */
     value: valueSnippet,
+    /** Draw an item whose value is empty too (opt-in): its label stays, the value cell is the snippet's, or empty. */
+    showEmpty = false,
     class: className = '',
     style = '',
     ...rest
@@ -44,11 +53,10 @@
 
   const TONES = ['warning', 'error', 'success', 'muted'];
 
-  const shown = $derived(
-    (items ?? []).filter(
-      (item) => item && item.value !== null && item.value !== undefined && item.value !== '' && item.value !== false
-    )
-  );
+  const filled = (item) =>
+    item.value !== null && item.value !== undefined && item.value !== '' && item.value !== false;
+
+  const shown = $derived((items ?? []).filter((item) => item && (showEmpty || filled(item))));
 
   const rootStyle = $derived(
     [labelWidth ? `--fact-list-label: ${labelWidth}` : '', style].filter(Boolean).join('; ') || undefined

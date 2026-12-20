@@ -35,6 +35,9 @@
   @example Steady (opt-in): the label reserves its chosen (500) width, so a row of centred chips never moves on a press
   <FilterChip shape="pill" variant="neutral" steady label="Suppliers" active={open === 'suppliers'} />
 
+  @example Quiet count (opt-in): the count as a plain tabular figure in secondary ink, no fill, in both states
+  <FilterChip shape="pill" variant="neutral" steady countTone="quiet" label="Working with" count={4} active />
+
   @example Group of filters
   <div class="filter-group">
     {#each filters as filter}
@@ -63,6 +66,8 @@
     dashed = false,
     /** Reserve the chosen (500) label width so pressing never changes the width (opt-in). */
     steady = false,
+    /** 'default' (filled count pill) | 'quiet' — the count as a plain base04 figure, no fill, in both states (opt-in). */
+    countTone = 'default',
     class: className = '',
     icon,
     onclick,
@@ -78,6 +83,7 @@
   class:filter-chip-pill={shape === 'pill'}
   class:filter-chip-dashed={dashed}
   class:filter-chip-steady={steady}
+  class:filter-chip-count-quiet={countTone === 'quiet'}
   class:active
   class:disabled
   {disabled}
@@ -224,5 +230,20 @@
   .filter-chip.active .chip-count {
     background: var(--chip-ink, var(--chip-accent));
     color: var(--color-base00);
+  }
+
+  /* Quiet count (opt-in, rev 16): a plain tabular figure in secondary ink
+     beside the label, no pill and no fill, chosen or not, so no count ever
+     sits on a filled square (sourcing suppliers redesign 2026-12-20). */
+  .filter-chip-count-quiet .chip-count,
+  .filter-chip-count-quiet.active .chip-count {
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    font-size: inherit;
+    line-height: var(--line-sm);
+    background: none;
+    color: var(--color-base04);
+    border-radius: 0;
   }
 </style>
