@@ -114,8 +114,9 @@
     children
   } = $props();
 
-  // Preload attribute for SvelteKit
-  const preloadAttr = $derived(preload ? 'hover' : undefined);
+  // SvelteKit's preload on every link of the row. `false` must say "off": no
+  // attribute would let a page-wide `<body data-sveltekit-preload-data="hover">` win.
+  const preloadAttr = $derived(preload ? 'hover' : 'off');
 
   // expandable + href: the name navigates, a sibling button folds.
   const split = $derived(expandable && !!href);

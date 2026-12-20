@@ -140,3 +140,25 @@ test("CSS: warning words in the fair text role, the icon in raw base0A (T07, 4.5
   assert.match(block('.nav-item[data-variant="warning"] :global(svg)'), /color: var\(--color-base0A\)/);
   assert.match(block('.subnav-item[data-variant="warning"],\n  .subnav-item[data-variant="warning"] .subnav-badge'), /--tone-fair-text/);
 });
+
+test('preload false renders data-sveltekit-preload-data="off" on the row, the name segment and every sub-row', () => {
+  const split = html({ href: "/a/", label: "Atlas", expandable: true, expanded: true, subroutes, preload: false });
+  assert.equal(attr(tag(split, /class="nav-link[^"]*"/), "data-sveltekit-preload-data"), "off");
+  const subs = split.match(/<a[^>]*class="subnav-item[^"]*"[^>]*>/g) ?? [];
+  assert.equal(subs.length, subroutes.length);
+  for (const sub of subs) assert.equal(attr(sub, "data-sveltekit-preload-data"), "off");
+  const plain = html({ href: "/b/", label: "Billing", preload: false });
+  assert.equal(attr(tag(plain, /class="nav-item[^"]*"/), "data-sveltekit-preload-data"), "off");
+  assert.doesNotMatch(split + plain, /data-sveltekit-preload-data="hover"/);
+});
+
+test("preload true renders hover", () => {
+  const split = html({ href: "/a/", label: "Atlas", expandable: true, expanded: true, subroutes });
+  assert.equal(attr(tag(split, /class="nav-link[^"]*"/), "data-sveltekit-preload-data"), "hover");
+  const subs = split.match(/<a[^>]*class="subnav-item[^"]*"[^>]*>/g) ?? [];
+  assert.equal(subs.length, subroutes.length);
+  for (const sub of subs) assert.equal(attr(sub, "data-sveltekit-preload-data"), "hover");
+  const plain = html({ href: "/b/", label: "Billing", preload: true });
+  assert.equal(attr(tag(plain, /class="nav-item[^"]*"/), "data-sveltekit-preload-data"), "hover");
+  assert.doesNotMatch(split + plain, /data-sveltekit-preload-data="off"/);
+});

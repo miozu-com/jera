@@ -2224,6 +2224,11 @@
           "type": "'default'|'warning'|'danger'|'success'",
           "default": "'default'",
           "description": "Color variant"
+        },
+        "preload": {
+          "type": "boolean",
+          "default": "true",
+          "description": "SvelteKit data preload on the row's links (the name link, the plain link and every sub-row): true renders data-sveltekit-preload-data=\"hover\", false renders \"off\", so a page-wide hover preload (on <body>) cannot win over it"
         }
       },
       "snippets": [
@@ -2237,8 +2242,8 @@
         "miozu"
       ],
       "stage": "stable",
-      "revision": 20,
-      "lastReviewed": "2026-12-19",
+      "revision": 21,
+      "lastReviewed": "2026-12-20",
       "breaking": [
         {
           "revision": 5,
