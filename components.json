@@ -1640,8 +1640,8 @@
       ],
       "consumers": ["dash"],
       "stage": "beta",
-      "revision": 2,
-      "lastReviewed": "2026-10-17",
+      "revision": 3,
+      "lastReviewed": "2026-12-20",
       "breaking": [],
       "docLevel": "minimal"
     },
@@ -2242,7 +2242,7 @@
         "miozu"
       ],
       "stage": "stable",
-      "revision": 21,
+      "revision": 22,
       "lastReviewed": "2026-12-20",
       "breaking": [
         {

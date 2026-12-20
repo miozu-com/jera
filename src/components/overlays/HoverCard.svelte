@@ -197,8 +197,16 @@
       const el = targetOf(e.target);
       if (el && host.contains(el) && opensOnFocus(el) && keyboardFocus(e.target)) show(el);
     };
+    // Deferred: the browser fires focusout synchronously while Svelte removes a
+    // focused node (a branch swapped out), and a state write there throws
+    // state_unsafe_mutation. Closes only the card that lost focus: a focusin
+    // that opened the next one in the meantime keeps it.
     const blur = () => {
-      if (current && opensOnFocus(current)) close();
+      const was = current;
+      if (!was || !opensOnFocus(was)) return;
+      queueMicrotask(() => {
+        if (current === was) close();
+      });
     };
     const key = (e) => {
       if (e.key !== 'Escape' || !current) return;
