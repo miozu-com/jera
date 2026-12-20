@@ -2629,8 +2629,8 @@
       "events": [],
       "consumers": ["dash"],
       "stage": "beta",
-      "revision": 2,
-      "lastReviewed": "2026-10-26",
+      "revision": 3,
+      "lastReviewed": "2026-12-20",
       "breaking": [],
       "docLevel": "none"
     },

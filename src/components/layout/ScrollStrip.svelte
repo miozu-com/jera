@@ -15,9 +15,13 @@
     items resize (titles resolving, the pane settling) until the user scrolls
     the strip by hand.
 
+  Mounting forces no layout: the first measure and reveal run from the
+  ResizeObserver's first delivery, after the browser laid the frame out, and a
+  later `activeKey` change reveals in one animation frame.
+
   Touch and trackpads scroll it natively. Keyboard focus moving onto an item
   scrolls it into view by the browser's own rules. Zero deps; one
-  ResizeObserver, disconnected on destroy.
+  ResizeObserver, disconnected and its pending frame cancelled on destroy.
 
   @example
   <ScrollStrip activeSelector="[aria-selected='true']" role="tablist">
@@ -25,6 +29,8 @@
   </ScrollStrip>
 -->
 <script>
+  import {fadePad, revealLeft} from './stripReveal.js';
+
   /**
    * @type {{
    *   gap?: string,
@@ -72,28 +78,36 @@
   // resolving): reveals in it jump instead of animating.
   let settled = false;
   let last = {client: -1, left: -1, width: -1};
+  // Font sizes for the fade pad, read in a ResizeObserver delivery (after
+  // layout, so the read forces nothing) and only again when the strip's width
+  // changed there (a zoom or viewport change). `fontClient` -1: not read yet.
+  let rootPx = 16;
+  let ownPx = 16;
+  let fontClient = -1;
+  // The pending reveal frame of an `activeKey` change.
+  let frame = 0;
 
-  // The fade width in px, so the item lands clear of it (`fade` is any length).
-  function fadePx() {
-    const n = parseFloat(fade);
-    if (!Number.isFinite(n)) return 0;
-    if (fade.endsWith('rem')) return n * parseFloat(getComputedStyle(document.documentElement).fontSize);
-    if (fade.endsWith('em')) return n * parseFloat(getComputedStyle(el).fontSize);
-    return n;
+  function readFonts() {
+    rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    ownPx = parseFloat(getComputedStyle(el).fontSize) || rootPx;
+    fontClient = el.clientWidth;
   }
 
   function reveal(behavior) {
     if (!el || !activeSelector) return;
     const item = el.querySelector(activeSelector);
     if (!item) return;
-    const pad = Math.max(24, fadePx());
     const left = item.offsetLeft;
-    const right = left + item.offsetWidth;
-    last = {client: el.clientWidth, left, width: item.offsetWidth};
-    if (left - pad < el.scrollLeft) el.scrollTo({left: left - pad, behavior});
-    else if (right + pad > el.scrollLeft + el.clientWidth) {
-      el.scrollTo({left: right + pad - el.clientWidth, behavior});
-    }
+    const width = item.offsetWidth;
+    last = {client: el.clientWidth, left, width};
+    const to = revealLeft({
+      left,
+      width,
+      pad: fadePad(fade, rootPx, ownPx),
+      scrollLeft: el.scrollLeft,
+      clientWidth: el.clientWidth
+    });
+    if (to !== null) el.scrollTo({left: to, behavior});
   }
 
   // Widths settle after the first reveal: follow them until the user scrolls.
@@ -110,24 +124,36 @@
     }
   }
 
+  // Every delivery comes after the browser laid the frame out, so the reads
+  // here force no layout. The first one does the mount reveal: `followActive`
+  // reveals while `last` is unset.
+  function onresize() {
+    if (!el) return;
+    if (el.clientWidth !== fontClient) readFonts();
+    measure();
+    followActive();
+  }
+
+  // Mount: only creates the observer (its first delivery measures and reveals).
+  // No layout read in here: the new window's DOM was just written.
   $effect(() => {
     if (!el) return;
-    measure();
-    ro = new ResizeObserver(() => {
-      measure();
-      followActive();
-    });
+    ro = new ResizeObserver(onresize);
     ro.observe(el);
     for (const child of el.children) ro.observe(child);
     const settle = setTimeout(() => (settled = true), 1000);
     return () => {
       clearTimeout(settle);
+      cancelAnimationFrame(frame);
+      frame = 0;
       ro.disconnect();
       ro = null;
     };
   });
 
-  // Reveal on mount and on every `activeKey` change (read so a change re-runs this).
+  // Every `activeKey` change (read so a change re-runs this) reveals in one
+  // frame. Before the first delivery there is nothing to do: that delivery
+  // reveals whatever is active then.
   $effect(() => {
     void activeKey;
     if (!el) return;
@@ -135,7 +161,16 @@
     // already-observed element is a no-op.
     for (const child of el.children) ro?.observe(child);
     touched = false;
-    reveal(settled ? 'smooth' : 'auto');
+    if (fontClient === -1) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      frame = 0;
+      reveal(settled ? 'smooth' : 'auto');
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
   });
 
   function markTouched() {
