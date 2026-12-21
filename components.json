@@ -1556,6 +1556,11 @@
           "default": "false",
           "description": "Sheet only: render no trigger; the host opens it through open"
         },
+        "flush": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Anchored panel only: the body drops its side padding (a small one on top and bottom) so a list of rows runs edge to edge"
+        },
         "class": {
           "type": "string",
           "default": "''",
@@ -1574,8 +1579,8 @@
       ],
       "consumers": ["dash"],
       "stage": "beta",
-      "revision": 2,
-      "lastReviewed": "2026-10-17",
+      "revision": 3,
+      "lastReviewed": "2026-12-21",
       "breaking": [],
       "docLevel": "minimal"
     },

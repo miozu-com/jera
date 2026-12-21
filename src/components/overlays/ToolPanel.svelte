@@ -24,6 +24,11 @@
 
   `footer(close)` is pinned under the scrolling body in every face.
 
+  `flush` (opt-in): the anchored panel's body drops its side padding and
+  keeps a small one on top and bottom, so a list of rows inside runs edge
+  to edge and its hover meets the panel's sides (a switcher). The rows and
+  any field then carry their own inline padding.
+
   When to use which overlay:
   - ToolPanel: a toolbar button that opens a form panel (fixed width,
     scrolling body, pinned footer).
@@ -56,7 +61,7 @@
    *   hideLabel?: boolean, compactLabel?: boolean,
    *   size?: 'xs'|'sm'|'md'|'lg', variant?: string, disabled?: boolean,
    *   width?: number, align?: 'end'|'start', open?: boolean,
-   *   sheet?: boolean, hideTrigger?: boolean,
+   *   sheet?: boolean, hideTrigger?: boolean, flush?: boolean,
    *   icon?: import('svelte').Snippet, extra?: import('svelte').Snippet,
    *   children?: import('svelte').Snippet,
    *   footer?: import('svelte').Snippet<[() => void]>,
@@ -84,6 +89,8 @@
     sheet = false,
     /** Sheet only: render no button; the host opens it through `open`. */
     hideTrigger = false,
+    /** Anchored panel only: the body without side padding (rows edge to edge). */
+    flush = false,
     icon,
     extra,
     children,
@@ -279,7 +286,7 @@
     ontoggle={handleToggle}
     {...rest}
   >
-    <div class="body">{@render children?.()}</div>
+    <div class="body" class:flush>{@render children?.()}</div>
     {#if footer}<div class="foot">{@render footer(close)}</div>{/if}
   </div>
 {/if}
@@ -370,6 +377,10 @@
     min-height: 0;
     overflow: auto;
     padding: var(--space-6);
+  }
+
+  .body.flush {
+    padding: var(--space-4) 0;
   }
 
   .foot {

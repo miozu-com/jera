@@ -141,3 +141,11 @@ test("HoverCard: a caller id never replaces the card id aria-describedby points 
   const card = tag(body, /role="tooltip"/);
   assert.match(attr(card, "id"), /^jera-hover-card-/);
 });
+
+test("ToolPanel: flush is opt-in; without it the body's class is unchanged", () => {
+  const plain = html(ToolPanel, { label: "Filters", children: snippet("<p>body</p>") });
+  const plainBody = tag(plain, /class="body[^"]*"/);
+  assert.doesNotMatch(plainBody, /flush/);
+  const flush = html(ToolPanel, { label: "Saved searches", flush: true, children: snippet("<p>rows</p>") });
+  assert.match(tag(flush, /class="body[^"]*"/), /\bbody\b[^"]*\bflush\b/);
+});
