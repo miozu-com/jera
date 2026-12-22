@@ -307,9 +307,8 @@
   }
 
   dialog.confirm-dialog::backdrop {
-    /* Lighter than before (80%, owner 2026-12-08): the page stays readable behind. */
-    background: color-mix(in srgb, var(--color-base00) 55%, transparent);
-    backdrop-filter: blur(3px);
+    /* A wash with no blur (owner 2026-12-22): the page behind stays sharp, only quieter. */
+    background: color-mix(in srgb, var(--color-base00) 60%, transparent);
   }
 
   /* Entry animation using @starting-style */

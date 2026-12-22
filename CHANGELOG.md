@@ -7,6 +7,11 @@ This project is pre-1.0: breaking changes bump the **minor** version.
 
 ## [Unreleased]
 
+### Changed: Modal, ConfirmDialog and Sheet backdrops no longer blur (2026-12-22)
+
+The backdrop is a 60% wash of the page colour. The 3px blur is gone, so the
+page behind stays readable while the dialog is open.
+
 ### Added: status tones and StageMark `waiting` (2026-12-14, StageMark rev 2)
 
 Tokens `--status-needs|waiting|done|off` (colors.css, STATUS TONES): a status
