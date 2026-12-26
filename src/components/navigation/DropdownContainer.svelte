@@ -147,12 +147,15 @@
   }
 
   function handleClickOutside(event) {
+    // The click's path, not `contains(event.target)`: a press on the chevron swaps
+    // that icon, so its node is gone by now and would read as a press outside.
+    const path = event.composedPath();
     if (
       isOpen &&
       dropdownRef &&
-      !dropdownRef.contains(event.target) &&
+      !path.includes(dropdownRef) &&
       triggerRef &&
-      !triggerRef.contains(event.target)
+      !path.includes(triggerRef)
     ) {
       closeDropdown();
     }

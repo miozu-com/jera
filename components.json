@@ -2388,8 +2388,8 @@
         "admin"
       ],
       "stage": "stable",
-      "revision": 7,
-      "lastReviewed": "2026-12-13",
+      "revision": 8,
+      "lastReviewed": "2026-12-26",
       "breaking": [
         {
           "revision": 6,
