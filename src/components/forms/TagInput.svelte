@@ -291,6 +291,12 @@
     .tag-input-sm .tag-chip {
       min-height: 2rem;
     }
+
+    /* 16 px, as in Input: iOS zooms the page into a smaller focused field. */
+    .tag-input-sm .tag-field {
+      font-size: max(16px, var(--text-sm, 0.875rem));
+      line-height: var(--line-base, 1.5rem);
+    }
   }
 
   .tag-chip {
